@@ -70,31 +70,66 @@ const WEATHER={
  hot:{fr:'{t}° ! Bois de l’eau, {n}. Mandu surveille.',nl:'{t}°! Drink water, {n}. Mandu let op.',en:'{t}°! Drink water, {n}. Mandu is watching.',tr:'{t}°! Su iç, {n}. Mandu takipte.'}};
 
 /* ----- câlin, journée nulle, fais-moi rire ----- */
-const HUG={fr:[['Câlin d’ours, {n}. Je te serre fort, fort, fort.']],nl:[['Berenknuffel, {n}. Dikke, dikke knuffel.']],en:[['Bear hug, {n}. Biggest squeeze.']],tr:[['Ayıcık kucaklaması, {n}. Sımsıkı sarılıyorum.']],ko:[K('안아줄게','je te prends dans mes bras','ik knuffel je','I’ll hug you','sana sarılacağım')]};
+const HUG={fr:[['Câlin d’ours, {n}. Je te serre fort, fort, fort.'],['Viens là, {n}. On ne bouge plus.'],['Câlin livré. Signé ton ours.'],['Je te garde au chaud, {n}. Spécialité de la maison.']],
+ nl:[['Berenknuffel, {n}. Dikke, dikke knuffel.'],['Kom hier, {n}. Even niet bewegen.'],['Knuffel bezorgd. Getekend: je beer.'],['Ik hou je warm, {n}. Specialiteit van het huis.']],
+ en:[['Bear hug, {n}. Biggest squeeze.'],['Come here, {n}. Nobody move.'],['Hug delivered. Signed, your bear.'],['Keeping you warm, {n}. House speciality.']],
+ tr:[['Ayıcık kucaklaması, {n}. Sımsıkı sarılıyorum.'],['Gel buraya, {n}. Kıpırdamak yok.'],['Kucak teslim edildi. İmza: ayıcığın.'],['Seni sıcak tutuyorum, {n}. Evin spesiyali.']],
+ ko:[K('안아줄게','je te prends dans mes bras','ik knuffel je','I’ll hug you','sana sarılacağım')]};
 const RAIN={fr:['Journée pourrie, {n} ? Viens sous mon parapluie.','Ça va passer. Tu n’as pas à être forte tout le temps.','Et ton ours t’aime, même les jours gris.'],
  nl:['Rotdag gehad, {n}? Kom onder mijn paraplu.','Het gaat voorbij. Je hoeft niet altijd sterk te zijn.','En je beer houdt van je, ook op grijze dagen.'],
  en:['Rough day, {n}? Come under my umbrella.','It will pass. You don’t have to be strong all the time.','And your bear loves you, on grey days too.'],
  tr:['Kötü bir gün mü, {n}? Şemsiyemin altına gel.','Geçecek. Her zaman güçlü olmak zorunda değilsin.','Ve ayıcığın seni gri günlerde de seviyor.']};
+/* « Journée nulle » : elle dit laquelle. RAIN, au-dessus, sert pour « juste nulle ». Même forme : trois phrases. */
+const BAD={
+ tired:{fr:['Fatiguée, {n} ? Pose ton sac. Ici, personne ne te demande rien.','Tu as assez donné pour aujourd’hui. Le reste attendra demain.','Et ton ours est fier de toi, même les jours à plat.'],
+  nl:['Moe, {n}? Zet je tas neer. Hier vraagt niemand iets van je.','Je hebt genoeg gegeven voor vandaag. De rest wacht tot morgen.','En je beer is trots op je, ook op lege dagen.'],
+  en:['Tired, {n}? Put your bag down. Nobody asks anything of you here.','You gave enough for today. The rest can wait until tomorrow.','And your bear is proud of you, even on empty days.'],
+  tr:['Yorgun musun, {n}? Çantanı bırak. Burada kimse senden bir şey istemiyor.','Bugün için yeterince verdin. Gerisi yarına kalsın.','Ve ayıcığın seninle gurur duyuyor, böyle günlerde bile.']},
+ sad:{fr:['Triste, {n} ? Viens sous mon parapluie. Pas besoin d’expliquer.','Tu as le droit de pleurer. Je ne fonds pas, je suis déjà cuit.','Et ton ours t’aime, surtout les jours comme ça.'],
+  nl:['Verdrietig, {n}? Kom onder mijn paraplu. Je hoeft niets uit te leggen.','Je mag huilen. Ik smelt niet, ik ben al gestoomd.','En je beer houdt van je, juist op dagen als deze.'],
+  en:['Sad, {n}? Come under my umbrella. No need to explain.','You’re allowed to cry. I won’t melt, I’m already steamed.','And your bear loves you, especially on days like this.'],
+  tr:['Üzgün müsün, {n}? Şemsiyemin altına gel. Anlatmana gerek yok.','Ağlayabilirsin. Ben erimem, zaten buharda piştim.','Ve ayıcığın seni seviyor, özellikle böyle günlerde.']},
+ angry:{fr:['Énervée, {n} ? Râle un bon coup. Mandu encaisse.','Souffle un grand coup. Ce qui t’a énervée ne mérite pas ta soirée.','Et ton ours est de ton côté. Toujours.'],
+  nl:['Boos, {n}? Mopper maar. Mandu kan ertegen.','Blaas het er even uit. Wat je boos maakte, verdient je avond niet.','En je beer staat aan jouw kant. Altijd.'],
+  en:['Angry, {n}? Go on, rant. Mandu can take it.','Let it all out. What annoyed you doesn’t deserve your evening.','And your bear is on your side. Always.'],
+  tr:['Sinirli misin, {n}? Hadi, söylen. Mandu dayanır.','Derin bir nefes ver. Seni kızdıran şey akşamını hak etmiyor.','Ve ayıcığın senin tarafında. Her zaman.']},
+ stress:{fr:['Stressée, {n} ? On ralentit. Une chose à la fois.','Inspire avec moi… et souffle. Encore une fois.','Tu vas y arriver. Ton ours n’en doute pas une seconde.'],
+  nl:['Gestrest, {n}? We doen rustig aan. Eén ding tegelijk.','Adem met me in… en blaas uit. Nog een keer.','Het gaat je lukken. Je beer twijfelt er geen seconde aan.'],
+  en:['Stressed, {n}? We slow down. One thing at a time.','Breathe in with me… and out. Once more.','You’ll make it. Your bear doesn’t doubt it for a second.'],
+  tr:['Stresli misin, {n}? Yavaşlıyoruz. Her şey sırayla.','Benimle nefes al… ve ver. Bir kez daha.','Başaracaksın. Ayıcığının bundan hiç şüphesi yok.']}};
 const OKAY=K('괜찮아','ça va aller','het komt goed','it’s okay','her şey yoluna girecek');
-const JOKES={fr:[['On dit que je suis farci de bêtises. Faux : je suis farci d’amour.'],['Je suis tombé pour toi. Littéralement. Regarde.'],['Un ours et un ravioli entrent dans un bar. Le ravioli rentre à la maison dans la poche de l’ours.'],['Ton ours est allé à la salle. Puis au McDo. L’équilibre.']],
- nl:[['Ik zit vol liefde. En een beetje ui.'],['Ik vind je om op te eten. Zegt de dumpling.'],['Een beer en een dumpling lopen een café in. De dumpling gaat naar huis in de zak van de beer.'],['Je beer ging naar de sportschool. En daarna naar de McDonald’s. Balans.']],
- en:[['I’m stuffed with love. And a little garlic.'],['I fell for you. Literally. Look.'],['A bear and a dumpling walk into a bar. The dumpling goes home in the bear’s pocket.'],['Your bear went to the gym. Then to McDonald’s. Balance.']],
- tr:[['İçim sevgi dolu. Bir de biraz soğan.'],['Sana vuruldum. Hem de yere serildim. Bak.'],['Bir ayıcık ile bir mantı bir kafeye girer. Mantı eve ayıcığın cebinde döner.'],['Ayıcığın spor salonuna gitti. Sonra da McDonald’s’a. Denge.']]};
+/* « Fais-moi rire » : [la phrase, la chute]. Dites dans l'ordre, une par appui. La première fait tomber Mandu ; la quatrième sert aussi à la salle. */
+const JOKES={fr:[['Je suis tombé pour toi.','Littéralement. Regarde.'],['On dit que je suis farci de bêtises.','Faux : je suis farci d’amour.'],['Un ours et un ravioli entrent dans un bar.','Le ravioli rentre à la maison dans la poche de l’ours.'],['Ton ours est allé à la salle.','Puis au McDo. L’équilibre.'],
+  ['Ton ours a six montres.','Il est quand même en retard.'],['Pourquoi ton ours passe le permis moto ?','Parce qu’en barque, il ne dépasse personne.'],['L’inspecteur Hibou m’a fait passer le plateau.','Recalé : je ne roule que dans mon panier.'],
+  ['J’avoue : j’ai goûté ta Red Bull.','Pas d’ailes. Juste un peu plus de vapeur.'],['Ton ours dit qu’il n’a jamais froid.','Il le dit en claquant des dents.'],['J’ai fait la sieste dans ton rice cooker.','Cinq étoiles. Un peu chaud vers midi.'],
+  ['J’ai appris la choré de ta chanson préférée.','Sans jambes. Respecte l’effort.'],['Ta chicha : double pomme, menthe, Red Bull dans l’eau.','Ma recette : de l’eau chaude et un panier.']],
+ nl:[['Ik ben voor je gevallen.','Letterlijk. Kijk maar.'],['Ze zeggen dat ik vol onzin zit.','Fout. Ik zit vol liefde. En een beetje ui.'],['Een beer en een dumpling lopen een café in.','De dumpling gaat naar huis in de zak van de beer.'],['Je beer ging naar de sportschool.','En daarna naar de McDonald’s. Balans.'],
+  ['Je beer heeft zes horloges.','En toch is hij te laat.'],['Waarom haalt je beer zijn motorrijbewijs?','Omdat hij in een roeiboot niemand inhaalt.'],['Inspecteur Uil liet mij het examen doen.','Gezakt. Ik rol alleen in mijn mandje.'],
+  ['Bekentenis: ik heb van je Red Bull geproefd.','Geen vleugels. Alleen wat meer stoom.'],['Je beer zegt dat hij het nooit koud heeft.','Hij zegt het klappertandend.'],['Ik heb een dutje gedaan in je rijstkoker.','Vijf sterren. Rond het middaguur wel wat warm.'],
+  ['Ik heb de dans van je lievelingsliedje geleerd.','Zonder benen. Respecteer de inzet.'],['Jouw shisha: dubbele appel, munt, Red Bull in het water.','Mijn recept: heet water en een mandje.']],
+ en:[['I fell for you.','Literally. Look.'],['People say I’m full of nonsense.','Wrong. I’m stuffed with love. And a little garlic.'],['A bear and a dumpling walk into a bar.','The dumpling goes home in the bear’s pocket.'],['Your bear went to the gym.','Then to McDonald’s. Balance.'],
+  ['Your bear owns six watches.','He is still late.'],['Why is your bear getting a bike licence?','Because in a rowing boat, he overtakes no one.'],['Inspector Owl made me take the test.','Failed. I only roll inside my basket.'],
+  ['Confession: I tried your Red Bull.','No wings. Just a bit more steam.'],['Your bear says he never gets cold.','He says it with his teeth chattering.'],['I took a nap in your rice cooker.','Five stars. A bit warm around noon.'],
+  ['I learned the dance to your favourite song.','Without legs. Respect the effort.'],['Your shisha: double apple, mint, Red Bull in the water.','My recipe: hot water and a basket.']],
+ tr:[['Sana vuruldum.','Hem de yere serildim. Bak.'],['İçim saçmalık dolu diyorlar.','Yanlış. İçim sevgi dolu. Bir de biraz soğan.'],['Bir ayıcık ile bir mantı bir kafeye girer.','Mantı eve ayıcığın cebinde döner.'],['Ayıcığın spor salonuna gitti.','Sonra da McDonald’s’a. Denge.'],
+  ['Ayıcığının altı saati var.','Yine de geç kalıyor.'],['Ayıcığın neden motosiklet ehliyeti alıyor?','Çünkü kayıkla kimseyi sollayamıyor.'],['Müfettiş Baykuş beni de sınava soktu.','Kaldım. Ben sadece sepetimde yuvarlanıyorum.'],
+  ['İtiraf: Red Bull’undan bir yudum aldım.','Kanat çıkmadı. Sadece biraz daha buhar.'],['Ayıcığın hiç üşümediğini söylüyor.','Bunu dişleri takırdarken söylüyor.'],['Pilav makinende biraz kestirdim.','Beş yıldız. Öğlene doğru biraz sıcak.'],
+  ['En sevdiğin şarkının dansını öğrendim.','Bacaklarım yok. Emeğe saygı.'],['Senin nargilen: çift elma, nane, suda Red Bull.','Benim tarifim: sıcak su ve bir sepet.']]};
 
 /* ----- rêves et projets : étoile filante sur la colline, et lieux pas encore ouverts sur la carte -----
-   ordre : 0 Panigale, 1 permis et R7, 2 Lamborghini, 3 son école, 4 la Corée, 5 Paris à Noël */
+   ordre : 0 Panigale, 1 permis et R7, 2 Lamborghini, 3 son école, 4 la Corée, 5 Paris à Noël, 6 les macarons en Maybach */
 const DREAMS={fr:[['Vœu n° 1 : une Panigale V4S rouge. Toi devant, ton ours derrière. Ou l’inverse.'],['Ton ours passe son permis moto. D’abord une R7, et vous roulerez à deux.'],
-  ['Ton ours rêve d’une Lamborghini. Moi je rêve d’y monter dans ta poche.'],['Tu retourneras à l’école pour faire ce que tu aimes. Et tu vas tout déchirer. 화이팅 !'],
-  ['La Corée, l’an prochain. Il te garde une place, et tu as tout le temps d’y réfléchir.'],['Paris à Noël, les lumières, et des macarons à goûter un par un.']],
+  ['Ton ours rêve d’une Lamborghini. Moi je rêve d’y monter dans ta poche.'],['Ton école, {n}. Tu y retourneras pour faire ce que tu aimes, et ton ours sera là. Promis. 화이팅 !'],
+  ['La Corée, l’an prochain. Il te garde une place, et tu as tout le temps d’y réfléchir.'],['Paris à Noël, les lumières, et des macarons à goûter un par un.'],['Un jour : des macarons Ladurée, à l’arrière d’une Maybach. Ton ours n’a pas oublié.']],
  nl:[['Wens 1: een rode Panigale V4S. Jij voorop, je beer achterop. Of andersom.'],['Je beer haalt zijn motorrijbewijs. Eerst een R7, en dan rijden jullie samen.'],
-  ['Je beer droomt van een Lamborghini. Ik droom ervan mee te rijden in jouw zak.'],['Je gaat terug naar school om te doen waar je van houdt. En je gaat knallen. 화이팅!'],
-  ['Korea, volgend jaar. Hij houdt een plekje voor je vrij, en je hebt alle tijd om erover na te denken.'],['Parijs met kerst, de lichtjes, en macarons om één voor één te proeven.']],
+  ['Je beer droomt van een Lamborghini. Ik droom ervan mee te rijden in jouw zak.'],['Jouw school, {n}. Je gaat terug om te doen waar je van houdt, en je beer is erbij. Beloofd. 화이팅!'],
+  ['Korea, volgend jaar. Hij houdt een plekje voor je vrij, en je hebt alle tijd om erover na te denken.'],['Parijs met kerst, de lichtjes, en macarons om één voor één te proeven.'],['Ooit: macarons van Ladurée, achter in een Maybach. Je beer is het niet vergeten.']],
  en:[['Wish no. 1: a red Panigale V4S. You in front, your bear behind. Or the other way round.'],['Your bear is getting his bike licence. First an R7, then you two ride together.'],
-  ['Your bear dreams of a Lamborghini. I dream of riding along in your pocket.'],['You’ll go back to school to do what you love. And you will smash it. 화이팅!'],
-  ['Korea, next year. He’s saving you a seat, and you have all the time you need to think about it.'],['Paris at Christmas, the lights, and macarons to taste one by one.']],
+  ['Your bear dreams of a Lamborghini. I dream of riding along in your pocket.'],['Your school, {n}. You’ll go back to do what you love, and your bear will be there. Promise. 화이팅!'],
+  ['Korea, next year. He’s saving you a seat, and you have all the time you need to think about it.'],['Paris at Christmas, the lights, and macarons to taste one by one.'],['One day: Ladurée macarons, in the back of a Maybach. Your bear hasn’t forgotten.']],
  tr:[['Dilek 1: kırmızı bir Panigale V4S. Sen önde, ayıcığın arkada. Ya da tam tersi.'],['Ayıcığın motosiklet ehliyeti alıyor. Önce bir R7, sonra birlikte süreceksiniz.'],
-  ['Ayıcığın bir Lamborghini hayal ediyor. Ben de senin cebinde gelmeyi.'],['Sevdiğin işi yapmak için okula döneceksin. Ve harika olacaksın. 화이팅!'],
-  ['Seneye Kore. Sana bir yer ayırıyor, düşünmek için de bolca vaktin var.'],['Noel’de Paris, ışıklar ve tek tek tadılacak makaronlar.']]};
+  ['Ayıcığın bir Lamborghini hayal ediyor. Ben de senin cebinde gelmeyi.'],['Okulun, {n}. Sevdiğin işi yapmak için döneceksin, ayıcığın da yanında olacak. Söz. 화이팅!'],
+  ['Seneye Kore. Sana bir yer ayırıyor, düşünmek için de bolca vaktin var.'],['Noel’de Paris, ışıklar ve tek tek tadılacak makaronlar.'],['Bir gün: bir Maybach’ın arka koltuğunda Ladurée makaronları. Ayıcığın unutmadı.']]};
 
 /* ----- lieux de la carte qui n'ont pas de rêve associé ----- */
 const TEASE={
@@ -136,6 +171,8 @@ const CHICHA={
  water:{on:{fr:'Un peu de Red Bull dans l’eau, pour que ça ne crame pas. Technique.',nl:'Een scheutje Red Bull in het water, zodat het niet aanbrandt. Vakwerk.',en:'A splash of Red Bull in the water, so it doesn’t burn. Technical.',tr:'Suya biraz Red Bull, yanmasın diye. İşin ustası.'},
   off:{fr:'De l’eau claire. Classique.',nl:'Gewoon water. Klassiek.',en:'Plain water. Classic.',tr:'Sade su. Klasik.'}},
  house:{fr:'Double pomme-menthe, Red Bull dans l’eau. La recette de la maison, {n}.',nl:'Dubbele appel met munt, Red Bull in het water. Het recept van het huis, {n}.',en:'Double apple and mint, Red Bull in the water. The house recipe, {n}.',tr:'Çift elma-nane, suda Red Bull. Evin tarifi, {n}.'},
+ none:{fr:'Choisis d’abord tes goûts sur l’étagère.',nl:'Kies eerst je smaken op de plank.',en:'Pick your flavours on the shelf first.',tr:'Önce raftan tatlarını seç.'},
+ sent:{fr:'Commande envoyée. Ton ours prépare les charbons.',nl:'Bestelling verstuurd. Je beer zet de kooltjes klaar.',en:'Order sent. Your bear is getting the coals ready.',tr:'Sipariş gönderildi. Ayıcığın kömürleri hazırlıyor.'},
  small:{fr:'Trop timide. Garde le doigt appuyé plus longtemps.',nl:'Te voorzichtig. Hou je vinger langer ingedrukt.',en:'Too shy. Hold your finger down longer.',tr:'Çok çekingen. Parmağını daha uzun basılı tut.'},
  ok:{fr:'Joli rond. Relâche dans la zone dorée pour une surprise.',nl:'Mooi kringetje. Laat los in de gouden zone voor een verrassing.',en:'Nice ring. Let go in the golden zone for a surprise.',tr:'Güzel halka. Sürpriz için altın bölgede bırak.'},
  cough:{fr:'Trop fort. Même Mandu tousse, et Mandu est cuit à la vapeur.',nl:'Te hard. Zelfs Mandu hoest, en Mandu is gestoomd.',en:'Too strong. Even Mandu is coughing, and Mandu is steamed.',tr:'Çok sert. Mandu bile öksürüyor, üstelik Mandu buharda pişti.'},
@@ -144,13 +181,20 @@ const CHICHA={
   {fr:'Une étoile. Fais un vœu.',nl:'Een ster. Doe een wens.',en:'A star. Make a wish.',tr:'Bir yıldız. Bir dilek tut.'},
   {fr:'Un ours. Lui aussi te voit partout.',nl:'Een beer. Hij ziet jou ook overal.',en:'A bear. He sees you everywhere too.',tr:'Bir ayıcık. O da seni her yerde görüyor.'}]};
 
-/* ----- « Tiens, écoute ça » : l'enceinte du coin chicha. t : titre, a : artiste, u : lien YouTube.
-   Choisis par défaut pour que la liste existe : à remplacer par les vôtres. ----- */
+/* ----- « Tiens, écoute ça » : la liste à écouter, sur la colline (Chanson) et au coin chicha (l'enceinte).
+   t : titre, a : artiste, u : lien YouTube. Les deux premières sont ses préférées ; le reste est choisi par défaut, à remplacer par les vôtres. ----- */
 const SONGS=[
- {t:'La Vie en rose',a:'Édith Piaf',u:'https://www.youtube.com/watch?v=sDS5-gMj8hw'},
- {t:'Just the Two of Us',a:'Grover Washington Jr. & Bill Withers',u:'https://www.youtube.com/watch?v=6IO74QV6wHY'},
+ {t:'SPAGHETTI (feat. j-hope)',a:'LE SSERAFIM',u:'https://www.youtube.com/watch?v=TvVtYaqCni8'},
+ {t:'Fine',a:'TAEYEON',u:'https://www.youtube.com/watch?v=NHXUM-6a3dU'},
+ {t:'APT.',a:'ROSÉ & Bruno Mars',u:'https://www.youtube.com/watch?v=ekr2nIex040'},
+ {t:'Golden',a:'HUNTR/X',u:'https://www.youtube.com/watch?v=yebNIHKAC4A'},
  {t:'밤편지 (Through the Night)',a:'IU',u:'https://www.youtube.com/watch?v=BzYnNdJhZQw'},
- {t:'Zoutelande',a:'BLØF & Geike Arnaert',u:'https://www.youtube.com/watch?v=N0OLEgc-Glk'}];
+ {t:'Şımarık',a:'Tarkan',u:'https://www.youtube.com/watch?v=cpp69ghR1IM'},
+ {t:'Ele Güne Karşı',a:'MFÖ',u:'https://www.youtube.com/watch?v=4DZbURvoDEc'},
+ {t:'Smoorverliefd',a:'Snelle',u:'https://www.youtube.com/watch?v=LDDy4m_TiVk'},
+ {t:'Als Het Avond Is',a:'Suzan & Freek',u:'https://www.youtube.com/watch?v=nBmhCIW7KCA'},
+ {t:'La Vie en rose',a:'Édith Piaf',u:'https://www.youtube.com/watch?v=sDS5-gMj8hw'},
+ {t:'Just the Two of Us',a:'Grover Washington Jr. & Bill Withers',u:'https://www.youtube.com/watch?v=6IO74QV6wHY'}];
 
 /* ----- Paris à Noël ----- */
 const PARIS={
@@ -158,7 +202,7 @@ const PARIS={
  all:{fr:'Paris est allumé. C’est pour toi, {n}.',nl:'Parijs brandt. Voor jou, {n}.',en:'Paris is lit. It’s for you, {n}.',tr:'Paris ışıl ışıl. Senin için, {n}.'},
  each:{fr:'Un de chaque. La bonne méthode pour goûter un par un.',nl:'Van elk één. Zo proef je ze één voor één.',en:'One of each. The right way to taste them one by one.',tr:'Her birinden bir tane. Tek tek tatmanın doğru yolu.'},
  mixed:{fr:'Jolie boîte. Elle ne passera pas la soirée.',nl:'Mooi doosje. Het haalt de avond niet.',en:'Lovely box. It won’t survive the evening.',tr:'Güzel kutu. Akşamı çıkarmaz.'},
- shared:{fr:'Tu lui en laisses un. Il dira que c’était le meilleur.',nl:'Je laat er één voor hem. Hij zal zeggen dat het de lekkerste was.',en:'You leave him one. He’ll say it was the best.',tr:'Ona bir tane bırakıyorsun. En güzeli oydu diyecek.'},
+ shared:{fr:'Commande envoyée à ton ours. Il sait quoi prendre chez Ladurée.',nl:'Bestelling verstuurd naar je beer. Hij weet wat hij bij Ladurée moet halen.',en:'Order sent to your bear. He knows what to get at Ladurée.',tr:'Sipariş ayıcığına gönderildi. Ladurée’den ne alacağını biliyor.'},
  kept:{fr:'Tout pour toi. Mandu n’a rien vu.',nl:'Allemaal voor jou. Mandu heeft niets gezien.',en:'All for you. Mandu saw nothing.',tr:'Hepsi senin. Mandu hiçbir şey görmedi.'}};
 
 /* ----- où sont cachées les montres (w) et les Red Bull (c) : l'indice que Mandu donne dans la collection ----- */
@@ -180,7 +224,20 @@ const WATCH_GIFT={fr:'Ton ours t’a lancé une de ses montres. Tu as insisté, 
 /* ----- la chanson de la boîte à musique ----- */
 const LYRIC={fr:'Je pense à toi',nl:'Ik denk aan jou',en:'I think of you',tr:'Aklımdasın'}, LYRIC_KO=K('보고 싶어, 사랑해','tu me manques, je t’aime','ik mis je, ik hou van je','I miss you, I love you','seni özledim, seni seviyorum');
 
+/* les trois mélodies de Mandu : ce qu'il chante pendant chacune. Même ordre que « tunes » plus bas. */
+const LYRICS=[{...LYRIC,ko:LYRIC_KO},
+ {fr:'Dors, {n}. Ton ours veille.',nl:'Slaap maar, {n}. Je beer waakt.',en:'Sleep, {n}. Your bear keeps watch.',tr:'Uyu, {n}. Ayıcığın nöbette.',ko:K('잘 자, 내 사랑','dors bien, mon amour','slaap lekker, mijn liefste','sleep well, my love','iyi uykular, aşkım')},
+ {fr:'Tu vas tout déchirer, {n}.',nl:'Je gaat knallen, {n}.',en:'You will smash it, {n}.',tr:'Harika olacaksın, {n}.',ko:K('화이팅!','courage, tu vas y arriver !','zet ’m op!','you’ve got this!','başaracaksın!')}];
+
 /* ----- ce que reçoit le téléphone de l'ours (même ordre que « why » plus bas) ----- */
+/* Ce que l'ours reçoit d'autre, toujours en français. Rien ne part en cachette : elle appuie sur « Envoyer à mon ours »,
+   ou bien c'est une étape du jeu et Mandu l'affiche à l'écran (« told »).
+   BAD_TEXT : le genre de journée nulle, même ordre que « badWhy ». CH_FR : les goûts de chicha, même ordre que « flav ». */
+const BAD_TEXT=['Elle est fatiguée','Elle est triste','Elle est énervée','Elle est stressée','Sans raison précise'];
+const CH_FR=['menthe','double pomme','pastèque'];
+const NEWS={bad:x=>`Journée nulle. ${x}.`,song:x=>`Elle te fait écouter : « ${x} »`,box:x=>`Sa boîte de macarons : ${x}`,chicha:x=>`Sa chicha : ${x}`,
+ hug:n=>`Câlin record : ${n} secondes avec Mandu`,watch:(n,m)=>`Elle a trouvé une de tes montres (${n}/${m})`,can:(n,m)=>`Elle a trouvé une Red Bull (${n}/${m})`,
+ plateau:(n,m)=>`Plateau validé (${n}/${m})`,pani:'Elle a débloqué la Panigale',lambo:'Elle a débloqué la Lamborghini',gym:'Séance à la salle terminée. Puis McDo.',paris:'Elle a allumé tout Paris'};
 const PING_TEXT=['Elle a besoin d’un câlin','Elle veut que tu l’appelles','Tu lui manques','Elle a besoin de toi maintenant','Elle a un problème','Elle a besoin d’une Red Bull'];
 
 /* ----- quand elle écrit son propre message à l'ours : Mandu cherche un mot connu et répond en conséquence.
@@ -214,9 +271,12 @@ const UI={
    cover1:n=>`Sous la bâche : un rêve rouge. Encore ${n} plateau${n>1?'x':''} à valider.`,open1:'La Panigale V4S est débloquée !',
    cover2:(n,m)=>`Sous celle-là, le rêve de ton ours. Il faut toutes ses montres : ${n} sur ${m}.`,
    gym1:'Étape 1 : la salle. Tape vite pour soulever.',gym2:'Étape 2 : le McDo, juste à côté. Attrape tout.',lift:'Soulever',gymEnd:'Bilan du jour : 0 kcal.',balance:'L’équilibre',
+   hugTip:'Garde le doigt appuyé : le câlin dure.',hugLong:n=>`Câlin de ${n} secondes. Mandu a compté.`,hugBest:n=>`Nouveau record : ${n} secondes de câlin.`,
+   bad:'Quel genre de journée nulle ?',badWhy:['Fatiguée','Triste','Énervée','Stressée','Juste nulle'],shoo:'Chasse le nuage : tape dessus.',
+   sing:'Qu’est-ce que je te chante ?',tunes:['Je pense à toi','La berceuse de l’ours','Courage, 화이팅 !'],
    open2:'La Lamborghini est débloquée !',blow:'Souffler',flav:['Menthe','Pomme','Pastèque','Red Bull'],listen:'Tiens, écoute ça',tube:'Chaque morceau s’ouvre dans YouTube.',
    lights:'Lumières',left:n=>`Encore ${n} à allumer.`,boxBtn:'Composer ma boîte',boxHow:'Choisis six macarons.',mac:['framboise','pistache','citron','chocolat','violette','caramel'],
-   many:x=>`Beaucoup de ${x}. Tu sais ce que tu veux.`,share:'Partager avec ton ours',keep:'Tout garder'},
+   many:x=>`Beaucoup de ${x}. Tu sais ce que tu veux.`,share:'Envoyer à mon ours',told:'Ton ours est au courant.',tellBad:'Le dire à mon ours',songOwn:'Une chanson pour ton ours : titre ou lien…',songSent:'Envoyé. Ton ours va l’écouter en pensant à toi.',mixFor:'Ta chicha, pour ton ours',keep:'Tout garder'},
  nl:{hug:'Knuffel',rain:'Rotdag',lol:'Laat me lachen',song:'Liedje',ping:'Roep mijn beer',ask:'Wat zeg ik tegen je beer?',
    why:['Ik wil een knuffel','Bel me','Ik mis je','Kom snel','Ik heb een probleem','Ik heb een Red Bull nodig'],x:'Annuleren',ok:'Sluiten',sending:'Ik stuur het naar je beer…',sent:'Verstuurd. Je beer weet het.',fail:'Niet gelukt. Probeer het zo nog eens.',wait:'Je beer weet het net. Geef hem een minuutje.',look:'Mandu heeft een nieuwe look!',hearts:'hartjes voor Mandu',days:'dagen',
    d:[n=>`${n} dagen samen.`,(n,d)=>`Onze ${n} dagen, over ${d} dagen.`,d=>`Je beer is jarig over ${d} dagen.`,d=>`Jij bent jarig over ${d} dagen.`],
@@ -228,9 +288,12 @@ const UI={
    cover1:n=>`Onder het doek: een rode droom. Nog ${n} keer slagen.`,open1:'De Panigale V4S is vrijgespeeld!',
    cover2:(n,m)=>`Onder dit doek: de droom van je beer. Je hebt al zijn horloges nodig: ${n} van de ${m}.`,
    gym1:'Stap 1: de sportschool. Tik snel om te tillen.',gym2:'Stap 2: de McDo, vlak ernaast. Vang alles.',lift:'Tillen',gymEnd:'Balans van de dag: 0 kcal.',balance:'Balans',
+   hugTip:'Hou ingedrukt: de knuffel blijft.',hugLong:n=>`Een knuffel van ${n} seconden. Mandu heeft geteld.`,hugBest:n=>`Nieuw record: ${n} seconden knuffelen.`,
+   bad:'Wat voor rotdag is het?',badWhy:['Moe','Verdrietig','Boos','Gestrest','Gewoon rot'],shoo:'Jaag de wolk weg: tik erop.',
+   sing:'Wat zal ik voor je zingen?',tunes:['Ik denk aan jou','Het slaapliedje van de beer','Zet ’m op, 화이팅!'],
    open2:'De Lamborghini is vrijgespeeld!',blow:'Blazen',flav:['Munt','Appel','Meloen','Red Bull'],listen:'Hé, luister eens',tube:'Elk nummer opent in YouTube.',
    lights:'Lichtjes',left:n=>`Nog ${n} te gaan.`,boxBtn:'Mijn doosje vullen',boxHow:'Kies zes macarons.',mac:['framboos','pistache','citroen','chocolade','viooltje','karamel'],
-   many:x=>`Veel ${x}. Jij weet wat je wilt.`,share:'Delen met je beer',keep:'Alles houden'},
+   many:x=>`Veel ${x}. Jij weet wat je wilt.`,share:'Stuur naar mijn beer',told:'Je beer weet het.',tellBad:'Zeg het tegen mijn beer',songOwn:'Een liedje voor je beer: titel of link…',songSent:'Verstuurd. Je beer gaat luisteren en aan je denken.',mixFor:'Jouw shisha, voor je beer',keep:'Alles houden'},
  en:{hug:'Hug',rain:'Bad day',lol:'Make me laugh',song:'Song',ping:'Call my bear',ask:'What do I tell your bear?',
    why:['I need a hug','Call me','I miss you','Come quick','I have a problem','I need a Red Bull'],x:'Cancel',ok:'Close',sending:'Sending it to your bear…',sent:'Sent. Your bear knows.',fail:'It didn’t go through. Try again in a moment.',wait:'Your bear was just told. Give him a minute.',look:'Mandu has a new look!',hearts:'hearts given to Mandu',days:'days',
    d:[n=>`${n} days together.`,(n,d)=>`Our ${n} days, in ${d} days.`,d=>`Your bear’s birthday, in ${d} days.`,d=>`Your birthday, in ${d} days.`],
@@ -242,9 +305,12 @@ const UI={
    cover1:n=>`Under the cover: a red dream. ${n} more test${n>1?'s':''} to pass.`,open1:'The Panigale V4S is unlocked!',
    cover2:(n,m)=>`Under this one: your bear’s dream. It takes all his watches: ${n} of ${m}.`,
    gym1:'Step 1: the gym. Tap fast to lift.',gym2:'Step 2: McDonald’s, right next door. Catch everything.',lift:'Lift',gymEnd:'Balance of the day: 0 kcal.',balance:'Balance',
+   hugTip:'Keep holding: the hug lasts.',hugLong:n=>`A hug of ${n} seconds. Mandu counted.`,hugBest:n=>`New record: a hug of ${n} seconds.`,
+   bad:'What kind of bad day?',badWhy:['Tired','Sad','Angry','Stressed','Just bad'],shoo:'Chase the cloud away: tap it.',
+   sing:'What shall I sing you?',tunes:['I think of you','The bear’s lullaby','You’ve got this, 화이팅!'],
    open2:'The Lamborghini is unlocked!',blow:'Blow',flav:['Mint','Apple','Melon','Red Bull'],listen:'Here, listen to this',tube:'Each track opens in YouTube.',
    lights:'Lights',left:n=>`${n} more to light.`,boxBtn:'Fill my box',boxHow:'Pick six macarons.',mac:['raspberry','pistachio','lemon','chocolate','violet','caramel'],
-   many:x=>`A lot of ${x}. You know what you want.`,share:'Share with your bear',keep:'Keep them all'},
+   many:x=>`A lot of ${x}. You know what you want.`,share:'Send to my bear',told:'Your bear knows.',tellBad:'Tell my bear',songOwn:'A song for your bear: title or link…',songSent:'Sent. Your bear will listen and think of you.',mixFor:'Your shisha, for your bear',keep:'Keep them all'},
  tr:{hug:'Sarıl',rain:'Kötü gün',lol:'Güldür beni',song:'Şarkı',ping:'Ayıcığımı çağır',ask:'Ayıcığına ne diyeyim?',
    why:['Sarılmak istiyorum','Beni ara','Seni özledim','Çabuk gel','Bir sorunum var','Bir Red Bull lazım'],x:'Vazgeç',ok:'Kapat',sending:'Ayıcığına gönderiyorum…',sent:'Gönderildi. Ayıcığın haberdar.',fail:'Gönderilemedi. Biraz sonra tekrar dene.',wait:'Ayıcığına az önce haber verildi. Bir dakika bekle.',look:'Mandu’nun yeni bir görünüşü var!',hearts:'kalp Mandu’ya verildi',days:'gün',
    d:[n=>`${n} gündür birlikteyiz.`,(n,d)=>`${n}. günümüze ${d} gün kaldı.`,d=>`Ayıcığının doğum gününe ${d} gün kaldı.`,d=>`Doğum gününe ${d} gün kaldı.`],
@@ -256,6 +322,9 @@ const UI={
    cover1:n=>`Örtünün altında kırmızı bir hayal var. ${n} sınav daha.`,open1:'Panigale V4S açıldı!',
    cover2:(n,m)=>`Bunun altında ayıcığının hayali var. Bütün saatleri gerekiyor: ${n}/${m}.`,
    gym1:'1. adım: spor salonu. Kaldırmak için hızlı hızlı dokun.',gym2:'2. adım: hemen yandaki McDonald’s. Hepsini yakala.',lift:'Kaldır',gymEnd:'Günün sonucu: 0 kcal.',balance:'Denge',
+   hugTip:'Basılı tut: kucak sürer.',hugLong:n=>`${n} saniyelik bir kucak. Mandu saydı.`,hugBest:n=>`Yeni rekor: ${n} saniyelik kucak.`,
+   bad:'Nasıl bir kötü gün?',badWhy:['Yorgun','Üzgün','Sinirli','Stresli','Sadece kötü'],shoo:'Bulutu kov: üstüne dokun.',
+   sing:'Sana ne söyleyeyim?',tunes:['Aklımdasın','Ayıcığın ninnisi','Başaracaksın, 화이팅!'],
    open2:'Lamborghini açıldı!',blow:'Üfle',flav:['Nane','Elma','Karpuz','Red Bull'],listen:'Al, şunu dinle',tube:'Her şarkı YouTube’da açılır.',
    lights:'Işıklar',left:n=>`${n} tane kaldı.`,boxBtn:'Kutumu doldur',boxHow:'Altı makaron seç.',mac:['ahududu','fıstık','limon','çikolata','menekşe','karamel'],
-   many:x=>`Bol bol ${x}. Ne istediğini biliyorsun.`,share:'Ayıcığınla paylaş',keep:'Hepsini sakla'}};
+   many:x=>`Bol bol ${x}. Ne istediğini biliyorsun.`,share:'Ayıcığıma gönder',told:'Ayıcığının haberi var.',tellBad:'Ayıcığıma söyle',songOwn:'Ayıcığın için bir şarkı: adı ya da linki…',songSent:'Gönderildi. Ayıcığın seni düşünerek dinleyecek.',mixFor:'Senin nargilen, ayıcığın için',keep:'Hepsini sakla'}};

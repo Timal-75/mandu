@@ -130,7 +130,7 @@ SCENES.paris=(()=>{
   function light(k,at){ if(lit[k]){ spawn('star',...at); return; } lit[k]=1; $$('.lk-'+k,root).forEach(e=>e.classList.add('on'));
     const n=Object.keys(lit).length; hud(); blip([0,2,4,7,9,12][n-1]); spawn('star',...at);
     if(n<KEYS.length) return say(T().left(KEYS.length-n));
-    root.classList.add('all'); say(PARIS.all[S.lang]); chord(); burst('star',14); hearts(5); }
+    root.classList.add('all'); say(PARIS.all[S.lang]); chord(); burst('star',14); hearts(5); news(NEWS.paris); }
 
   /* la boîte de six macarons */
   function card(){ const u=T(), c=$('#macCard'), full=box.length===6; let txt=u.boxHow;
@@ -140,6 +140,8 @@ SCENES.paris=(()=>{
             :`<div class="mpick">${MAC.map((m,i)=>`<button type="button" data-m="${i}"><svg viewBox="-18 -13 36 26">${macaron(m)}</svg>${u.mac[i]}</button>`).join('')}</div><button type="button" class="btn ghost" data-a="close">${u.x}</button>`);
     c.hidden=false; }
   function done(line){ $('#macCard').hidden=true; box=[]; say(line[S.lang]); chord(); burst('heart',5); hearts(3); }
+  /* la boîte part chez l'ours telle quelle, en français : « 2 framboise, 1 pistache… » */
+  function order(){ const txt=MAC.map((_,i)=>[box.filter(b=>b===i).length,UI.fr.mac[i]]).filter(c=>c[0]).map(c=>c.join(' ')).join(', '); $('#macCard').hidden=true; box=[]; hearts(3); sendBear(NEWS.box(txt),PARIS.shared[S.lang]); }
 
   return {id:'paris',html,
     init(r){ root=r;
@@ -150,7 +152,7 @@ SCENES.paris=(()=>{
       $('#boxBtn').onclick=()=>{ box=[]; card(); };
       $('#macCard').addEventListener('click',e=>{ const m=e.target.closest('[data-m]'), a=e.target.dataset.a;
         if(m&&box.length<6){ box.push(+m.dataset.m); blip([0,2,4,7,9,12][box.length-1]); card(); }
-        else if(a==='share') done(PARIS.shared); else if(a==='keep') done(PARIS.kept); else if(a==='close') $('#macCard').hidden=true; }); },
+        else if(a==='share') order(); else if(a==='keep') done(PARIS.kept); else if(a==='close') $('#macCard').hidden=true; }); },
     enter(){ lit={}; box=[]; root.classList.remove('all'); $$('.on',root).forEach(e=>e.classList.remove('on')); $('#macCard').hidden=true;
       $$('.find',root).forEach(f=>f.classList.toggle('got',!!S.got[f.dataset.find])); hud(); say(PARIS.hello[S.lang]); },
     labels(){ if(root){ hud(); if(!$('#macCard').hidden) card(); } },

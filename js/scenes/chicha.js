@@ -147,11 +147,14 @@ SCENES.chicha=(()=>{
 </svg></div>
 <div class="row2"><button class="chip" type="button" data-go="map"><svg><use href="#i-back"/></svg><span data-t="map"></span></button><button class="chip" id="songsBtn" type="button"><svg><use href="#i-note"/></svg><span data-t="listen"></span></button></div>
 <div class="slot dlg"></div>
-<button class="cta" id="blowBtn" type="button" data-t="blow"></button>`;
+<button class="cta" id="blowBtn" type="button" data-t="blow"></button>
+<button class="side" id="mixBtn" type="button"><svg><use href="#i-plane"/></svg></button>`;
 
-  /* « Tiens, écoute ça » : la liste SONGS de content.js, chaque morceau s'ouvre dans YouTube */
-  function showSongs(){ const u=T(); blip(7);
-    openSheet(`<h2>${u.listen}</h2>${SONGS.map(s=>`<a class="song" href="${s.u}" target="_blank" rel="noopener noreferrer"><svg><use href="#i-note"/></svg><span><b>${s.t}</b><small>${s.a}</small></span></a>`).join('')}<p class="note">${u.tube}</p><button type="button" class="x" data-x>${u.ok}</button>`); }
+  /* envoyer sa chicha à l'ours : elle voit d'abord ce qui part, puis elle confirme. L'ours la reçoit en français. */
+  const order=()=>mix[0]===mix[1]?[mix[0]]:[...mix].sort((a,b)=>(b===1)-(a===1)||a-b);   // la pomme d'abord : « double pomme + menthe »
+  function askMix(){ const u=T(); if(!mix.length){ say(CHICHA.none[S.lang]); return blip(0); }
+    openSheet(`<h2>${u.mixFor}</h2><p class="word">${order().map(i=>u.flav[i]+(mix[0]===mix[1]?' ×2':'')).concat(rb?[u.flav[3]]:[]).join(' + ')}</p><button type="button" class="more" data-mix>${u.share}</button><button type="button" class="x" data-x>${u.x}</button>`); }
+  const sendMix=()=>{ const o=order(); sheet.hidden=true; sendBear(NEWS.chicha((o.length>1||o[0]===1?o.map(i=>CH_FR[i]).join(' + '):'double '+CH_FR[o[0]])+(rb?', Red Bull dans l’eau':'')),CHICHA.sent[S.lang]); };
 
   /* les deux derniers goûts touchés font le mélange et teintent la fumée ; la canette, elle, se verse dans l'eau */
   const key=()=>[...mix].sort().join(''), house=()=>rb&&key()==='01';
@@ -180,7 +183,8 @@ SCENES.chicha=(()=>{
         const fl=e.target.closest('.fl'); if(fl) return choose(+fl.dataset.f,at);
         if(e.target.closest('.spk')) return showSongs();
         const gag=e.target.closest('.gag'); if(gag){ say(GAGS[gag.dataset.gag][S.lang]); spawn('star',...at); blip(); hearts(1); } });
-      $('#songsBtn').onclick=showSongs;
+      $('#songsBtn').onclick=showSongs; $('#mixBtn').onclick=askMix;
+      sheet.addEventListener('click',e=>{ if(e.target.closest('[data-mix]')) sendMix(); });
       const b=$('#blowBtn');
       b.addEventListener('pointerdown',e=>{ e.preventDefault(); try{ b.setPointerCapture(e.pointerId); }catch(err){} start(); });
       ['pointerup','pointercancel','lostpointercapture'].forEach(n=>b.addEventListener(n,release));
@@ -189,6 +193,6 @@ SCENES.chicha=(()=>{
       b.addEventListener('keyup',e=>{ if(e.key===' '||e.key==='Enter') release(); }); },
     enter(){ $$('.find',root).forEach(f=>f.classList.toggle('got',!!S.got[f.dataset.find])); paint(); say(CHICHA.hello[S.lang]); },
     leave(){ hold=0; cancelAnimationFrame(raf); root.classList.remove('blowing'); $('#blowBtn').style.setProperty('--p','0%'); $('#chSmoke').innerHTML=''; },
-    labels(){ if(root) $$('.fll',root).forEach(t=>t.textContent=T().flav[t.dataset.fl]); },
+    labels(){ if(root){ $$('.fll',root).forEach(t=>t.textContent=T().flav[t.dataset.fl]); $('#mixBtn').setAttribute('aria-label',T().share); } },
     lang(){ say(CHICHA.hello[S.lang]); }};
 })();

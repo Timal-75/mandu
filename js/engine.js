@@ -43,14 +43,26 @@ const chord=()=>{ if(S.sound){const t=audio().currentTime;[72,76,79,84].forEach(
 const buzz=()=>{ if(S.sound){const t=audio().currentTime;tone(46,t,.25,.09,'sawtooth');tone(43,t+.12,.3,.09,'sawtooth')} };
 const rev=()=>{ if(!S.sound)return; const a=audio(),o=a.createOscillator(),g=a.createGain(),t=a.currentTime; o.type='sawtooth'; o.frequency.setValueAtTime(70,t); o.frequency.exponentialRampToValueAtTime(250,t+.35); o.frequency.exponentialRampToValueAtTime(85,t+.8);
   g.gain.setValueAtTime(.06,t); g.gain.exponentialRampToValueAtTime(.0001,t+.85); o.connect(g).connect(a.destination); o.start(t); o.stop(t+.9); };   // coup de gaz
-const SONG=[76,1,79,1,84,1, 83,2,79,1, 81,1,84,1,88,1, 86,3, 84,1,81,1,77,1, 76,2,79,1, 77,1,76,1,74,1, 79,3,
-            76,1,79,1,84,1, 83,2,86,1, 84,1,81,1,77,1, 81,2,79,1, 77,1,81,1,84,1, 88,2,86,1, 84,1,83,1,86,1, 84,3];
-const BASS=[48,43,41,43,41,48,50,43,48,43,41,48,41,48,43,48], BEAT=.36;
+/* les trois mélodies de Mandu, originales. m : notes (hauteur, durée en temps). b : une basse par mesure de « per » temps.
+   beat : secondes par temps. ring : combien la note résonne. Même ordre que « tunes » et LYRICS dans content.js. */
+const TUNES=[
+ {beat:.36,per:3,ring:.5,type:'triangle',   // « Je pense à toi » : la boîte à musique
+  m:[76,1,79,1,84,1, 83,2,79,1, 81,1,84,1,88,1, 86,3, 84,1,81,1,77,1, 76,2,79,1, 77,1,76,1,74,1, 79,3,
+     76,1,79,1,84,1, 83,2,86,1, 84,1,81,1,77,1, 81,2,79,1, 77,1,81,1,84,1, 88,2,86,1, 84,1,83,1,86,1, 84,3],
+  b:[48,43,41,43,41,48,50,43,48,43,41,48,41,48,43,48]},
+ {beat:.46,per:3,ring:.9,type:'sine',       // la berceuse de l'ours : lente, et Mandu s'endort à la fin
+  m:[79,2,76,1, 77,2,74,1, 76,1,74,1,72,1, 74,3, 76,2,72,1, 77,2,76,1, 74,1,71,1,74,1, 72,3,
+     79,2,76,1, 81,2,79,1, 77,1,76,1,74,1, 76,3, 77,2,74,1, 76,2,72,1, 74,1,71,1,74,1, 72,3],
+  b:[48,41,48,43,45,41,43,48,48,41,43,48,41,48,43,48]},
+ {beat:.21,per:4,ring:.16,type:'triangle',  // « Courage, 화이팅 ! » : vive, pour les jours où il en faut
+  m:[72,1,76,1,79,1,84,1, 83,1,79,1,81,2, 77,1,81,1,84,1,89,1, 88,1,84,1,86,2, 72,1,76,1,79,1,84,1, 86,1,88,1,89,2, 88,1,86,1,84,1,81,1, 79,4,
+     84,1,84,1,88,1,84,1, 86,2,83,2, 84,1,81,1,84,1,89,1, 88,2,86,2, 84,1,88,1,91,1,88,1, 89,1,88,1,86,2, 88,1,86,1,84,1,83,1, 84,4],
+  b:[48,43,41,48,48,43,45,43,48,43,41,48,48,41,43,48]}];
 function stopSong(){ if(songOut){ try{ songOut.gain.value=0; songOut.disconnect(); }catch(e){} songOut=null; } }   // jamais deux mélodies à la fois
-function playSong(){ const a=audio(); stopSong(); songOut=a.createGain(); songOut.connect(a.destination); const out=songOut, t0=a.currentTime+.1; let b=0;
-  for(let i=0;i<SONG.length;i+=2){ tone(SONG[i],t0+b*BEAT,SONG[i+1]*BEAT+.5,.13,0,out); tone(SONG[i]+12,t0+b*BEAT,.25,.03,'sine',out); b+=SONG[i+1]; }
-  BASS.forEach((m,i)=>{ tone(m,t0+i*3*BEAT,3*BEAT,.1,'sine',out); tone(m+7,t0+(i*3+1)*BEAT,BEAT,.04,'sine',out); tone(m+12,t0+(i*3+2)*BEAT,BEAT,.04,'sine',out); });
-  return b*BEAT*1000; }
+function playSong(n){ const a=audio(), s=TUNES[n|0], B=s.beat; stopSong(); songOut=a.createGain(); songOut.connect(a.destination); const out=songOut, t0=a.currentTime+.1; let b=0;
+  for(let i=0;i<s.m.length;i+=2){ tone(s.m[i],t0+b*B,s.m[i+1]*B+s.ring,.13,s.type,out); tone(s.m[i]+12,t0+b*B,.25,.03,'sine',out); b+=s.m[i+1]; }
+  s.b.forEach((m,i)=>{ tone(m,t0+i*s.per*B,s.per*B,.1,'sine',out); for(let k=1;k<s.per;k++) tone(m+(k%2?7:12),t0+(i*s.per+k)*B,B,.04,'sine',out); });
+  return b*B*1000; }
 
 /* cœurs : en donner débloque les accessoires de Mandu */
 const unlocked=()=>UNLOCK.filter(n=>S.hearts>=n).length;
@@ -61,14 +73,30 @@ function hearts(n){ const before=unlocked(); S.hearts+=n; $('#count').textConten
 /* collection : montres de l'ours (w1…) et Red Bull (c1…) cachées dans le monde */
 const count=k=>Object.keys(S.got).filter(id=>id[0]===k).length;
 function collect(id,at,line){ if(S.got[id]) return false; S.got[id]=1; save(); chord(); burst('star',6,at); const w=id[0]==='w', all=count(id[0])===(w?WATCHES:CANS);   // la dernière de chaque série a sa phrase
+  news(NEWS[w?'watch':'can'](count(id[0]),w?WATCHES:CANS));
   say(all?T()[w?'allw':'allc']:line||(w?T().found:pick(CAN[S.lang]))); hearts(all?10:3); return true; }
 let boatTaps=0; const bearGift=at=>!S.got.w6&&++boatTaps>=3&&collect('w6',at,WATCH_GIFT[S.lang]);   // la sixième montre : il faut insister auprès de l'ours, sur sa barque
 function showBag(){ const u=T(), row=(k,n,draw,vb)=>`<div class="shelf">${Array.from({length:n},(_,i)=>{ const id=k+(i+1), art=`<svg viewBox="${vb}">${draw(i)}</svg>`; return S.got[id]?art:`<button type="button" class="ghost" data-hint="${id}">${art}</button>`; }).join('')}</div>`;
   openSheet(`<h2>${u.watches} · ${count('w')}/${WATCHES}</h2>${row('w',WATCHES,ART.watch,'0 0 40 60')}<h2>${u.cans} · ${count('c')}/${CANS}</h2>${row('c',CANS,ART.can,'-4 -1 28 36')}<p class="note">${u.missing}</p><button type="button" class="x" data-x>${u.ok}</button>`); }
 
+/* ----- prévenir l'ours : par le relais s'il existe (RELAY), sinon ntfy.sh en direct. Renvoie la réponse de Mandu quand le relais en donne une. ----- */
+async function tellBear(message,priority,own){ let res;
+  if(RELAY){ res=await fetch(RELAY,{method:'POST',body:JSON.stringify({message,priority,own:own||'',lang:S.lang,nick:pick(NICKS)}),signal:AbortSignal.timeout?AbortSignal.timeout(20000):undefined}); if(!res.ok) throw 0; return (await res.json()).reply||''; }   // sans en-tête : pas d'aller-retour de contrôle en plus
+  res=await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:TOPIC,title:'Mandu',message,tags:['bear'],priority})}); if(!res.ok) throw 0; return ''; }
+function plane(x,y){ const pl=document.createElement('div'); pl.className='plane'; pl.style.cssText=`left:${x}px;top:${y}px`; pl.innerHTML='<svg width="52" height="52"><use href="#i-plane"/></svg>'; fx.append(pl); setTimeout(()=>pl.remove(),1700); }
+/* un envoi qu'elle demande (une chanson, une commande) : l'avion part, Mandu confirme */
+async function sendBear(message,ok){ plane(innerWidth/2,innerHeight*.62); try{ await tellBear(message,4); say(ok); chord(); burst('heart',5); }catch(e){ say(T().fail); } }
+/* une étape du jeu : l'ours la reçoit sans sonnerie, et une pastille le dit à l'écran. Rien ne part en cachette. */
+function news(message,priority){ tellBear(message,priority||2).then(()=>{ const p=document.createElement('div'); p.className='told'; p.innerHTML=`<svg><use href="#i-plane"/></svg>${T().told}`; fx.append(p); setTimeout(()=>p.remove(),3400); }).catch(()=>{}); }
+
+/* « Tiens, écoute ça » : la liste SONGS, chaque morceau s'ouvre dans YouTube. En bas, de quoi envoyer une chanson à l'ours. */
+function showSongs(){ const u=T(); blip(7);
+  openSheet(`<h2>${u.listen}</h2><div class="songs">${SONGS.map(s=>`<a class="song" href="${s.u}" target="_blank" rel="noopener noreferrer"><svg><use href="#i-note"/></svg><span><b>${s.t}</b><small>${s.a}</small></span></a>`).join('')}</div><p class="note">${u.tube}</p><div class="own col"><textarea id="songMsg" rows="1" maxlength="200" placeholder="${u.songOwn}"></textarea><button type="button" class="btn" data-song>${u.share}</button></div><button type="button" class="x" data-x>${u.ok}</button>`); }
+
 /* feuille du bas : choix, mot du jour, collection */
 function openSheet(html){ sheet.innerHTML=html; sheet.hidden=false; }
 sheet.addEventListener('click',e=>{ if(e.target.closest('[data-x]')) sheet.hidden=true;
+  if(e.target.closest('[data-song]')){ const f=$('#songMsg'), t=f.value.trim(); if(!t) return f.focus(); sheet.hidden=true; return sendBear(NEWS.song(t),T().songSent); }
   const h=e.target.closest('[data-hint]'); if(h){ $$('.sel',sheet).forEach(b=>b.classList.remove('sel')); h.classList.add('sel'); $('.note',sheet).textContent=HINTS[h.dataset.hint][S.lang]; blip(); } });   // case vide de la collection : Mandu dit où chercher
 if(window.visualViewport) visualViewport.addEventListener('resize',()=>{ sheet.style.bottom=Math.max(0,innerHeight-visualViewport.height-visualViewport.offsetTop)+'px'; });   // le clavier du téléphone ne cache pas la feuille
 document.addEventListener('pointerdown',e=>{ if(!sheet.hidden&&!e.target.closest('#sheet,button')){ sheet.hidden=true; e.stopPropagation(); } },true);

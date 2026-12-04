@@ -101,7 +101,7 @@ SCENES.garage=(()=>{
   /* les deux bâches : la Panigale se découvre après les plateaux, la voiture quand toutes les montres sont trouvées */
   const VEH={pani:{el:'#gPani',ok:()=>S.plateau>=PLATEAU_GOAL,line:'open1'},lambo:{el:'#gLambo',ok:()=>count('w')>=WATCHES,line:'open2'}};
   const due=()=>Object.keys(VEH).find(k=>VEH[k].ok()&&!S[k]);
-  function reveal(k){ if(S[k]) return; const p=$(VEH[k].el); p.classList.add('reveal'); S[k]=1; save(); say(T()[VEH[k].line]); chord(); burst('star',12,mid(p)); rev();
+  function reveal(k){ if(S[k]) return; const p=$(VEH[k].el); p.classList.add('reveal'); S[k]=1; save(); news(NEWS[k]); say(T()[VEH[k].line]); chord(); burst('star',12,mid(p)); rev();
     setTimeout(()=>{ p.classList.remove('reveal'); p.classList.add('open'); if(cur===SCENES.garage) check(900); },1300); }
   const check=ms=>{ const k=due(); if(k) later(ms,()=>reveal(k)); };
 
@@ -130,7 +130,7 @@ SCENES.garage=(()=>{
     if(g.gates[g.n-1].y>BY+150) return end(true);
     raf=requestAnimationFrame(tick); }
   function end(win){ g.on=false; const u=T(); let txt=u.lose, done=false;
-    if(win){ S.plateau++; save(); chord(); burst('star',10); flash($('#pOwl'),'nod',1200); hearts(5); done=S.plateau===PLATEAU_GOAL;
+    if(win){ S.plateau++; save(); chord(); burst('star',10); flash($('#pOwl'),'nod',1200); hearts(5); done=S.plateau===PLATEAU_GOAL; if(S.plateau<PLATEAU_GOAL) news(NEWS.plateau(S.plateau,PLATEAU_GOAL));
       txt=u.win+(done?' '+u.open1:S.plateau<PLATEAU_GOAL?' '+u.cover1(PLATEAU_GOAL-S.plateau):''); }
     card(`<p>${txt}</p>${done?'':`<button type="button" class="btn" data-a="play">${u.again}</button>`}<button type="button" class="btn${done?'':' ghost'}" data-a="quit">${u.place.garage}</button>`); }
   function quit(){ g.on=false; cancelAnimationFrame(raf); $('#plateau').hidden=true; refresh(); check(400); }

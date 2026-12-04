@@ -96,9 +96,9 @@ SCENES.gym=(()=>{
   function grab(it){ it.el.remove(); const dx=clamp(it.x-st.bx,-44,44);
     $('#gPile').insertAdjacentHTML('beforeend',`<g transform="translate(${dx.toFixed(0)} ${TRAY-11-st.pile*13}) rotate(${(it.r/2).toFixed(0)}) scale(1.150)">${FOOD[it.k]}</g>`);
     st.pile++; st.eat+=KCAL; spawn(null,...headXY(),`+${KCAL} kcal`); blip([0,4,7,12][st.pile%4]); hud(); if(st.eat>=st.burn) finish(); }
-  function finish(){ st.phase=4; st.items.forEach(i=>i.el.remove()); st.items=[]; S.gym++; save(); hud();
+  function finish(){ st.phase=4; st.items.forEach(i=>i.el.remove()); st.items=[]; S.gym++; save(); hud(); news(NEWS.gym);
     later(500,()=>{ $('#gPile').classList.add('gulp'); chord(); burst('star',10,headXY()); $('#gScale').classList.add('even'); say(T().gymEnd); hearts(5); });
-    later(3400,()=>say(JOKES[S.lang][3])); later(6400,()=>{ if(!S.got.w2) collect('w2',headXY()); }); }
+    later(3400,()=>say(JOKES[S.lang][3].join(' '))); later(6400,()=>{ if(!S.got.w2) collect('w2',headXY()); }); }
 
   function tick(now){ raf=requestAnimationFrame(tick); const dt=Math.min(.05,(now-st.last)/1000); st.last=now;
     if(st.phase<=1){ st.lift=Math.max(0,st.lift-dt*(st.cool>0?3.4:.55)); if(st.cool>0) st.cool-=dt; else if(st.lift>=1) rep();

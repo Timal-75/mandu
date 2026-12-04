@@ -1,9 +1,11 @@
 /* ===== la colline de Mandu : la maison. Câlin, journée nulle, fais-moi rire, chanson, appeler mon ours. ===== */
 SCENES.hill=(()=>{
-  let root, stage, pet, first=true, taps=0, lastPing=0;
+  let root, stage, pet, first=true, taps=0, lastPing=0, hugT=0, hugTick=0, bad=RAIN.fr, shooN=0, shooMax=3;
   const petXY=()=>{const r=pet.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height*.5]};
   const react=(cls,ms)=>flash(pet,cls,ms);
-  const mood=name=>{ sc++; stopSong(); pet.className=''; if(name)stage.dataset.mood=name; else delete stage.dataset.mood; };   // une seule scène à la fois
+  /* une seule scène à la fois : tout ce qui était en cours s'arrête. Le nuage reprend sa taille, sauf quand il s'en va (clear). */
+  const mood=name=>{ sc++; stopSong(); hugOff(); pet.className=''; delete stage.dataset.kind; if(name!=='clear'){ $('#cloud').style.scale=''; $('#rain').style.opacity=''; }
+    if(name)stage.dataset.mood=name; else delete stage.dataset.mood; };
 
   const html=()=>`
 <div id="wall"></div>
@@ -51,15 +53,42 @@ SCENES.hill=(()=>{
 </main>
 <div class="row2"><button class="chip go" type="button" data-go="map"><svg><use href="#i-map"/></svg><span data-t="map"></span></button><button class="chip" id="wordBtn" type="button"><svg><use href="#i-mail"/></svg><span data-t="word"></span></button></div>`;
 
-  /* les quatre gestes */
-  function hug(){ mood(); react('hug joy bearhug',2400); say(speak(HUG)); burst('heart',10,petXY()); chord(); hearts(3); }
-  function rain(){ const t=RAIN[S.lang]; mood('rain'); say(t[0]);
-    later(3200,()=>say(t[1])); later(6400,()=>{ mood('clear'); react('joy hop',900); say([t[2]+' '+OKAY[0]+'.',OKAY[1]]); burst('flower',7,petXY()); chord(); hearts(3); }); later(11500,()=>mood()); }
-  function lol(){ mood(); react('dance joy wide',2000); say(pick(JOKES[S.lang])); later(2000,()=>{ react('fall joy wide',1500); burst('star',6,petXY()); }); hearts(2); }
-  function song(){ S.sound=true; labels(); save(); mood(); pet.classList.add('sing'); const ms=playSong(), [x,y]=petXY();   // rappuyer : la chanson repart du début
-    [S.lang,...Object.keys(LYRIC).filter(l=>l!==S.lang)].slice(0,3).map(l=>[LYRIC[l]]).concat([LYRIC_KO]).forEach((l,i)=>later(i*ms/4,()=>say(l)));
+  /* ----- câlin : un appui, ou le doigt qui reste et le câlin dure. Un cœur par seconde, et Mandu compte. ----- */
+  const thump=()=>{ if(S.sound){ const t=audio().currentTime; tone(45,t,.14,.16,'sine'); tone(43,t+.2,.2,.12,'sine'); } if(navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive)) navigator.vibrate([35,120,50]); };   // le téléphone bat comme un cœur, là où il sait vibrer
+  function hugOff(){ clearInterval(hugTick); hugT=0; $('#bHug').classList.remove('on'); }
+  function hugStart(){ if(hugT) return; mood(); hugT=Date.now(); pet.classList.add('hug','joy','bearhug'); $('#bHug').classList.add('on'); say(speak(HUG)); burst('heart',8,petXY()); chord(); hearts(3);
+    hugTick=setInterval(()=>{ const n=Math.round((Date.now()-hugT)/1000), [x,y]=petXY(); pet.classList.add('held'); spawn('heart',x+Math.random()*120-60,y-50,n>1?n+' s':''); thump(); if(n>=60) hugEnd(); },1000); }
+  function hugEnd(){ if(!hugT) return; const ms=Date.now()-hugT, n=Math.round(ms/1000), u=T(), long=pet.classList.contains('held'); hugOff();
+    if(!long) return later(Math.max(0,2400-ms),()=>{ pet.classList.remove('hug','joy','bearhug'); if(!S.hug) say(u.hugTip); });   // simple appui : le câlin d'avant, et l'astuce tant qu'elle n'a pas essayé
+    pet.className=''; react('joy hop',900); burst('heart',Math.min(16,4+n),petXY()); chord(); hearts(Math.min(7,n>>1));
+    const best=n>(S.hug|0), first=!S.hug; if(best){ S.hug=n; save(); if(n>=10) news(NEWS.hug(n)); }
+    if(n>=3) say(best&&!first?u.hugBest(n):u.hugLong(n)); }
+
+  /* ----- journée nulle : elle dit laquelle, Mandu répond en conséquence, et c'est elle qui chasse le nuage ----- */
+  const KINDS=['tired','sad','angry','stress'];
+  const askBad=()=>{ const u=T(); openSheet(`<h2>${u.bad}</h2>`+u.badWhy.map((w,i)=>`<button type="button" data-bad="${i}">${w}</button>`).join('')
+    +`<label class="tick"><input type="checkbox" id="badTell"${S.tell===false?'':' checked'}><span>${u.tellBad}</span></label><button type="button" class="x" data-x>${u.x}</button>`); };
+  function rain(i){ bad=(BAD[KINDS[i]]||RAIN)[S.lang]; S.tell=$('#badTell').checked; save(); sheet.hidden=true;
+    mood('rain'); shooN=0; shooMax=i===2?6:3; if(KINDS[i]) stage.dataset.kind=KINDS[i]; say(bad[0]); if(S.tell) news(NEWS.bad(BAD_TEXT[i]),4);
+    later(3800,()=>{ say(bad[1]); if(i===3) pet.classList.add('breath'); }); later(8200,()=>say(T().shoo)); later(26000,sunny); }   // si elle ne touche pas le nuage, le soleil finit par revenir tout seul
+  function shoo(at){ const c=$('#cloud'), k=++shooN/shooMax; c.style.scale=1-k*.45; $('#rain').style.opacity=1-k; flash(c,'hit',300); spawn('star',...at);
+    if(stage.dataset.kind==='angry'){ buzz(); react('hop',560); } else blip(shooN*2);   // énervée : elle se défoule sur le nuage, il en faut le double
+    if(shooN>=shooMax) sunny(); }
+  function sunny(){ mood('clear'); react('joy hop',900); say([bad[2]+' '+OKAY[0]+'.',OKAY[1]]); burst('flower',7,petXY()); chord(); hearts(3); later(6000,()=>mood()); }
+
+  /* ----- fais-moi rire : la phrase, un silence, la chute. Dans l'ordre de la liste, jamais deux fois de suite la même. ----- */
+  const rim=()=>{ if(S.sound){ const t=audio().currentTime; tone(52,t,.1,.14,'sine'); tone(47,t+.13,.12,.14,'sine'); tone(93,t+.3,.35,.03,'square'); } };
+  function lol(){ const list=JOKES[S.lang], i=(S.joke|0)%list.length, j=list[i]; S.joke=i+1; save(); mood(); react('hop',560); say(j[0]);
+    later(1700+j[0].length*30,()=>{ say(j[1]); rim(); react(i?'dance joy wide':'fall joy wide',i?2000:1500); burst('star',6,petXY()); hearts(2); }); }   // la première se joue : il tombe pour de vrai
+
+  /* ----- chanson : Mandu en chante trois, et il a une liste à faire écouter ----- */
+  const askSong=()=>{ const u=T(); openSheet(`<h2>${u.sing}</h2>`+u.tunes.map((w,i)=>`<button type="button" data-tune="${i}">${w}</button>`).join('')
+    +`<button type="button" class="more" data-songs>${u.listen}</button><button type="button" class="x" data-x>${u.x}</button>`); };
+  function song(n){ sheet.hidden=true; S.sound=true; labels(); save(); mood(); pet.classList.add('sing'); const ms=playSong(n), [x,y]=petXY(), L=LYRICS[n];   // rechoisir : la chanson repart du début
+    [S.lang,...Object.keys(UI).filter(l=>l!==S.lang)].slice(0,3).map(l=>[L[l]]).concat([L.ko]).forEach((l,i)=>later(i*ms/4,()=>say(l)));
     for(let i=0;i<ms/600;i++) later(i*600,()=>spawn('note',x+Math.random()*140-70,y-70));
-    later(ms+400,()=>{ mood(); react('joy hop',900); burst('heart',6,petXY()); hearts(3); }); }
+    later(ms+400,()=>{ mood(); hearts(3); if(n===1){ pet.classList.add('sleep'); return say('z z z…'); }   // après la berceuse, c'est lui qui dort
+      react('joy hop',900); burst(n?'star':'heart',n?10:6,petXY()); }); }
 
   /* prévenir l'ours : notification envoyée par ntfy.sh */
   const askPing=()=>{ const u=T(); openSheet(`<h2>${u.ask}</h2>`+u.why.map((w,i)=>`<button type="button" data-why="${i}">${w}</button>`).join('')
@@ -67,12 +96,10 @@ SCENES.hill=(()=>{
   /* i : numéro d'un message tout prêt. own : le message qu'elle a écrit elle-même, envoyé mot pour mot. */
   async function ping(i,own){ const u=T(), low=(own||'').toLowerCase(), r=own&&(REPLIES.find(r=>r.k&&r.k.some(k=>low.includes(k)))||REPLIES[REPLIES.length-1]);
     sheet.hidden=true; if(Date.now()-lastPing<45000){ say(u.wait); return; }
-    react('throw joy',1200); const [x,y]=petXY(), pl=document.createElement('div'); pl.className='plane'; pl.style.cssText=`left:${x+40}px;top:${y-60}px`;
-    pl.innerHTML='<svg width="52" height="52"><use href="#i-plane"/></svg>'; fx.append(pl); setTimeout(()=>pl.remove(),1700);
-    const message=own?`Elle t’écrit : « ${own} »`:PING_TEXT[i], priority=(own?r.urgent:i===3||i===4)?5:4; let reply;
-    try{ if(RELAY){ if(own) say(u.sending);   // le relais prévient l'ours et, pour un message libre, rapporte la réponse de Mandu. Sans en-tête : pas d'aller-retour de contrôle en plus.
-        const res=await fetch(RELAY,{method:'POST',body:JSON.stringify({message,priority,own:own||'',lang:S.lang,nick:pick(NICKS)}),signal:AbortSignal.timeout?AbortSignal.timeout(20000):undefined}); if(!res.ok) throw 0; reply=(await res.json()).reply; }
-      else{ const res=await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:TOPIC,title:'Mandu',message,tags:['bear'],priority})}); if(!res.ok) throw 0; }
+    react('throw joy',1200); const [x,y]=petXY(); plane(x+40,y-60);
+    const message=own?`Elle t’écrit : « ${own} »`:PING_TEXT[i], priority=(own?r.urgent:i===3||i===4)?5:4;
+    try{ if(RELAY&&own) say(u.sending);   // avec le relais, un message libre revient avec la réponse de Mandu
+      const reply=await tellBear(message,priority,own);
       lastPing=Date.now(); say(reply||(own?r[S.lang]:u.sent)); burst('heart',5,petXY()); chord(); flash($('#boat'),'hey',1600); }
     catch(e){ say(u.fail); } }
 
@@ -82,6 +109,7 @@ SCENES.hill=(()=>{
   /* toucher n'importe où */
   function tap(e){
     if(e.target.closest('button')) return;
+    if(stage.dataset.mood==='rain'&&e.target.closest('#cloud')) return shoo([e.clientX,e.clientY]);
     const wasAsleep=pet.classList.contains('sleep'); if(wasAsleep) pet.classList.remove('sleep');
     if(stage.dataset.mood) return;
     const r=pet.getBoundingClientRect(), dx=e.clientX-(r.left+r.width/2), dy=e.clientY-(r.top+r.height*.55), d=Math.hypot(dx,dy)||1;
@@ -94,15 +122,23 @@ SCENES.hill=(()=>{
     if(e.clientY<innerHeight*.3){ wish(e.clientX,e.clientY); return; }
     if(e.target.closest('#pet')){ S.acc=(S.acc+1)%(unlocked()+1); wear(); react('hop joy',600); burst('heart',3,petXY()); hearts(1); if(!wasAsleep) return; }
     else { react('hop',560); spawn(pick(['heart','heart','star','flower']),e.clientX,e.clientY,taps%3?'':pick(STICKERS[S.lang])); hearts(1); }
-    if(wasAsleep||taps%4===1) say(speak(wasAsleep?GREET.night:MESSAGES));
+    if(wasAsleep||taps%4===1) say(speak(wasAsleep&&TIME==='night'?GREET.night:MESSAGES));
   }
 
   return {id:'hill',html,
     init(r){ root=r; stage=$('#stage',r); pet=$('#pet',r);
       r.addEventListener('pointerdown',tap);
-      $('#bHug').onclick=hug; $('#bRain').onclick=rain; $('#bLol').onclick=lol; $('#bSong').onclick=song; $('#bPing').onclick=askPing; $('#wordBtn').onclick=showWord;
-      sheet.addEventListener('click',e=>{ const w=e.target.dataset.why; if(w!==undefined) return ping(+w);
+      $('#bRain').onclick=askBad; $('#bLol').onclick=lol; $('#bSong').onclick=askSong; $('#bPing').onclick=askPing; $('#wordBtn').onclick=showWord;
+      const h=$('#bHug');   // le câlin se tient : appui, puis relâché
+      h.addEventListener('pointerdown',e=>{ try{ h.setPointerCapture(e.pointerId); }catch(err){} hugStart(); });
+      ['pointerup','pointercancel','lostpointercapture'].forEach(n=>h.addEventListener(n,hugEnd));
+      h.addEventListener('contextmenu',e=>e.preventDefault());
+      h.addEventListener('keydown',e=>{ if((e.key===' '||e.key==='Enter')&&!e.repeat){ e.preventDefault(); hugStart(); } });
+      h.addEventListener('keyup',e=>{ if(e.key===' '||e.key==='Enter') hugEnd(); });
+      sheet.addEventListener('click',e=>{ const d=e.target.dataset; if(d.why!==undefined) return ping(+d.why); if(d.bad!==undefined) return rain(+d.bad); if(d.tune!==undefined) return song(+d.tune);
+        if(e.target.closest('[data-songs]')) return showSongs();
         if(e.target.closest('[data-own]')){ const t=$('#ownMsg').value.trim(); if(t) ping(0,t); else $('#ownMsg').focus(); } }); },
+    leave(){ mood(); },
     enter(){ mood();
       if(first&&TIME==='night'){ pet.classList.add('sleep'); say('z z z…'); }
       else { say(speak(first?GREET[TIME]:MESSAGES)); if(first) this.weather(); }
