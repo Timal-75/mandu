@@ -60,7 +60,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .shoot{position:absolute;width:110px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#fff);animation:shoot .9s ease-out forwards}
 .shoot::after{content:"";position:absolute;right:-5px;top:-4px;width:11px;height:11px;border-radius:50%;background:#FFF3C4;box-shadow:0 0 0 2px rgba(59,42,32,.25)}
 @keyframes shoot{from{transform:translate(-150px,-70px) rotate(25deg);opacity:0}30%{opacity:1}to{transform:translate(30px,14px) rotate(25deg);opacity:0}}
-#moto{position:absolute;left:-19%;bottom:43%;width:34%;z-index:-1;transform:rotate(-3deg)}
+#moto{position:absolute;left:-23%;bottom:40%;width:42%;z-index:-1}
 #can{position:absolute;right:-3%;bottom:4%;width:9%}
 .vroom{animation:vroom .2s linear 6}
 @keyframes vroom{50%{translate:2px -2px}}
@@ -253,7 +253,21 @@ button{font:inherit;color:inherit;cursor:pointer}
       <path class="st" d="M26 186v34a94 20 0 0 0 188 0v-34a94 20 0 0 1-188 0z" fill="#E9C98F"/>
       <path d="M26 204a94 20 0 0 0 188 0" fill="none" stroke="rgba(59,42,32,.3)" stroke-width="3"/>
     </svg>
-    <svg id="moto" viewBox="0 0 120 70" aria-hidden="true"><g stroke="#3B2A20" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="24" cy="50" r="15" fill="#4A4A55"/><circle cx="96" cy="50" r="15" fill="#4A4A55"/><circle cx="24" cy="50" r="6" fill="#D9D9E0" stroke-width="2"/><circle cx="96" cy="50" r="6" fill="#D9D9E0" stroke-width="2"/><path d="M96 50L82 22" fill="none"/><path d="M30 30l24-10h22l14 6 8 12-12 8H44l-14-6z" fill="#E5484D"/><path d="M14 28l20-4 12 4-10 6z" fill="#E5484D"/><path d="M76 20l8-8 6 4-4 8z" fill="#BFE3F7"/><path d="M46 24h20l-4-5H50z" fill="#3B2A20"/></g></svg>
+    <svg id="moto" viewBox="0 0 160 100" aria-hidden="true"><g stroke="#3B2A20" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M34 70L78 60" fill="none" stroke-width="7"/><path d="M126 70L108 30" fill="none" stroke-width="7"/>
+      <circle cx="34" cy="70" r="20" fill="#2E2E38"/><circle cx="126" cy="70" r="20" fill="#2E2E38"/>
+      <circle cx="34" cy="70" r="10" fill="#C9CED8" stroke-width="2"/><circle cx="126" cy="70" r="10" fill="#C9CED8" stroke-width="2"/>
+      <circle cx="34" cy="70" r="2.5" fill="#3B2A20" stroke="none"/><circle cx="126" cy="70" r="2.5" fill="#3B2A20" stroke="none"/>
+      <path d="M58 61l-32 9v-8l30-9z" fill="#9AA3B5"/>
+      <path d="M64 48h36l8 16-12 12H70L60 64z" fill="#4A4A55"/>
+      <path d="M20 28l32 3 10 13-28-2z" fill="#D7262E"/>
+      <path d="M50 31h28l-6 11H48z" fill="#3B2A20"/>
+      <path d="M72 32q16-15 36-6l-8 16H74z" fill="#D7262E"/>
+      <path d="M100 27l20 3 13 13-4 12-18 6-13 15-22-4 8-24z" fill="#D7262E"/>
+      <path d="M107 17l15 9-2 6-17-4z" fill="#BFE3F7"/>
+      <path d="M124 34l9 9-3 6-10-6z" fill="#FFF3C4" stroke-width="2"/>
+      <path d="M90 48l18 3-12 16z" fill="#A81C24" stroke-width="2"/>
+    </g></svg>
     <svg id="can" viewBox="0 0 20 34" aria-hidden="true"><g stroke="#3B2A20" stroke-width="2" stroke-linejoin="round"><rect x="6" y="1" width="8" height="4" rx="1" fill="#9AA3B5"/><rect x="2" y="4" width="16" height="28" rx="3" fill="#C9D3E0"/><path d="M2 13h16v10H2z" fill="#3D5A80"/></g></svg>
     <div class="paw" id="pawL"></div><div class="paw" id="pawR"></div>
   </div>
@@ -327,16 +341,16 @@ const BEAR={fr:[['C’est ton ours. Il te fait coucou, {n}.'],['Il rame vers toi
 const CAN={fr:[['Une Red Bull pour {n}. Mandu n’y touche pas, promis.']],nl:[['Een Red Bull voor {n}. Mandu blijft eraf, beloofd.']],en:[['A Red Bull for {n}. Mandu won’t touch it, promise.']],tr:[['{n} için bir Red Bull. Mandu dokunmaz, söz.']]};
 const LYRIC={fr:'Je pense à toi',nl:'Ik denk aan jou',en:'I think of you',tr:'Aklımdasın'}, LYRIC_KO=K('보고 싶어, 사랑해','tu me manques, je t’aime','ik mis je, ik hou van je','I miss you, I love you','seni özledim, seni seviyorum');
 const UI={fr:{hug:'Câlin',rain:'Journée nulle',lol:'Fais-moi rire',song:'Chanson',ping:'Appeler mon ours',ask:'Qu’est-ce que je dis à ton ours ?',
-   why:['J’ai besoin d’un câlin','Appelle-moi','Tu me manques','Viens vite','J’ai un problème','J’ai besoin d’une Red Bull'],x:'Annuler',sent:'C’est parti. Ton ours est prévenu.',fail:'Ça n’est pas parti. Réessaie dans un instant.',wait:'Ton ours vient d’être prévenu. Laisse-lui une minute.',look:'Mandu a un nouveau look !',hearts:'cœurs donnés à Mandu',
+   why:['J’ai besoin d’un câlin','Appelle-moi','Tu me manques','Viens vite','J’ai un problème','J’ai besoin d’une Red Bull'],x:'Annuler',sent:'C’est parti. Ton ours est prévenu.',fail:'Ça n’est pas parti. Réessaie dans un instant.',wait:'Ton ours vient d’être prévenu. Laisse-lui une minute.',look:'Mandu a un nouveau look !',hearts:'cœurs donnés à Mandu',days:'jours',
    d:[n=>`${n} jours ensemble.`,(n,d)=>`Nos ${n} jours, dans ${d} jours.`,d=>`L’anniversaire de ton ours, dans ${d} jours.`,d=>`Ton anniversaire, dans ${d} jours.`]},
  nl:{hug:'Knuffel',rain:'Rotdag',lol:'Laat me lachen',song:'Liedje',ping:'Roep mijn beer',ask:'Wat zeg ik tegen je beer?',
-   why:['Ik wil een knuffel','Bel me','Ik mis je','Kom snel','Ik heb een probleem','Ik heb een Red Bull nodig'],x:'Annuleren',sent:'Verstuurd. Je beer weet het.',fail:'Niet gelukt. Probeer het zo nog eens.',wait:'Je beer weet het net. Geef hem een minuutje.',look:'Mandu heeft een nieuwe look!',hearts:'hartjes voor Mandu',
+   why:['Ik wil een knuffel','Bel me','Ik mis je','Kom snel','Ik heb een probleem','Ik heb een Red Bull nodig'],x:'Annuleren',sent:'Verstuurd. Je beer weet het.',fail:'Niet gelukt. Probeer het zo nog eens.',wait:'Je beer weet het net. Geef hem een minuutje.',look:'Mandu heeft een nieuwe look!',hearts:'hartjes voor Mandu',days:'dagen',
    d:[n=>`${n} dagen samen.`,(n,d)=>`Onze ${n} dagen, over ${d} dagen.`,d=>`Je beer is jarig over ${d} dagen.`,d=>`Jij bent jarig over ${d} dagen.`]},
  en:{hug:'Hug',rain:'Bad day',lol:'Make me laugh',song:'Song',ping:'Call my bear',ask:'What do I tell your bear?',
-   why:['I need a hug','Call me','I miss you','Come quick','I have a problem','I need a Red Bull'],x:'Cancel',sent:'Sent. Your bear knows.',fail:'It didn’t go through. Try again in a moment.',wait:'Your bear was just told. Give him a minute.',look:'Mandu has a new look!',hearts:'hearts given to Mandu',
+   why:['I need a hug','Call me','I miss you','Come quick','I have a problem','I need a Red Bull'],x:'Cancel',sent:'Sent. Your bear knows.',fail:'It didn’t go through. Try again in a moment.',wait:'Your bear was just told. Give him a minute.',look:'Mandu has a new look!',hearts:'hearts given to Mandu',days:'days',
    d:[n=>`${n} days together.`,(n,d)=>`Our ${n} days, in ${d} days.`,d=>`Your bear’s birthday, in ${d} days.`,d=>`Your birthday, in ${d} days.`]},
  tr:{hug:'Sarıl',rain:'Kötü gün',lol:'Güldür beni',song:'Şarkı',ping:'Ayıcığımı çağır',ask:'Ayıcığına ne diyeyim?',
-   why:['Sarılmak istiyorum','Beni ara','Seni özledim','Çabuk gel','Bir sorunum var','Bir Red Bull lazım'],x:'Vazgeç',sent:'Gönderildi. Ayıcığın haberdar.',fail:'Gönderilemedi. Biraz sonra tekrar dene.',wait:'Ayıcığına az önce haber verildi. Bir dakika bekle.',look:'Mandu’nun yeni bir görünüşü var!',hearts:'kalp Mandu’ya verildi',
+   why:['Sarılmak istiyorum','Beni ara','Seni özledim','Çabuk gel','Bir sorunum var','Bir Red Bull lazım'],x:'Vazgeç',sent:'Gönderildi. Ayıcığın haberdar.',fail:'Gönderilemedi. Biraz sonra tekrar dene.',wait:'Ayıcığına az önce haber verildi. Bir dakika bekle.',look:'Mandu’nun yeni bir görünüşü var!',hearts:'kalp Mandu’ya verildi',days:'gün',
    d:[n=>`${n} gündür birlikteyiz.`,(n,d)=>`${n}. günümüze ${d} gün kaldı.`,d=>`Ayıcığının doğum gününe ${d} gün kaldı.`,d=>`Doğum gününe ${d} gün kaldı.`]}};
 const PING_TEXT=['Elle a besoin d’un câlin','Elle veut que tu l’appelles','Tu lui manques','Elle a besoin de toi maintenant','Elle a un problème','Elle a besoin d’une Red Bull'];   // ce que reçoit le téléphone
 const UNLOCK=[10,30,60,100,150];              // cœurs nécessaires pour chaque accessoire
@@ -368,7 +382,7 @@ function hearts(n){ const before=unlocked(); S.hearts+=n; $('#count').textConten
   if(unlocked()>before){ S.acc=unlocked(); wear(); react('joy hop',900); burst('star',8); say([UI[S.lang].look]); chord(); } save(); }
 function labels(){ const u=UI[S.lang]; document.documentElement.lang=S.lang; $('#langBtn').textContent=S.lang.toUpperCase();
   for(const [id,k] of [['bHug','hug'],['bRain','rain'],['bLol','lol'],['bSong','song'],['bPing','ping']]) $('#'+id+' span').textContent=u[k];
-  $('#jar').setAttribute('aria-label',S.hearts+' '+u.hearts); $('#soundBtn').setAttribute('aria-pressed',S.sound); }
+  $('#jar').setAttribute('aria-label',S.hearts+' '+u.hearts); $('#dday').textContent=together+' '+u.days; $('#soundBtn').setAttribute('aria-pressed',S.sound); }
 
 /* son : petite boîte à musique, mélodie originale */
 let ac, songOut=null; const audio=()=>ac||(ac=new (window.AudioContext||window.webkitAudioContext)());
@@ -437,7 +451,7 @@ function wish(x,y){ const st=document.createElement('div'); st.className='shoot'
 /* compteur de jours ensemble, façon D+ coréen ; anniversaires : 4 janvier (l'ours) et 4 août (elle) */
 const DAY=864e5, today=new Date(new Date().toDateString()), together=Math.round((today-new Date(START+'T00:00'))/DAY);
 const until=(m,dd)=>{ const t=new Date(today.getFullYear(),m-1,dd); if(t<today) t.setFullYear(t.getFullYear()+1); return Math.round((t-today)/DAY); };
-let dTurn=0; $('#dday').textContent='D+'+together;
+let dTurn=0;
 $('#dday').onclick=()=>{ const f=UI[S.lang].d, n=(Math.floor(together/100)+1)*100; say([[f[0](together),f[1](n,n-together),f[2](until(1,4)),f[3](until(8,4))][dTurn++%4]]); burst('heart',3); };
 
 $('#count').textContent=S.hearts; wear(); labels();
