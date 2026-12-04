@@ -92,7 +92,7 @@ export default {
     try { b = JSON.parse(await request.text()); } catch { return json({ ok: false }, 400, cors); }
     const message = typeof b?.message === 'string' ? b.message.trim() : '';
     const own = typeof b?.own === 'string' ? b.own.trim() : '';
-    if (!message || message.length > 400 || own.length > 240) return json({ ok: false }, 400, cors);
+    if (!message || message.length > 1000 || own.length > 240) return json({ ok: false }, 400, cors);
     const priority = [2, 3, 5].includes(b.priority) ? b.priority : 4;
     const lang = LANGS[b.lang] ? b.lang : 'fr';
     const nick = typeof b.nick === 'string' ? b.nick.slice(0, 30) : '';

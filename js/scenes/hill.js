@@ -51,7 +51,7 @@ SCENES.hill=(()=>{
     <button class="act" id="bPing" type="button"><i><svg><use href="#i-plane"/></svg></i><span data-t="ping"></span></button>
   </nav>
 </main>
-<div class="row2"><button class="chip go" type="button" data-go="map"><svg><use href="#i-map"/></svg><span data-t="map"></span></button><button class="chip" id="wordBtn" type="button"><svg><use href="#i-mail"/></svg><span data-t="word"></span></button></div>`;
+<div class="row2"><button class="chip go" type="button" data-go="map"><svg><use href="#i-map"/></svg><span data-t="map"></span></button><button class="chip" id="diaryBtn" type="button"><svg><use href="#i-book"/></svg><span data-t="diary"></span></button><button class="chip" id="wordBtn" type="button"><svg><use href="#i-mail"/></svg><span data-t="word"></span></button></div>`;
 
   /* ----- câlin : un appui, ou le doigt qui reste et le câlin dure. Un cœur par seconde, et Mandu compte. ----- */
   const thump=()=>{ if(S.sound){ const t=audio().currentTime; tone(45,t,.14,.16,'sine'); tone(43,t+.2,.2,.12,'sine'); } if(navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive)) navigator.vibrate([35,120,50]); };   // le téléphone bat comme un cœur, là où il sait vibrer
@@ -78,8 +78,11 @@ SCENES.hill=(()=>{
 
   /* ----- fais-moi rire : la phrase, un silence, la chute. Dans l'ordre de la liste, jamais deux fois de suite la même. ----- */
   const rim=()=>{ if(S.sound){ const t=audio().currentTime; tone(52,t,.1,.14,'sine'); tone(47,t+.13,.12,.14,'sine'); tone(93,t+.3,.35,.03,'square'); } };
-  function lol(){ const list=JOKES[S.lang], i=(S.joke|0)%list.length, j=list[i]; S.joke=i+1; save(); seen('j'+i); mood(); react('hop',560); say(j[0]);
-    later(1700+j[0].length*30,()=>{ say(j[1]); rim(); react(i?'dance joy wide':'fall joy wide',i?2000:1500); burst('star',6,petXY()); hearts(2); }); }   // la première se joue : il tombe pour de vrai
+  /* l'ordre : trois blagues de sa langue, puis un jeu de mots coréen (AJAE) et son explication, tant qu'il en reste. Renvoie [la blague, son numéro au carnet]. */
+  const joke=i=>{ const L=JOKES[S.lang], a=AJAE.length, k=i>>2; return i<4*a?(i%4===3?[AJAE[k],L.length+k]:[L[i-k],i-k]):[L[i-a],i-a]; };
+  const len=m=>typeof m==='string'?m.length:m[0].length+m[1][S.lang].length;
+  function lol(){ const n=JOKES[S.lang].length+AJAE.length, i=(S.joke|0)%n, [j,id]=joke(i); S.joke=i+1; save(); seen('j'+id); mood(); react('hop',560); say(j[0]);
+    later(1700+len(j[0])*30,()=>{ say(j[1]); rim(); react(id?'dance joy wide':'fall joy wide',id?2000:1500); burst('star',6,petXY()); hearts(2); }); }   // la première se joue : il tombe pour de vrai
 
   /* ----- chanson : Mandu en chante trois, et il a une liste à faire écouter ----- */
   const askSong=()=>{ const u=T(); openSheet(`<h2>${u.sing}</h2>`+u.tunes.map((w,i)=>`<button type="button" data-tune="${i}">${w}</button>`).join('')
@@ -90,6 +93,22 @@ SCENES.hill=(()=>{
     later(ms+400,()=>{ mood(); hearts(3); if(n===1){ pet.classList.add('sleep'); return say('z z z…'); }   // après la berceuse, c'est lui qui dort
       react('joy hop',900); burst(n?'star':'heart',n?10:6,petXY()); }); }
 
+  /* ----- son journal : il reste sur son appareil (S.diary, la plus récente en premier). Rien ne part tout seul et l'ours n'est pas prévenu qu'elle écrit.
+     Pour partager : elle ouvre une page, garde ce qu'elle veut dans une copie, et envoie. Sa page, elle, ne change pas. ----- */
+  const day=(d,full)=>new Date(d).toLocaleString(S.lang,{weekday:full?'long':undefined,day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+  function showDiary(){ const u=T(); blip(5);
+    openSheet(`<h2>${u.diaryT}</h2><div class="own col"><textarea id="diaryMsg" rows="4" maxlength="2000" placeholder="${u.diaryPh}">${esc(S.draft||'')}</textarea><button type="button" class="btn" data-dkeep>${u.diaryKeep}</button></div>`
+      +(S.diary.length?`<div class="songs pages">${S.diary.map((p,i)=>`<button type="button" class="page" data-dpage="${i}"><b>${day(p.d)}${p.s?`<i>${u.diaryMark}</i>`:''}</b><span>${esc(p.t.slice(0,90))}</span></button>`).join('')}</div>`:'')
+      +`<p class="note">${u.diaryNote}</p><button type="button" class="x" data-x>${u.ok}</button>`); }
+  function keepPage(){ const f=$('#diaryMsg'), t=f.value.trim(); if(!t) return f.focus(); S.diary.unshift({d:Date.now(),t}); S.draft=''; save(); seen('xdiary');
+    sheet.hidden=true; mood(); react('hop joy',700); say(T().diaryKept); chord(); }
+  function showPage(i){ const u=T(), p=S.diary[i]; if(!p) return showDiary();
+    openSheet(`<h2>${day(p.d,1)}</h2><p class="read">${esc(p.t)}</p><button type="button" class="more" data-dshare="${i}">${u.share}</button><button type="button" data-ddel="${i}">${u.diaryDel}</button><button type="button" class="x" data-dback>${u.back}</button>`); }
+  function sharePage(i){ const u=T(), p=S.diary[i];
+    openSheet(`<h2>${u.share}</h2><p class="note">${u.diaryPart}</p><div class="own col"><textarea id="diaryCut" rows="5" maxlength="600">${esc(p.t.slice(0,600))}</textarea><button type="button" class="btn" data-dsend="${i}">${u.send}</button></div><button type="button" class="x" data-dpage="${i}">${u.back}</button>`); }
+  function sendPage(i){ const f=$('#diaryCut'), t=f.value.trim(), p=S.diary[i]; if(!t) return f.focus(); sheet.hidden=true; mood();
+    sendBear(NEWS.diary(t),T().diarySent).then(ok=>{ if(ok){ p.s=1; save(); } }); }   // « envoyé » ne s'affiche que si c'est vraiment parti
+  function delPage(b){ if(!b.dataset.sure){ b.dataset.sure=1; b.textContent=T().diarySure; return; } S.diary.splice(+b.dataset.ddel,1); save(); showDiary(); }   // deux appuis pour supprimer
   /* prévenir l'ours : notification envoyée par ntfy.sh */
   const askPing=()=>{ const u=T(); openSheet(`<h2>${u.ask}</h2>`+u.why.map((w,i)=>`<button type="button" data-why="${i}">${w}</button>`).join('')
     +(OWN_MESSAGE?`<div class="own"><textarea id="ownMsg" rows="2" maxlength="240" placeholder="${u.own}"></textarea><button type="button" class="btn" data-own>${u.send}</button></div>`:'')+`<button type="button" class="x" data-x>${u.x}</button>`); };
@@ -128,14 +147,18 @@ SCENES.hill=(()=>{
   return {id:'hill',html,
     init(r){ root=r; stage=$('#stage',r); pet=$('#pet',r);
       r.addEventListener('pointerdown',tap);
-      $('#bRain').onclick=askBad; $('#bLol').onclick=lol; $('#bSong').onclick=askSong; $('#bPing').onclick=askPing; $('#wordBtn').onclick=showWord;
+      $('#bRain').onclick=askBad; $('#bLol').onclick=lol; $('#bSong').onclick=askSong; $('#bPing').onclick=askPing; $('#wordBtn').onclick=showWord; $('#diaryBtn').onclick=showDiary;
       const h=$('#bHug');   // le câlin se tient : appui, puis relâché
       h.addEventListener('pointerdown',e=>{ try{ h.setPointerCapture(e.pointerId); }catch(err){} hugStart(); });
       ['pointerup','pointercancel','lostpointercapture'].forEach(n=>h.addEventListener(n,hugEnd));
       h.addEventListener('contextmenu',e=>e.preventDefault());
       h.addEventListener('keydown',e=>{ if((e.key===' '||e.key==='Enter')&&!e.repeat){ e.preventDefault(); hugStart(); } });
       h.addEventListener('keyup',e=>{ if(e.key===' '||e.key==='Enter') hugEnd(); });
+      sheet.addEventListener('input',e=>{ if(e.target.id==='diaryMsg'){ S.draft=e.target.value; save(); } });   // ce qu'elle écrit n'est pas perdu si la feuille se ferme
       sheet.addEventListener('click',e=>{ const d=e.target.dataset; if(d.why!==undefined) return ping(+d.why); if(d.bad!==undefined) return rain(+d.bad); if(d.tune!==undefined) return song(+d.tune);
+        const q=a=>e.target.closest('[data-'+a+']'); let b;
+        if(q('dkeep')) return keepPage(); if(b=q('dpage')) return showPage(+b.dataset.dpage); if(q('dback')) return showDiary();
+        if(b=q('dshare')) return sharePage(+b.dataset.dshare); if(b=q('dsend')) return sendPage(+b.dataset.dsend); if(b=q('ddel')) return delPage(b);
         if(e.target.closest('[data-songs]')) return showSongs();
         if(e.target.closest('[data-own]')){ const t=$('#ownMsg').value.trim(); if(t) ping(0,t); else $('#ownMsg').focus(); } }); },
     leave(){ mood(); },

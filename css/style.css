@@ -35,6 +35,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #soundBtn[aria-pressed=false]{opacity:.55}
 .row2{position:absolute;left:0;right:0;top:var(--bar);max-width:520px;margin:0 auto;padding:0 .8rem;display:flex;justify-content:space-between;z-index:4;pointer-events:none}
 .row2>*{pointer-events:auto}
+@media (max-width:400px){.row2{gap:.3rem}.row2 .chip{padding:0 .5rem;gap:.25rem;font-size:.86rem}}   /* trois boutons sur un petit téléphone */
 #wordBtn{position:relative}
 .unread #wordBtn::after{content:"";position:absolute;right:-3px;top:-3px;width:.8rem;height:.8rem;border-radius:50%;background:var(--red);border:2.5px solid var(--ink)}
 
@@ -91,6 +92,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 #sheet .song:active{transform:translateY(3px);box-shadow:none}
 .songs{display:grid;gap:.55rem;max-height:36vh;overflow:auto;padding:0 .2rem 4px 0;overscroll-behavior:contain}
 .own.col{grid-template-columns:1fr}
+/* journal : la liste des pages, une page ouverte */
+.pages{max-height:26vh}
+#diaryMsg{min-height:5.5rem}
+#sheet .page{display:grid;gap:.1rem;text-align:left;padding:.5rem .8rem;font-weight:500}
+.page b{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;font-weight:600}
+.page i{font-style:normal;font-size:.8rem;font-weight:600;color:var(--red,#E5484D);white-space:nowrap}
+.page span{font-size:.95rem;opacity:.7;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.read{margin:0;padding:.7rem .9rem;max-height:38vh;overflow:auto;background:#FFF8E1;border:3px solid var(--ink);border-radius:16px;font-size:1.05rem;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
 #sheet .more{background:var(--sun)}
 .bar{height:.8rem;background:#fff;border:3px solid var(--ink);border-radius:99px;overflow:hidden}
 .bar i{display:block;height:100%;min-width:.5rem;background:var(--blush);border-right:3px solid var(--ink)}

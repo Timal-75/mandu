@@ -5,7 +5,7 @@ const QS=new URLSearchParams(location.search);
 /* sauvegarde sur l'appareil */
 const S=(()=>{try{return JSON.parse(localStorage.getItem('mandu'))||{}}catch(e){return{}}})();
 const save=()=>{try{localStorage.setItem('mandu',JSON.stringify(S))}catch(e){}};
-S.hearts|=0; S.acc|=0; S.plateau|=0; S.gym|=0; S.got=S.got||{}; S.seen=S.seen||{}; if(S.sound===undefined)S.sound=true;
+S.hearts|=0; S.acc|=0; S.plateau|=0; S.gym|=0; S.got=S.got||{}; S.seen=S.seen||{}; S.diary=S.diary||[]; if(S.sound===undefined)S.sound=true;
 if(!UI[S.lang])S.lang=({fr:'fr',nl:'nl',tr:'tr'})[(navigator.language||'').slice(0,2)]||'en';
 const T=()=>UI[S.lang];
 
@@ -78,8 +78,8 @@ function collect(id,at,line){ if(S.got[id]) return false; S.got[id]=1; save(); c
 let boatTaps=0; const bearGift=at=>!S.got.w6&&++boatTaps>=3&&collect('w6',at,WATCH_GIFT[S.lang]);   // la sixième montre : il faut insister auprès de l'ours, sur sa barque
 /* le carnet : tout ce qu'elle a déjà découvert. S.seen garde un identifiant par découverte, la première lettre dit la famille :
    j blague, g secret du décor, s forme de fumée, t mélodie, b journée nulle, d vœu, p lieu, x exploit. */
-const TALLY=[['joke','j',()=>JOKES.fr.length],['gag','g',()=>Object.keys(GAGS).length],['shape','s',()=>CHICHA.shape.length],['tune','t',()=>TUNES.length],['bad','b',()=>BAD_TEXT.length],
-  ['wish','d',()=>DREAMS.fr.length],['place','p',()=>Object.keys(SCENES).length],['extra','x',()=>4]];
+const TALLY=[['joke','j',()=>JOKES.fr.length+AJAE.length],['gag','g',()=>Object.keys(GAGS).length],['shape','s',()=>CHICHA.shape.length],['tune','t',()=>TUNES.length],['bad','b',()=>BAD_TEXT.length],
+  ['wish','d',()=>DREAMS.fr.length],['place','p',()=>Object.keys(SCENES).length],['extra','x',()=>5]];
 const tally=()=>{ const n=k=>Object.keys(S.seen).filter(id=>id[0]===k).length; return [...TALLY.map(([c,k,max])=>[c,Math.min(n(k),max()),max()]),['look',unlocked(),UNLOCK.length],['ride',(S.pani?1:0)+(S.lambo?1:0),2]]; };
 const total=()=>{ const t=tally(); return [t.reduce((a,c)=>a+c[1],0)+count('w')+count('c'),t.reduce((a,c)=>a+c[2],0)+WATCHES+CANS]; };
 function seen(id){ if(S.seen[id]) return false; S.seen[id]=1; save(); const [a,b]=total(); if(a%10===0) news(NEWS.tally(a,b)); return true; }   // toutes les dix découvertes, l'ours a des nouvelles (si elle l'a voulu)
@@ -94,7 +94,7 @@ async function tellBear(message,priority,own){ let res;
   res=await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:TOPIC,title:'Mandu',message,tags:['bear'],priority})}); if(!res.ok) throw 0; return ''; }
 function plane(x,y){ const pl=document.createElement('div'); pl.className='plane'; pl.style.cssText=`left:${x}px;top:${y}px`; pl.innerHTML='<svg width="52" height="52"><use href="#i-plane"/></svg>'; fx.append(pl); setTimeout(()=>pl.remove(),1700); }
 /* un envoi qu'elle demande (une chanson, une commande) : l'avion part, Mandu confirme */
-async function sendBear(message,ok){ plane(innerWidth/2,innerHeight*.62); try{ await tellBear(message,4); say(ok); chord(); burst('heart',5); }catch(e){ say(T().fail); } }
+async function sendBear(message,ok){ plane(innerWidth/2,innerHeight*.62); try{ await tellBear(message,4); say(ok); chord(); burst('heart',5); return true; }catch(e){ say(T().fail); return false; } }
 /* une étape du jeu : l'ours ne la reçoit que si elle l'a voulu (S.follow). Tant qu'elle n'a rien dit, Mandu pose la question, une fois par visite,
    après la première étape ; la case reste dans la collection. always : un envoi qu'elle vient de cocher elle-même (journée nulle).
    Chaque envoi s'affiche à l'écran : rien ne part en cachette. */
@@ -108,7 +108,8 @@ function news(message,priority,always){
 function showSongs(){ const u=T(); blip(7);
   openSheet(`<h2>${u.listen}</h2><div class="songs">${SONGS.map(s=>`<a class="song" href="${s.u}" target="_blank" rel="noopener noreferrer"><svg><use href="#i-note"/></svg><span><b>${s.t}</b><small>${s.a}</small></span></a>`).join('')}</div><p class="note">${u.tube}</p><div class="own col"><textarea id="songMsg" rows="1" maxlength="200" placeholder="${u.songOwn}"></textarea><button type="button" class="btn" data-song>${u.share}</button></div><button type="button" class="x" data-x>${u.ok}</button>`); }
 
-/* feuille du bas : choix, mot du jour, collection */
+/* feuille du bas : choix, mot du jour, collection, journal */
+const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');   // un texte qu'elle a écrit : affiché tel quel, jamais interprété
 function openSheet(html){ sheet.innerHTML=html; sheet.hidden=false; }
 sheet.addEventListener('change',e=>{ if(e.target.id==='followTick'){ S.follow=e.target.checked; save(); } });
 sheet.addEventListener('click',e=>{ if(e.target.closest('[data-x]')) sheet.hidden=true;

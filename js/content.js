@@ -114,19 +114,51 @@ const OKAY=K('괜찮아','ça va aller','het komt goed','it’s okay','her şey 
 const JOKES={fr:[['Je suis tombé pour toi.','Littéralement. Regarde.'],['On dit que je suis farci de bêtises.','Faux : je suis farci d’amour.'],['Un ours et un ravioli entrent dans un bar.','Le ravioli rentre à la maison dans la poche de l’ours.'],['Ton ours est allé à la salle.','Puis au McDo. L’équilibre.'],
   ['Ton ours a six montres.','Il est quand même en retard.'],['Pourquoi ton ours passe le permis moto ?','Parce qu’en barque, il ne dépasse personne.'],['L’inspecteur Hibou m’a fait passer le plateau.','Recalé : je ne roule que dans mon panier.'],
   ['J’avoue : j’ai goûté ta Red Bull.','Pas d’ailes. Juste un peu plus de vapeur.'],['Ton ours dit qu’il n’a jamais froid.','Il le dit en claquant des dents.'],['J’ai fait la sieste dans ton rice cooker.','Cinq étoiles. Un peu chaud vers midi.'],
-  ['J’ai appris la choré de ta chanson préférée.','Sans jambes. Respecte l’effort.'],['Ta chicha : double pomme, menthe, Red Bull dans l’eau.','Ma recette : de l’eau chaude et un panier.']],
+  ['J’ai appris la choré de ta chanson préférée.','Sans jambes. Respecte l’effort.'],['Ta chicha : double pomme, menthe, Red Bull dans l’eau.','Ma recette : de l’eau chaude et un panier.'],
+  ['Que dit un citron qui braque une banque ?','Plus un zeste !'],['Quel fruit les poissons détestent ?','La pêche.'],['Pourquoi les canards sont toujours à l’heure ?','Ils sont dans l’étang.'],
+  ['Que dit une noisette qui tombe à l’eau ?','Je me noix !'],['Qu’est-ce qui est jaune et qui attend ?','Jonathan.'],['Que dit une tasse dans un ascenseur ?','Je veux mon thé.'],
+  ['Quel est le comble pour un électricien ?','Ne pas être au courant.'],['Un chat tombe dans un pot de peinture, le jour de Noël.','Ça fait un chat-peint de Noël.'],
+  ['Comment une moto dit bonjour à une autre ?','Salut, mon pot.'],['Mandu a un secret pour rester calme.','Jamais sous pression. Toujours à la vapeur.']],
  nl:[['Ik ben voor je gevallen.','Letterlijk. Kijk maar.'],['Ze zeggen dat ik vol onzin zit.','Fout. Ik zit vol liefde. En een beetje ui.'],['Een beer en een dumpling lopen een café in.','De dumpling gaat naar huis in de zak van de beer.'],['Je beer ging naar de sportschool.','En daarna naar de McDonald’s. Balans.'],
   ['Je beer heeft zes horloges.','En toch is hij te laat.'],['Waarom haalt je beer zijn motorrijbewijs?','Omdat hij in een roeiboot niemand inhaalt.'],['Inspecteur Uil liet mij het examen doen.','Gezakt. Ik rol alleen in mijn mandje.'],
   ['Bekentenis: ik heb van je Red Bull geproefd.','Geen vleugels. Alleen wat meer stoom.'],['Je beer zegt dat hij het nooit koud heeft.','Hij zegt het klappertandend.'],['Ik heb een dutje gedaan in je rijstkoker.','Vijf sterren. Rond het middaguur wel wat warm.'],
-  ['Ik heb de dans van je lievelingsliedje geleerd.','Zonder benen. Respecteer de inzet.'],['Jouw shisha: dubbele appel, munt, Red Bull in het water.','Mijn recept: heet water en een mandje.']],
+  ['Ik heb de dans van je lievelingsliedje geleerd.','Zonder benen. Respecteer de inzet.'],['Jouw shisha: dubbele appel, munt, Red Bull in het water.','Mijn recept: heet water en een mandje.'],
+  ['Hoe noem je een beer op een brommer?','Een brombeer.'],['Wat is wit en ontploft?','Een boemkool.'],['Wat is groen en glijdt van de berg?','Een skiwi.'],
+  ['Wat is geel en weegt niets?','Lichtgeel.'],['Wat is oranje en wandelt door het bos?','Een wandarijn.'],['Twee tomaten steken over. Eentje wordt geplet.','Zegt de ander: kom op, ketchup!'],
+  ['Wat eet een spook het liefst?','Spookhetti.'],['Hoe laat is het als er een olifant op je hek zit?','Tijd voor een nieuw hek.'],
+  ['Wat zegt de ene muur tegen de andere?','Ik zie je op de hoek.'],['Waarom is Mandu nooit gestrest?','Hij blaast gewoon stoom af.']],
  en:[['I fell for you.','Literally. Look.'],['People say I’m full of nonsense.','Wrong. I’m stuffed with love. And a little garlic.'],['A bear and a dumpling walk into a bar.','The dumpling goes home in the bear’s pocket.'],['Your bear went to the gym.','Then to McDonald’s. Balance.'],
   ['Your bear owns six watches.','He is still late.'],['Why is your bear getting a bike licence?','Because in a rowing boat, he overtakes no one.'],['Inspector Owl made me take the test.','Failed. I only roll inside my basket.'],
   ['Confession: I tried your Red Bull.','No wings. Just a bit more steam.'],['Your bear says he never gets cold.','He says it with his teeth chattering.'],['I took a nap in your rice cooker.','Five stars. A bit warm around noon.'],
-  ['I learned the dance to your favourite song.','Without legs. Respect the effort.'],['Your shisha: double apple, mint, Red Bull in the water.','My recipe: hot water and a basket.']],
+  ['I learned the dance to your favourite song.','Without legs. Respect the effort.'],['Your shisha: double apple, mint, Red Bull in the water.','My recipe: hot water and a basket.'],
+  ['What do you call a bear with no teeth?','A gummy bear.'],['What do you call a fake noodle?','An impasta.'],['Why did the scarecrow win a prize?','He was outstanding in his field.'],
+  ['What do you call cheese that isn’t yours?','Nacho cheese.'],['Why can’t a bike stand up on its own?','It’s two-tired.'],['What did the ocean say to the shore?','Nothing. It just waved.'],
+  ['I’m reading a book about anti-gravity.','I can’t put it down.'],['Why don’t eggs tell jokes?','They’d crack each other up.'],
+  ['What’s a dumpling’s favourite music?','Wrap.'],['How do you organise a party in space?','You planet.']],
  tr:[['Sana vuruldum.','Hem de yere serildim. Bak.'],['İçim saçmalık dolu diyorlar.','Yanlış. İçim sevgi dolu. Bir de biraz soğan.'],['Bir ayıcık ile bir mantı bir kafeye girer.','Mantı eve ayıcığın cebinde döner.'],['Ayıcığın spor salonuna gitti.','Sonra da McDonald’s’a. Denge.'],
   ['Ayıcığının altı saati var.','Yine de geç kalıyor.'],['Ayıcığın neden motosiklet ehliyeti alıyor?','Çünkü kayıkla kimseyi sollayamıyor.'],['Müfettiş Baykuş beni de sınava soktu.','Kaldım. Ben sadece sepetimde yuvarlanıyorum.'],
   ['İtiraf: Red Bull’undan bir yudum aldım.','Kanat çıkmadı. Sadece biraz daha buhar.'],['Ayıcığın hiç üşümediğini söylüyor.','Bunu dişleri takırdarken söylüyor.'],['Pilav makinende biraz kestirdim.','Beş yıldız. Öğlene doğru biraz sıcak.'],
-  ['En sevdiğin şarkının dansını öğrendim.','Bacaklarım yok. Emeğe saygı.'],['Senin nargilen: çift elma, nane, suda Red Bull.','Benim tarifim: sıcak su ve bir sepet.']]};
+  ['En sevdiğin şarkının dansını öğrendim.','Bacaklarım yok. Emeğe saygı.'],['Senin nargilen: çift elma, nane, suda Red Bull.','Benim tarifim: sıcak su ve bir sepet.'],
+  ['Adamın biri gülmüş.','Bahçeye dikmişler.'],['Geçen gün taksi çevirdim.','Hâlâ dönüyor.'],['Röntgen filmi çektirdim.','Yarın vizyona giriyor.'],
+  ['Karda yürüyen adama ne denir?','Karabasan.'],['Seven unutmaz.','Eight unutur.'],['Çiçeğin biri solmuş.','Öbürü de sağ.'],
+  ['Türkiye’nin en yeni şehri hangisi?','Nevşehir.'],['Çok terlemişsin.','Dur, sana terlik getireyim.'],
+  ['Tebrikler, kazandınız!','Şimdi de tencere oldunuz.'],['Kalbinin sesini dinle.','Güzel şarkıysa bana da gönder.']]};
+
+/* 아재개그 : les jeux de mots coréens, les mêmes dans toutes les langues. La phrase, puis la chute avec son explication.
+   Mandu en glisse une toutes les trois blagues. Six pour l'instant ; en ajouter ici suffit (le carnet compte tout seul). */
+const AJAE=[
+ [K('곰은 사과를 어떻게 먹을까?','Comment un ours mange-t-il une pomme ?','Hoe eet een beer een appel?','How does a bear eat an apple?','Bir ayıcık elmayı nasıl yer?'),
+  K('베어 먹지!','« Be-eo meokji » : en croquant dedans. Et « be-eo » se dit comme bear.','“Be-eo meokji”: met een flinke hap. En “be-eo” klinkt als bear.','“Be-eo meokji”: by biting into it. And “be-eo” sounds like bear.','“Be-eo meokji”: ısırarak. “Be-eo” da bear gibi okunur.')],
+ [K('물고기의 반대말은?','Le contraire de « mulgogi », le poisson ?','Het tegenovergestelde van “mulgogi”, vis?','The opposite of “mulgogi”, fish?','“Mulgogi”nin, yani balığın tersi ne?'),
+  K('불고기!','Bulgogi ! « Mul », c’est l’eau. « Bul », c’est le feu.','Bulgogi! “Mul” is water. “Bul” is vuur.','Bulgogi! “Mul” is water. “Bul” is fire.','Bulgogi! “Mul” su demek, “bul” ateş.')],
+ [K('소금의 유통기한은?','La date limite du sel ?','De houdbaarheidsdatum van zout?','The use-by date of salt?','Tuzun son kullanma tarihi ne?'),
+  K('천일염!','« Cheonil-yeom », le sel de mer. À l’oreille : le sel de mille jours.','“Cheonil-yeom”, zeezout. Het klinkt als: zout van duizend dagen.','“Cheonil-yeom”, sea salt. It sounds like: thousand-day salt.','“Cheonil-yeom”, deniz tuzu. Kulağa “bin günlük tuz” gibi gelir.')],
+ [K('오리가 얼면?','Un canard qui gèle, ça donne quoi ?','Wat krijg je als een eend bevriest?','What do you get when a duck freezes?','Bir ördek donarsa ne olur?'),
+  K('언덕!','« Eon », gelé. « Deok », duck. Et « eondeok », c’est une colline. Comme la mienne.','“Eon” is bevroren, “deok” is duck. En “eondeok” is een heuvel. Zoals de mijne.','“Eon” means frozen, “deok” is duck. And “eondeok” is a hill. Like mine.','“Eon” donmuş, “deok” duck. “Eondeok” ise tepe demek. Benimki gibi.')],
+ [K('세상에서 제일 뜨거운 과일은?','Le fruit le plus chaud du monde ?','Het heetste fruit ter wereld?','The hottest fruit in the world?','Dünyanın en sıcak meyvesi ne?'),
+  K('천도복숭아!','« Cheondo-boksunga », la nectarine. À l’oreille : la pêche à mille degrés.','“Cheondo-boksunga”, de nectarine. Het klinkt als: perzik van duizend graden.','“Cheondo-boksunga”, the nectarine. It sounds like: thousand-degree peach.','“Cheondo-boksunga”, nektarin. Kulağa “bin derecelik şeftali” gibi gelir.')],
+ [K('우유가 넘어지면?','Du lait qui tombe, ça dit quoi ?','Wat zegt melk als het omvalt?','What does milk say when it falls over?','Süt düşünce ne der?'),
+  K('아야!','Couche 우유 sur le côté : ça donne 아야. Et « aya », c’est « aïe ».','Leg 우유 op zijn kant en je krijgt 아야. En “aya” betekent “au”.','Tip 우유 on its side and you get 아야. And “aya” means “ouch”.','우유’yu yan yatır: 아야 olur. “Aya” da “ay!” demek.')]];
 
 /* ----- rêves et projets : étoile filante sur la colline, et lieux pas encore ouverts sur la carte -----
    ordre : 0 Panigale, 1 permis et R7, 2 Lamborghini, 3 son école, 4 la Corée, 5 Paris à Noël, 6 les macarons en Maybach */
@@ -250,7 +282,7 @@ const BAD_TEXT=['Elle est fatiguée','Elle est triste','Elle est énervée','Ell
 const CH_FR=['menthe','double pomme','pastèque'];
 const NEWS={bad:x=>`Journée nulle. ${x}.`,song:x=>`Elle te fait écouter : « ${x} »`,box:x=>`Sa boîte de macarons : ${x}`,chicha:x=>`Sa chicha : ${x}`,
  hug:n=>`Câlin record : ${n} secondes avec Mandu`,watch:(n,m)=>`Elle a trouvé une de tes montres (${n}/${m})`,can:(n,m)=>`Elle a trouvé une Red Bull (${n}/${m})`,
- plateau:(n,m)=>`Plateau validé (${n}/${m})`,pani:'Elle a débloqué la Panigale',lambo:'Elle a débloqué la Lamborghini',gym:'Séance à la salle terminée. Puis McDo.',paris:'Elle a allumé tout Paris',tally:(a,b)=>`Son carnet : ${a} découvertes sur ${b}`};
+ plateau:(n,m)=>`Plateau validé (${n}/${m})`,pani:'Elle a débloqué la Panigale',lambo:'Elle a débloqué la Lamborghini',gym:'Séance à la salle terminée. Puis McDo.',paris:'Elle a allumé tout Paris',tally:(a,b)=>`Son carnet : ${a} découvertes sur ${b}`,diary:x=>`Une page de son journal, pour toi : « ${x} »`};
 const PING_TEXT=['Elle a besoin d’un câlin','Elle veut que tu l’appelles','Tu lui manques','Elle a besoin de toi maintenant','Elle a un problème','Elle a besoin d’une Red Bull'];
 
 /* ----- quand elle écrit son propre message à l'ours : Mandu cherche un mot connu et répond en conséquence.
@@ -292,7 +324,8 @@ const UI={
    many:x=>`Beaucoup de ${x}. Tu sais ce que tu veux.`,share:'Envoyer à mon ours',told:'Ton ours est au courant.',tellBad:'Le dire à mon ours',songOwn:'Une chanson pour ton ours : titre ou lien…',songSent:'Envoyé. Ton ours va l’écouter en pensant à toi.',mixFor:'Ta chicha, pour ton ours',
    tally:'Découvertes',cat:{joke:'Blagues',gag:'Secrets du décor',shape:'Formes de fumée',tune:'Mélodies',bad:'Jours de pluie',wish:'Vœux',place:'Lieux',extra:'Exploits',look:'Looks de Mandu',ride:'Garage'},
    followT:'Une petite question',followAsk:'Ton ours aimerait suivre tes aventures ici : tes trouvailles, tes étapes. C’est toi qui décides.',followYes:'Oui, raconte-lui',followNo:'Non, ça reste entre nous',
-   followNote:'Tu peux changer d’avis dans la collection.',followTick:'Raconter mes aventures à mon ours',followOk:'D’accord. Il saura, et il sera fier.',followKo:'D’accord. Ça reste entre toi et Mandu.',keep:'Tout garder'},
+   followNote:'Tu peux changer d’avis dans la collection.',followTick:'Raconter mes aventures à mon ours',followOk:'D’accord. Il saura, et il sera fier.',followKo:'D’accord. Ça reste entre toi et Mandu.',diary:'Journal',diaryT:'Mon journal',diaryPh:'Écris ce que tu veux. Personne ne lit.',diaryKeep:'Garder',diaryKept:'C’est gardé. Mandu ne lit pas par-dessus ton épaule.',diaryNote:'Ton journal reste sur cet appareil. Ton ours ne lit que ce que tu lui envoies.',
+  diaryPart:'Garde seulement ce que tu veux lui dire. Ta page, elle, ne change pas.',diaryDel:'Supprimer',diarySure:'Supprimer pour de bon ?',diarySent:'Envoyé à ton ours. Le reste du journal reste à toi.',diaryMark:'envoyé',back:'Retour',keep:'Tout garder'},
  nl:{hug:'Knuffel',rain:'Rotdag',lol:'Laat me lachen',song:'Liedje',ping:'Roep mijn beer',ask:'Wat zeg ik tegen je beer?',
    why:['Ik wil een knuffel','Bel me','Ik mis je','Kom snel','Ik heb een probleem','Ik heb een Red Bull nodig'],x:'Annuleren',ok:'Sluiten',sending:'Ik stuur het naar je beer…',sent:'Verstuurd. Je beer weet het.',fail:'Niet gelukt. Probeer het zo nog eens.',wait:'Je beer weet het net. Geef hem een minuutje.',look:'Mandu heeft een nieuwe look!',hearts:'hartjes voor Mandu',days:'dagen',
    d:[n=>`${n} dagen samen.`,(n,d)=>`Onze ${n} dagen, over ${d} dagen.`,d=>`Je beer is jarig over ${d} dagen.`,d=>`Jij bent jarig over ${d} dagen.`],
@@ -312,7 +345,8 @@ const UI={
    many:x=>`Veel ${x}. Jij weet wat je wilt.`,share:'Stuur naar mijn beer',told:'Je beer weet het.',tellBad:'Zeg het tegen mijn beer',songOwn:'Een liedje voor je beer: titel of link…',songSent:'Verstuurd. Je beer gaat luisteren en aan je denken.',mixFor:'Jouw shisha, voor je beer',
    tally:'Ontdekt',cat:{joke:'Grappen',gag:'Geheimen in het decor',shape:'Rookfiguren',tune:'Melodieën',bad:'Regendagen',wish:'Wensen',place:'Plekken',extra:'Stunts',look:'Looks van Mandu',ride:'Garage'},
    followT:'Een vraagje',followAsk:'Je beer zou je avonturen hier graag volgen: wat je vindt, wat je haalt. Jij beslist.',followYes:'Ja, vertel het hem',followNo:'Nee, dit blijft tussen ons',
-   followNote:'Je kunt dit altijd aanpassen in de verzameling.',followTick:'Mijn avonturen aan mijn beer vertellen',followOk:'Oké. Hij hoort het, en hij zal trots zijn.',followKo:'Oké. Dit blijft tussen jou en Mandu.',keep:'Alles houden'},
+   followNote:'Je kunt dit altijd aanpassen in de verzameling.',followTick:'Mijn avonturen aan mijn beer vertellen',followOk:'Oké. Hij hoort het, en hij zal trots zijn.',followKo:'Oké. Dit blijft tussen jou en Mandu.',diary:'Dagboek',diaryT:'Mijn dagboek',diaryPh:'Schrijf wat je wilt. Niemand leest mee.',diaryKeep:'Bewaren',diaryKept:'Bewaard. Mandu kijkt niet mee over je schouder.',diaryNote:'Je dagboek blijft op dit toestel. Je beer leest alleen wat jij hem stuurt.',
+  diaryPart:'Laat alleen staan wat je hem wilt vertellen. Je bladzijde zelf verandert niet.',diaryDel:'Verwijderen',diarySure:'Echt verwijderen?',diarySent:'Naar je beer gestuurd. De rest van je dagboek blijft van jou.',diaryMark:'verstuurd',back:'Terug',keep:'Alles houden'},
  en:{hug:'Hug',rain:'Bad day',lol:'Make me laugh',song:'Song',ping:'Call my bear',ask:'What do I tell your bear?',
    why:['I need a hug','Call me','I miss you','Come quick','I have a problem','I need a Red Bull'],x:'Cancel',ok:'Close',sending:'Sending it to your bear…',sent:'Sent. Your bear knows.',fail:'It didn’t go through. Try again in a moment.',wait:'Your bear was just told. Give him a minute.',look:'Mandu has a new look!',hearts:'hearts given to Mandu',days:'days',
    d:[n=>`${n} days together.`,(n,d)=>`Our ${n} days, in ${d} days.`,d=>`Your bear’s birthday, in ${d} days.`,d=>`Your birthday, in ${d} days.`],
@@ -332,7 +366,8 @@ const UI={
    many:x=>`A lot of ${x}. You know what you want.`,share:'Send to my bear',told:'Your bear knows.',tellBad:'Tell my bear',songOwn:'A song for your bear: title or link…',songSent:'Sent. Your bear will listen and think of you.',mixFor:'Your shisha, for your bear',
    tally:'Discoveries',cat:{joke:'Jokes',gag:'Hidden details',shape:'Smoke shapes',tune:'Melodies',bad:'Rainy days',wish:'Wishes',place:'Places',extra:'Feats',look:'Mandu’s looks',ride:'Garage'},
    followT:'A quick question',followAsk:'Your bear would love to follow your adventures here: what you find, what you unlock. You decide.',followYes:'Yes, tell him',followNo:'No, this stays between us',
-   followNote:'You can change your mind in the collection.',followTick:'Tell my bear about my adventures',followOk:'Okay. He’ll know, and he’ll be proud.',followKo:'Okay. It stays between you and Mandu.',keep:'Keep them all'},
+   followNote:'You can change your mind in the collection.',followTick:'Tell my bear about my adventures',followOk:'Okay. He’ll know, and he’ll be proud.',followKo:'Okay. It stays between you and Mandu.',diary:'Diary',diaryT:'My diary',diaryPh:'Write whatever you like. Nobody reads it.',diaryKeep:'Keep',diaryKept:'Kept. Mandu doesn’t read over your shoulder.',diaryNote:'Your diary stays on this device. Your bear only reads what you send him.',
+  diaryPart:'Keep only what you want to tell him. Your page itself doesn’t change.',diaryDel:'Delete',diarySure:'Delete for good?',diarySent:'Sent to your bear. The rest of your diary stays yours.',diaryMark:'sent',back:'Back',keep:'Keep them all'},
  tr:{hug:'Sarıl',rain:'Kötü gün',lol:'Güldür beni',song:'Şarkı',ping:'Ayıcığımı çağır',ask:'Ayıcığına ne diyeyim?',
    why:['Sarılmak istiyorum','Beni ara','Seni özledim','Çabuk gel','Bir sorunum var','Bir Red Bull lazım'],x:'Vazgeç',ok:'Kapat',sending:'Ayıcığına gönderiyorum…',sent:'Gönderildi. Ayıcığın haberdar.',fail:'Gönderilemedi. Biraz sonra tekrar dene.',wait:'Ayıcığına az önce haber verildi. Bir dakika bekle.',look:'Mandu’nun yeni bir görünüşü var!',hearts:'kalp Mandu’ya verildi',days:'gün',
    d:[n=>`${n} gündür birlikteyiz.`,(n,d)=>`${n}. günümüze ${d} gün kaldı.`,d=>`Ayıcığının doğum gününe ${d} gün kaldı.`,d=>`Doğum gününe ${d} gün kaldı.`],
@@ -352,4 +387,5 @@ const UI={
    many:x=>`Bol bol ${x}. Ne istediğini biliyorsun.`,share:'Ayıcığıma gönder',told:'Ayıcığının haberi var.',tellBad:'Ayıcığıma söyle',songOwn:'Ayıcığın için bir şarkı: adı ya da linki…',songSent:'Gönderildi. Ayıcığın seni düşünerek dinleyecek.',mixFor:'Senin nargilen, ayıcığın için',
    tally:'Keşifler',cat:{joke:'Şakalar',gag:'Gizli ayrıntılar',shape:'Duman şekilleri',tune:'Melodiler',bad:'Yağmurlu günler',wish:'Dilekler',place:'Yerler',extra:'Başarılar',look:'Mandu’nun görünüşleri',ride:'Garaj'},
    followT:'Küçük bir soru',followAsk:'Ayıcığın buradaki maceralarını takip etmek isterdi: bulduklarını, açtıklarını. Karar senin.',followYes:'Evet, anlat ona',followNo:'Hayır, aramızda kalsın',
-   followNote:'Fikrini koleksiyondan değiştirebilirsin.',followTick:'Maceralarımı ayıcığıma anlat',followOk:'Tamam. Haberi olacak, gurur da duyacak.',followKo:'Tamam. Bu seninle Mandu arasında kalıyor.',keep:'Hepsini sakla'}};
+   followNote:'Fikrini koleksiyondan değiştirebilirsin.',followTick:'Maceralarımı ayıcığıma anlat',followOk:'Tamam. Haberi olacak, gurur da duyacak.',followKo:'Tamam. Bu seninle Mandu arasında kalıyor.',diary:'Günlük',diaryT:'Günlüğüm',diaryPh:'İstediğini yaz. Kimse okumuyor.',diaryKeep:'Sakla',diaryKept:'Saklandı. Mandu omzunun üstünden bakmıyor.',diaryNote:'Günlüğün bu cihazda kalır. Ayıcığın yalnızca senin gönderdiğini okur.',
+  diaryPart:'Yalnızca ona söylemek istediğini bırak. Sayfan değişmez.',diaryDel:'Sil',diarySure:'Gerçekten silinsin mi?',diarySent:'Ayıcığına gönderildi. Günlüğünün gerisi sende kalır.',diaryMark:'gönderildi',back:'Geri',keep:'Hepsini sakla'}};
