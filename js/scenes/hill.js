@@ -61,15 +61,15 @@ SCENES.hill=(()=>{
   function hugEnd(){ if(!hugT) return; const ms=Date.now()-hugT, n=Math.round(ms/1000), u=T(), long=pet.classList.contains('held'); hugOff();
     if(!long) return later(Math.max(0,2400-ms),()=>{ pet.classList.remove('hug','joy','bearhug'); if(!S.hug) say(u.hugTip); });   // simple appui : le câlin d'avant, et l'astuce tant qu'elle n'a pas essayé
     pet.className=''; react('joy hop',900); burst('heart',Math.min(16,4+n),petXY()); chord(); hearts(Math.min(7,n>>1));
-    const best=n>(S.hug|0), first=!S.hug; if(best){ S.hug=n; save(); if(n>=10) news(NEWS.hug(n)); }
+    const best=n>(S.hug|0), first=!S.hug; if(n>=10) seen('xhug'); if(best){ S.hug=n; save(); if(n>=10) news(NEWS.hug(n)); }
     if(n>=3) say(best&&!first?u.hugBest(n):u.hugLong(n)); }
 
   /* ----- journée nulle : elle dit laquelle, Mandu répond en conséquence, et c'est elle qui chasse le nuage ----- */
   const KINDS=['tired','sad','angry','stress'];
   const askBad=()=>{ const u=T(); openSheet(`<h2>${u.bad}</h2>`+u.badWhy.map((w,i)=>`<button type="button" data-bad="${i}">${w}</button>`).join('')
-    +`<label class="tick"><input type="checkbox" id="badTell"${S.tell===false?'':' checked'}><span>${u.tellBad}</span></label><button type="button" class="x" data-x>${u.x}</button>`); };
+    +`<label class="tick"><input type="checkbox" id="badTell"${S.tell?' checked':''}><span>${u.tellBad}</span></label><button type="button" class="x" data-x>${u.x}</button>`); };
   function rain(i){ bad=(BAD[KINDS[i]]||RAIN)[S.lang]; S.tell=$('#badTell').checked; save(); sheet.hidden=true;
-    mood('rain'); shooN=0; shooMax=i===2?6:3; if(KINDS[i]) stage.dataset.kind=KINDS[i]; say(bad[0]); if(S.tell) news(NEWS.bad(BAD_TEXT[i]),4);
+    mood('rain'); shooN=0; shooMax=i===2?6:3; if(KINDS[i]) stage.dataset.kind=KINDS[i]; say(bad[0]); seen('b'+i); if(S.tell) news(NEWS.bad(BAD_TEXT[i]),4,true);
     later(3800,()=>{ say(bad[1]); if(i===3) pet.classList.add('breath'); }); later(8200,()=>say(T().shoo)); later(26000,sunny); }   // si elle ne touche pas le nuage, le soleil finit par revenir tout seul
   function shoo(at){ const c=$('#cloud'), k=++shooN/shooMax; c.style.scale=1-k*.45; $('#rain').style.opacity=1-k; flash(c,'hit',300); spawn('star',...at);
     if(stage.dataset.kind==='angry'){ buzz(); react('hop',560); } else blip(shooN*2);   // énervée : elle se défoule sur le nuage, il en faut le double
@@ -78,13 +78,13 @@ SCENES.hill=(()=>{
 
   /* ----- fais-moi rire : la phrase, un silence, la chute. Dans l'ordre de la liste, jamais deux fois de suite la même. ----- */
   const rim=()=>{ if(S.sound){ const t=audio().currentTime; tone(52,t,.1,.14,'sine'); tone(47,t+.13,.12,.14,'sine'); tone(93,t+.3,.35,.03,'square'); } };
-  function lol(){ const list=JOKES[S.lang], i=(S.joke|0)%list.length, j=list[i]; S.joke=i+1; save(); mood(); react('hop',560); say(j[0]);
+  function lol(){ const list=JOKES[S.lang], i=(S.joke|0)%list.length, j=list[i]; S.joke=i+1; save(); seen('j'+i); mood(); react('hop',560); say(j[0]);
     later(1700+j[0].length*30,()=>{ say(j[1]); rim(); react(i?'dance joy wide':'fall joy wide',i?2000:1500); burst('star',6,petXY()); hearts(2); }); }   // la première se joue : il tombe pour de vrai
 
   /* ----- chanson : Mandu en chante trois, et il a une liste à faire écouter ----- */
   const askSong=()=>{ const u=T(); openSheet(`<h2>${u.sing}</h2>`+u.tunes.map((w,i)=>`<button type="button" data-tune="${i}">${w}</button>`).join('')
     +`<button type="button" class="more" data-songs>${u.listen}</button><button type="button" class="x" data-x>${u.x}</button>`); };
-  function song(n){ sheet.hidden=true; S.sound=true; labels(); save(); mood(); pet.classList.add('sing'); const ms=playSong(n), [x,y]=petXY(), L=LYRICS[n];   // rechoisir : la chanson repart du début
+  function song(n){ sheet.hidden=true; S.sound=true; labels(); save(); mood(); pet.classList.add('sing'); const ms=playSong(n), [x,y]=petXY(), L=LYRICS[n]; seen('t'+n);   // rechoisir : la chanson repart du début
     [S.lang,...Object.keys(UI).filter(l=>l!==S.lang)].slice(0,3).map(l=>[L[l]]).concat([L.ko]).forEach((l,i)=>later(i*ms/4,()=>say(l)));
     for(let i=0;i<ms/600;i++) later(i*600,()=>spawn('note',x+Math.random()*140-70,y-70));
     later(ms+400,()=>{ mood(); hearts(3); if(n===1){ pet.classList.add('sleep'); return say('z z z…'); }   // après la berceuse, c'est lui qui dort
@@ -104,7 +104,7 @@ SCENES.hill=(()=>{
     catch(e){ say(u.fail); } }
 
   /* toucher le ciel : une étoile filante et un rêve */
-  function wish(x,y){ const st=document.createElement('div'); st.className='shoot'; st.style.cssText=`left:${x}px;top:${y}px`; fx.append(st); setTimeout(()=>st.remove(),1000); say(pick(DREAMS[S.lang])); chord(); hearts(1); }
+  function wish(x,y){ const st=document.createElement('div'); st.className='shoot'; st.style.cssText=`left:${x}px;top:${y}px`; fx.append(st); setTimeout(()=>st.remove(),1000); const k=Math.random()*DREAMS[S.lang].length|0; seen('d'+k); say(DREAMS[S.lang][k]); chord(); hearts(1); }
 
   /* toucher n'importe où */
   function tap(e){

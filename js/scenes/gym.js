@@ -116,7 +116,7 @@ SCENES.gym=(()=>{
       r.addEventListener('pointermove',steer);
       r.addEventListener('pointerdown',e=>{ steer(e); if(e.target.closest('.chip')) return;
         const f=e.target.closest('.find'); if(f){ if(collect(f.dataset.find,[e.clientX,e.clientY])) f.classList.add('got'); return; }
-        const gag=e.target.closest('.gag'); if(gag){ say(GAGS[gag.dataset.gag][S.lang]); spawn('star',e.clientX,e.clientY); hearts(1); return; }
+        const gag=e.target.closest('.gag'); if(gag){ (seen('g'+gag.dataset.gag),say(GAGS[gag.dataset.gag][S.lang])); spawn('star',e.clientX,e.clientY); hearts(1); return; }
         if(st.phase===4){ if(e.target.closest('#liftBtn')) reset(); return; } tap(); });
       document.addEventListener('keydown',e=>{ if(cur!==SCENES.gym) return; if(e.key===' '||e.key==='ArrowUp') tap(); else if(st.phase===3&&(e.key==='ArrowLeft'||e.key==='ArrowRight')) st.tx=clamp(st.tx+(e.key==='ArrowLeft'?-40:40),490,710); }); },
     enter(){ $$('.find',root).forEach(f=>f.classList.toggle('got',!!S.got[f.dataset.find])); reset(); cancelAnimationFrame(raf); raf=requestAnimationFrame(tick); },

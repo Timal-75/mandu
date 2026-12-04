@@ -161,7 +161,7 @@ SCENES.chicha=(()=>{
   const smoke=()=>mix.length?blend(blend(TINT[mix[0]],TINT[mix[1]],.5),'#ffffff',.6):'#ffffff';
   function paint(){ $$('.fl',root).forEach(f=>{ const i=+f.dataset.f; f.classList.toggle('on',i===3?rb:mix.includes(i)); }); root.classList.toggle('fizz',rb); root.style.setProperty('--mix',rb?'#FFD166':'#7CC6FE'); }
   function choose(i,at){ if(i===3) rb=!rb; else mix=mix.length?[mix[1],i]:[i,i]; paint(); spawn('star',...at);
-    if(house()){ say(CHICHA.house[S.lang]); chord(); hearts(2); } else { say((i===3?CHICHA.water[rb?'on':'off']:CHICHA.mix[key()])[S.lang]); blip([0,4,7,12][i]); } }
+    if(house()){ seen('xhouse'); say(CHICHA.house[S.lang]); chord(); hearts(2); } else { say((i===3?CHICHA.water[rb?'on':'off']:CHICHA.mix[key()])[S.lang]); blip([0,4,7,12][i]); } }
 
   function puff(inner,cls,ms){ const g=document.createElementNS(NS,'g'); g.setAttribute('transform','translate(200 318)'); g.innerHTML=`<g class="smk ${cls}">${inner}</g>`; $('#chSmoke').append(g); setTimeout(()=>g.remove(),ms); }
   function start(){ if(hold) return; hold=performance.now(); root.classList.add('blowing'); cancelAnimationFrame(raf); raf=requestAnimationFrame(tick); }
@@ -173,7 +173,7 @@ SCENES.chicha=(()=>{
     root.classList.remove('blowing'); $('#blowBtn').style.setProperty('--p','0%');
     if(p<.3){ puff(blob([[-10,4,7],[5,-4,9],[16,8,5.5]],c),'s',1400); say(CHICHA.small[S.lang]); blip(0); }
     else if(p<.58){ puff(ring(24,c),'',3700); say(CHICHA.ok[S.lang]); blip(7); }
-    else if(p<.8){ const i=turn++%SHAPES.length; puff(SHAPES[i](c),'',3700); say(CHICHA.shape[i][S.lang]); chord(); hearts(2); flash($('#chMandu'),'mhop',700); later(900,()=>burst(i===1?'heart':'star',5)); }
+    else if(p<.8){ const i=turn++%SHAPES.length; seen('s'+i); puff(SHAPES[i](c),'',3700); say(CHICHA.shape[i][S.lang]); chord(); hearts(2); flash($('#chMandu'),'mhop',700); later(900,()=>burst(i===1?'heart':'star',5)); }
     else{ puff(blob([[-30,6,22],[0,-12,28],[32,2,24],[-8,18,24],[22,22,20]],'#C9CED8'),'c',2300); say(CHICHA.cough[S.lang]); buzz(); flash($('#chMandu'),'cough',900); } }
 
   return {id:'chicha',html,
@@ -182,7 +182,7 @@ SCENES.chicha=(()=>{
         const f=e.target.closest('.find'); if(f){ if(collect(f.dataset.find,at)) f.classList.add('got'); return; }
         const fl=e.target.closest('.fl'); if(fl) return choose(+fl.dataset.f,at);
         if(e.target.closest('.spk')) return showSongs();
-        const gag=e.target.closest('.gag'); if(gag){ say(GAGS[gag.dataset.gag][S.lang]); spawn('star',...at); blip(); hearts(1); } });
+        const gag=e.target.closest('.gag'); if(gag){ (seen('g'+gag.dataset.gag),say(GAGS[gag.dataset.gag][S.lang])); spawn('star',...at); blip(); hearts(1); } });
       $('#songsBtn').onclick=showSongs; $('#mixBtn').onclick=askMix;
       sheet.addEventListener('click',e=>{ if(e.target.closest('[data-mix]')) sendMix(); });
       const b=$('#blowBtn');

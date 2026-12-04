@@ -130,11 +130,11 @@ SCENES.paris=(()=>{
   function light(k,at){ if(lit[k]){ spawn('star',...at); return; } lit[k]=1; $$('.lk-'+k,root).forEach(e=>e.classList.add('on'));
     const n=Object.keys(lit).length; hud(); blip([0,2,4,7,9,12][n-1]); spawn('star',...at);
     if(n<KEYS.length) return say(T().left(KEYS.length-n));
-    root.classList.add('all'); say(PARIS.all[S.lang]); chord(); burst('star',14); hearts(5); news(NEWS.paris); }
+    root.classList.add('all'); say(PARIS.all[S.lang]); chord(); burst('star',14); hearts(5); seen('xparis'); news(NEWS.paris); }
 
   /* la boîte de six macarons */
   function card(){ const u=T(), c=$('#macCard'), full=box.length===6; let txt=u.boxHow;
-    if(full){ const n=MAC.map((_,i)=>box.filter(b=>b===i).length), top=Math.max(...n); txt=top===1?PARIS.each[S.lang]:top>=4?u.many(u.mac[n.indexOf(top)]):PARIS.mixed[S.lang]; }
+    if(full){ const n=MAC.map((_,i)=>box.filter(b=>b===i).length), top=Math.max(...n); if(top===1) seen('xeach'); txt=top===1?PARIS.each[S.lang]:top>=4?u.many(u.mac[n.indexOf(top)]):PARIS.mixed[S.lang]; }
     c.innerHTML=`<p>${txt}</p><div class="mbox">${Array.from({length:6},(_,i)=>`<svg viewBox="-18 -13 36 26">${box[i]===undefined?`<ellipse rx="12" ry="8" fill="none" stroke="rgba(59,42,32,.3)" stroke-width="2" stroke-dasharray="3 4"/>`:macaron(MAC[box[i]])}</svg>`).join('')}</div>`
       +(full?`<button type="button" class="btn" data-a="share">${u.share}</button><button type="button" class="btn ghost" data-a="keep">${u.keep}</button>`
             :`<div class="mpick">${MAC.map((m,i)=>`<button type="button" data-m="${i}"><svg viewBox="-18 -13 36 26">${macaron(m)}</svg>${u.mac[i]}</button>`).join('')}</div><button type="button" class="btn ghost" data-a="close">${u.x}</button>`);
@@ -148,7 +148,7 @@ SCENES.paris=(()=>{
       $('#paSvg').addEventListener('click',e=>{ const at=[e.clientX,e.clientY];
         const f=e.target.closest('.find'); if(f){ if(collect(f.dataset.find,at)) f.classList.add('got'); return; }
         const l=e.target.closest('.lt'); if(l) return light(l.dataset.l,at);
-        const gag=e.target.closest('.gag'); if(gag){ say(GAGS[gag.dataset.gag][S.lang]); spawn('star',...at); blip(); hearts(1); } });
+        const gag=e.target.closest('.gag'); if(gag){ (seen('g'+gag.dataset.gag),say(GAGS[gag.dataset.gag][S.lang])); spawn('star',...at); blip(); hearts(1); } });
       $('#boxBtn').onclick=()=>{ box=[]; card(); };
       $('#macCard').addEventListener('click',e=>{ const m=e.target.closest('[data-m]'), a=e.target.dataset.a;
         if(m&&box.length<6){ box.push(+m.dataset.m); blip([0,2,4,7,9,12][box.length-1]); card(); }

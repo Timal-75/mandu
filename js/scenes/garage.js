@@ -139,7 +139,7 @@ SCENES.garage=(()=>{
     init(r){ root=r;
       $('#garSvg').addEventListener('click',e=>{ const at=[e.clientX,e.clientY], u=T();
         const f=e.target.closest('.find'); if(f){ if(collect(f.dataset.find,at)){ f.classList.add('got'); check(1800); } return; }
-        const gag=e.target.closest('.gag'); if(gag){ say(GAGS[gag.dataset.gag][S.lang]); spawn('star',...at); blip(); hearts(1); return; }
+        const gag=e.target.closest('.gag'); if(gag){ (seen('g'+gag.dataset.gag),say(GAGS[gag.dataset.gag][S.lang])); spawn('star',...at); blip(); hearts(1); return; }
         const v=e.target.closest('.veh'); if(!v) return;
         if(v.dataset.v==='r7'){ flash(v,'vroom',1200); rev(); say(DREAMS[S.lang][1]); }
         else if(v.dataset.v==='pani'){ if(S.pani){ flash(v,'vroom',1200); rev(); say(DREAMS[S.lang][0]); } else { say(u.cover1(PLATEAU_GOAL-S.plateau)); blip(); } }

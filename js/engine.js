@@ -5,7 +5,7 @@ const QS=new URLSearchParams(location.search);
 /* sauvegarde sur l'appareil */
 const S=(()=>{try{return JSON.parse(localStorage.getItem('mandu'))||{}}catch(e){return{}}})();
 const save=()=>{try{localStorage.setItem('mandu',JSON.stringify(S))}catch(e){}};
-S.hearts|=0; S.acc|=0; S.plateau|=0; S.gym|=0; S.got=S.got||{}; if(S.sound===undefined)S.sound=true;
+S.hearts|=0; S.acc|=0; S.plateau|=0; S.gym|=0; S.got=S.got||{}; S.seen=S.seen||{}; if(S.sound===undefined)S.sound=true;
 if(!UI[S.lang])S.lang=({fr:'fr',nl:'nl',tr:'tr'})[(navigator.language||'').slice(0,2)]||'en';
 const T=()=>UI[S.lang];
 
@@ -76,8 +76,17 @@ function collect(id,at,line){ if(S.got[id]) return false; S.got[id]=1; save(); c
   news(NEWS[w?'watch':'can'](count(id[0]),w?WATCHES:CANS));
   say(all?T()[w?'allw':'allc']:line||(w?T().found:pick(CAN[S.lang]))); hearts(all?10:3); return true; }
 let boatTaps=0; const bearGift=at=>!S.got.w6&&++boatTaps>=3&&collect('w6',at,WATCH_GIFT[S.lang]);   // la sixième montre : il faut insister auprès de l'ours, sur sa barque
-function showBag(){ const u=T(), row=(k,n,draw,vb)=>`<div class="shelf">${Array.from({length:n},(_,i)=>{ const id=k+(i+1), art=`<svg viewBox="${vb}">${draw(i)}</svg>`; return S.got[id]?art:`<button type="button" class="ghost" data-hint="${id}">${art}</button>`; }).join('')}</div>`;
-  openSheet(`<h2>${u.watches} · ${count('w')}/${WATCHES}</h2>${row('w',WATCHES,ART.watch,'0 0 40 60')}<h2>${u.cans} · ${count('c')}/${CANS}</h2>${row('c',CANS,ART.can,'-4 -1 28 36')}<p class="note">${u.missing}</p><button type="button" class="x" data-x>${u.ok}</button>`); }
+/* le carnet : tout ce qu'elle a déjà découvert. S.seen garde un identifiant par découverte, la première lettre dit la famille :
+   j blague, g secret du décor, s forme de fumée, t mélodie, b journée nulle, d vœu, p lieu, x exploit. */
+const TALLY=[['joke','j',()=>JOKES.fr.length],['gag','g',()=>Object.keys(GAGS).length],['shape','s',()=>CHICHA.shape.length],['tune','t',()=>TUNES.length],['bad','b',()=>BAD_TEXT.length],
+  ['wish','d',()=>DREAMS.fr.length],['place','p',()=>Object.keys(SCENES).length],['extra','x',()=>4]];
+const tally=()=>{ const n=k=>Object.keys(S.seen).filter(id=>id[0]===k).length; return [...TALLY.map(([c,k,max])=>[c,Math.min(n(k),max()),max()]),['look',unlocked(),UNLOCK.length],['ride',(S.pani?1:0)+(S.lambo?1:0),2]]; };
+const total=()=>{ const t=tally(); return [t.reduce((a,c)=>a+c[1],0)+count('w')+count('c'),t.reduce((a,c)=>a+c[2],0)+WATCHES+CANS]; };
+function seen(id){ if(S.seen[id]) return false; S.seen[id]=1; save(); const [a,b]=total(); if(a%10===0) news(NEWS.tally(a,b)); return true; }   // toutes les dix découvertes, l'ours a des nouvelles (si elle l'a voulu)
+function showBag(){ const u=T(), [a,b]=total(), row=(k,n,draw,vb)=>`<div class="shelf">${Array.from({length:n},(_,i)=>{ const id=k+(i+1), art=`<svg viewBox="${vb}">${draw(i)}</svg>`; return S.got[id]?art:`<button type="button" class="ghost" data-hint="${id}">${art}</button>`; }).join('')}</div>`;
+  openSheet(`<h2>${u.tally} · ${a}/${b}</h2><div class="bar"><i style="width:${a/b*100}%"></i></div><p class="tally">${tally().map(([c,x,y])=>`<span${x>=y?' class="full"':''}>${u.cat[c]} <b>${x}/${y}</b></span>`).join('')}</p>`
+    +`<h2>${u.watches} · ${count('w')}/${WATCHES}</h2>${row('w',WATCHES,ART.watch,'0 0 40 60')}<h2>${u.cans} · ${count('c')}/${CANS}</h2>${row('c',CANS,ART.can,'-4 -1 28 36')}<p class="note">${u.missing}</p>`
+    +`<label class="tick"><input type="checkbox" id="followTick"${S.follow?' checked':''}><span>${u.followTick}</span></label><button type="button" class="x" data-x>${u.ok}</button>`); }
 
 /* ----- prévenir l'ours : par le relais s'il existe (RELAY), sinon ntfy.sh en direct. Renvoie la réponse de Mandu quand le relais en donne une. ----- */
 async function tellBear(message,priority,own){ let res;
@@ -86,8 +95,14 @@ async function tellBear(message,priority,own){ let res;
 function plane(x,y){ const pl=document.createElement('div'); pl.className='plane'; pl.style.cssText=`left:${x}px;top:${y}px`; pl.innerHTML='<svg width="52" height="52"><use href="#i-plane"/></svg>'; fx.append(pl); setTimeout(()=>pl.remove(),1700); }
 /* un envoi qu'elle demande (une chanson, une commande) : l'avion part, Mandu confirme */
 async function sendBear(message,ok){ plane(innerWidth/2,innerHeight*.62); try{ await tellBear(message,4); say(ok); chord(); burst('heart',5); }catch(e){ say(T().fail); } }
-/* une étape du jeu : l'ours la reçoit sans sonnerie, et une pastille le dit à l'écran. Rien ne part en cachette. */
-function news(message,priority){ tellBear(message,priority||2).then(()=>{ const p=document.createElement('div'); p.className='told'; p.innerHTML=`<svg><use href="#i-plane"/></svg>${T().told}`; fx.append(p); setTimeout(()=>p.remove(),3400); }).catch(()=>{}); }
+/* une étape du jeu : l'ours ne la reçoit que si elle l'a voulu (S.follow). Tant qu'elle n'a rien dit, Mandu pose la question, une fois par visite,
+   après la première étape ; la case reste dans la collection. always : un envoi qu'elle vient de cocher elle-même (journée nulle).
+   Chaque envoi s'affiche à l'écran : rien ne part en cachette. */
+let followAsked=false, pending=null;
+function news(message,priority,always){
+  if(always||S.follow) return tellBear(message,priority||2).then(()=>{ const p=document.createElement('div'); p.className='told'; p.innerHTML=`<svg><use href="#i-plane"/></svg>${T().told}`; fx.append(p); setTimeout(()=>p.remove(),3400); }).catch(()=>{});
+  if(S.follow===undefined&&!followAsked){ followAsked=true; pending=message; setTimeout(()=>{ if(!sheet.hidden){ followAsked=false; return; } const u=T();
+    openSheet(`<h2>${u.followT}</h2><p class="ask">${u.followAsk}</p><button type="button" class="more" data-follow="1">${u.followYes}</button><button type="button" data-follow="0">${u.followNo}</button><p class="note">${u.followNote}</p>`); },2400); } }
 
 /* « Tiens, écoute ça » : la liste SONGS, chaque morceau s'ouvre dans YouTube. En bas, de quoi envoyer une chanson à l'ours. */
 function showSongs(){ const u=T(); blip(7);
@@ -95,7 +110,9 @@ function showSongs(){ const u=T(); blip(7);
 
 /* feuille du bas : choix, mot du jour, collection */
 function openSheet(html){ sheet.innerHTML=html; sheet.hidden=false; }
+sheet.addEventListener('change',e=>{ if(e.target.id==='followTick'){ S.follow=e.target.checked; save(); } });
 sheet.addEventListener('click',e=>{ if(e.target.closest('[data-x]')) sheet.hidden=true;
+  const fo=e.target.dataset.follow; if(fo!==undefined){ S.follow=fo==='1'; save(); sheet.hidden=true; say(T()[S.follow?'followOk':'followKo']); if(S.follow&&pending) news(pending); pending=null; return; }
   if(e.target.closest('[data-song]')){ const f=$('#songMsg'), t=f.value.trim(); if(!t) return f.focus(); sheet.hidden=true; return sendBear(NEWS.song(t),T().songSent); }
   const h=e.target.closest('[data-hint]'); if(h){ $$('.sel',sheet).forEach(b=>b.classList.remove('sel')); h.classList.add('sel'); $('.note',sheet).textContent=HINTS[h.dataset.hint][S.lang]; blip(); } });   // case vide de la collection : Mandu dit où chercher
 if(window.visualViewport) visualViewport.addEventListener('resize',()=>{ sheet.style.bottom=Math.max(0,innerHeight-visualViewport.height-visualViewport.offsetTop)+'px'; });   // le clavier du téléphone ne cache pas la feuille
@@ -125,7 +142,7 @@ function labels(){ const u=T(); document.documentElement.lang=S.lang; $('#langBt
 function go(id){ const next=SCENES[id]; if(!next||next===cur||busy) return; sheet.hidden=true;
   const swap=()=>{ sc++; stopSong(); if(cur){ cur.leave&&cur.leave(); cur.root.hidden=true; next.from&&next.from(cur.id); }
     if(!next.root){ const r=next.root=document.createElement('section'); r.className='scene'; r.id='s-'+id; r.innerHTML=next.html(); $('#app').append(r); next.init&&next.init(r); }
-    cur=next; document.body.dataset.place=id; next.root.hidden=false; $('.slot',next.root).append(bubble); bubble.classList.add('idle'); labels(); wear(); next.enter&&next.enter();
+    cur=next; document.body.dataset.place=id; seen('p'+id); next.root.hidden=false; $('.slot',next.root).append(bubble); bubble.classList.add('idle'); labels(); wear(); next.enter&&next.enter();
     flash(next.root,'in',450); busy=false; };
   if(!cur) return swap();
   busy=true; cur.root.classList.add('out'); const old=cur; setTimeout(()=>{ old.root.classList.remove('out'); swap(); },320); }
