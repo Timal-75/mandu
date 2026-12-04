@@ -1,1 +1,5 @@
 .claude/
+relay/node_modules/
+relay/.wrangler/
+relay/dist/
+relay/.dev.vars

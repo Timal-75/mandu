@@ -1,0 +1,7 @@
+name = "mandu-relay"
+main = "src/worker.js"
+compatibility_date = "2026-06-01"
+
+[vars]
+# Les sites autorisés à appeler le relais, séparés par des virgules.
+ALLOWED_ORIGINS = "https://timal-75.github.io"

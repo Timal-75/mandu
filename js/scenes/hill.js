@@ -69,8 +69,11 @@ SCENES.hill=(()=>{
     sheet.hidden=true; if(Date.now()-lastPing<45000){ say(u.wait); return; }
     react('throw joy',1200); const [x,y]=petXY(), pl=document.createElement('div'); pl.className='plane'; pl.style.cssText=`left:${x+40}px;top:${y-60}px`;
     pl.innerHTML='<svg width="52" height="52"><use href="#i-plane"/></svg>'; fx.append(pl); setTimeout(()=>pl.remove(),1700);
-    try{ const res=await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:TOPIC,title:'Mandu',message:own?`Elle t’écrit : « ${own} »`:PING_TEXT[i],tags:['bear'],priority:(own?r.urgent:i===3||i===4)?5:4})});
-      if(!res.ok) throw 0; lastPing=Date.now(); say(own?r[S.lang]:u.sent); burst('heart',5,petXY()); chord(); flash($('#boat'),'hey',1600); }
+    const message=own?`Elle t’écrit : « ${own} »`:PING_TEXT[i], priority=(own?r.urgent:i===3||i===4)?5:4; let reply;
+    try{ if(RELAY){ if(own) say(u.sending);   // le relais prévient l'ours et, pour un message libre, rapporte la réponse de Mandu. Sans en-tête : pas d'aller-retour de contrôle en plus.
+        const res=await fetch(RELAY,{method:'POST',body:JSON.stringify({message,priority,own:own||'',lang:S.lang,nick:pick(NICKS)}),signal:AbortSignal.timeout?AbortSignal.timeout(20000):undefined}); if(!res.ok) throw 0; reply=(await res.json()).reply; }
+      else{ const res=await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:TOPIC,title:'Mandu',message,tags:['bear'],priority})}); if(!res.ok) throw 0; }
+      lastPing=Date.now(); say(reply||(own?r[S.lang]:u.sent)); burst('heart',5,petXY()); chord(); flash($('#boat'),'hey',1600); }
     catch(e){ say(u.fail); } }
 
   /* toucher le ciel : une étoile filante et un rêve */
