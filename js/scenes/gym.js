@@ -23,6 +23,7 @@ SCENES.gym=(()=>{
       <g stroke-width="2.500"><path d="M34 286h132M34 314h132" stroke-width="4"/><path d="M30 268v62M170 268v62" stroke-width="4"/>
         ${dumb(56,279,'#E5484D')}${dumb(100,279,'#3D5A80')}${dumb(144,279,'#FFD166')}${dumb(56,307,'#7BB661')}${dumb(100,307,'#B79CED')}${dumb(144,307,'#2E2E38')}</g>
       <path d="M292 310a9 9 0 0 1 18 0" fill="none" stroke-width="4"/><circle cx="301" cy="320" r="12" fill="#2E2E38"/>
+      <g class="find" data-find="c6" transform="translate(262 299) scale(.9)" stroke-width="2">${ART.can(5)}<rect x="-8" y="-8" width="36" height="50" fill="transparent" stroke="none"/></g>
       <rect x="328" y="150" width="66" height="180" fill="#7C93B8"/><rect x="336" y="160" width="50" height="126" rx="3" fill="#FFE9B8"/><rect x="336" y="232" width="50" height="12" fill="#E5484D" stroke="none"/><rect x="336" y="160" width="50" height="126" rx="3" fill="none"/><circle cx="341" cy="300" r="3" fill="#FFD166" stroke-width="2"/>
       <g class="gag" data-gag="exit"><rect x="328" y="110" width="66" height="30" rx="5" fill="#2F9E5B"/><path d="M338 125h18M350 118l7 7-7 7" fill="none" stroke="#fff" stroke-width="3.500"/><g transform="translate(378 125) scale(.8)">${FOOD[0]}</g></g>
       <rect x="104" y="548" width="192" height="30" rx="6" fill="#D9BE94"/><path d="M152 548v30M200 548v30M248 548v30" stroke-width="1.500" opacity=".5"/>
@@ -114,10 +115,11 @@ SCENES.gym=(()=>{
       const steer=e=>{ if(st.phase===3){ const s=$('#gymSvg'), p=s.createSVGPoint(); p.x=e.clientX; p.y=e.clientY; st.tx=clamp(p.matrixTransform(s.getScreenCTM().inverse()).x+400,490,710); } };
       r.addEventListener('pointermove',steer);
       r.addEventListener('pointerdown',e=>{ steer(e); if(e.target.closest('.chip')) return;
+        const f=e.target.closest('.find'); if(f){ if(collect(f.dataset.find,[e.clientX,e.clientY])) f.classList.add('got'); return; }
         const gag=e.target.closest('.gag'); if(gag){ say(GAGS[gag.dataset.gag][S.lang]); spawn('star',e.clientX,e.clientY); hearts(1); return; }
         if(st.phase===4){ if(e.target.closest('#liftBtn')) reset(); return; } tap(); });
       document.addEventListener('keydown',e=>{ if(cur!==SCENES.gym) return; if(e.key===' '||e.key==='ArrowUp') tap(); else if(st.phase===3&&(e.key==='ArrowLeft'||e.key==='ArrowRight')) st.tx=clamp(st.tx+(e.key==='ArrowLeft'?-40:40),490,710); }); },
-    enter(){ reset(); cancelAnimationFrame(raf); raf=requestAnimationFrame(tick); },
+    enter(){ $$('.find',root).forEach(f=>f.classList.toggle('got',!!S.got[f.dataset.find])); reset(); cancelAnimationFrame(raf); raf=requestAnimationFrame(tick); },
     leave(){ cancelAnimationFrame(raf); },
     labels(){ if(root&&st.last) hud(); },
     lang(){ if(st.phase<=1) say(T().gym1); }};

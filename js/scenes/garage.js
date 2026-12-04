@@ -75,7 +75,7 @@ SCENES.garage=(()=>{
   <text x="372" y="246" font-family="Jua,Gaegu,sans-serif" font-size="12" fill="#fff" opacity=".9">곰</text>
 
   <!-- les trois machines -->
-  <g class="veh" data-v="lambo" transform="translate(152 292) scale(.7)">${ART.carCover()}<use href="#i-lock" x="148" y="42" width="40" height="40"/></g>
+  <g class="veh" data-v="lambo" id="gLambo" transform="translate(152 292) scale(.7)"><g class="under">${ART.lambo()}</g><g class="cov">${ART.carCover()}<use href="#i-lock" x="148" y="42" width="40" height="40"/></g></g>
   <g class="veh" data-v="pani" id="gPani" transform="translate(6 318) scale(.72)"><g class="under">${ART.panigale()}</g><g class="cov">${ART.bikeCover()}<use href="#i-lock" x="128" y="80" width="44" height="44"/></g></g>
   <g class="veh" data-v="r7" transform="translate(94 418)">${ART.r7()}</g>
 </svg></div>
@@ -97,9 +97,13 @@ SCENES.garage=(()=>{
 </div>`;
 
   const refresh=()=>{ const u=T(); $('#plateauBtn').textContent=u.plateau+' · '+(S.plateau<PLATEAU_GOAL?`${S.plateau}/${PLATEAU_GOAL}`:u.level(S.plateau+1));
-    $('#gPani').classList.toggle('open',!!S.pani); $$('.find',root).forEach(f=>f.classList.toggle('got',!!S.got[f.dataset.find])); };
-  function reveal(){ const p=$('#gPani'); p.classList.add('reveal'); S.pani=1; save(); say(T().open1); chord(); burst('star',12,mid(p)); rev();
-    setTimeout(()=>{ p.classList.remove('reveal'); p.classList.add('open'); },1300); }
+    $('#gPani').classList.toggle('open',!!S.pani); $('#gLambo').classList.toggle('open',!!S.lambo); $$('.find',root).forEach(f=>f.classList.toggle('got',!!S.got[f.dataset.find])); };
+  /* les deux bâches : la Panigale se découvre après les plateaux, la voiture quand toutes les montres sont trouvées */
+  const VEH={pani:{el:'#gPani',ok:()=>S.plateau>=PLATEAU_GOAL,line:'open1'},lambo:{el:'#gLambo',ok:()=>count('w')>=WATCHES,line:'open2'}};
+  const due=()=>Object.keys(VEH).find(k=>VEH[k].ok()&&!S[k]);
+  function reveal(k){ if(S[k]) return; const p=$(VEH[k].el); p.classList.add('reveal'); S[k]=1; save(); say(T()[VEH[k].line]); chord(); burst('star',12,mid(p)); rev();
+    setTimeout(()=>{ p.classList.remove('reveal'); p.classList.add('open'); if(cur===SCENES.garage) check(900); },1300); }
+  const check=ms=>{ const k=due(); if(k) later(ms,()=>reveal(k)); };
 
   /* ----- le mini-jeu ----- */
   const svgX=e=>{ const s=$('#pSvg'), p=s.createSVGPoint(); p.x=e.clientX; p.y=e.clientY; return p.matrixTransform(s.getScreenCTM().inverse()).x; };
@@ -129,16 +133,17 @@ SCENES.garage=(()=>{
     if(win){ S.plateau++; save(); chord(); burst('star',10); flash($('#pOwl'),'nod',1200); hearts(5); done=S.plateau===PLATEAU_GOAL;
       txt=u.win+(done?' '+u.open1:S.plateau<PLATEAU_GOAL?' '+u.cover1(PLATEAU_GOAL-S.plateau):''); }
     card(`<p>${txt}</p>${done?'':`<button type="button" class="btn" data-a="play">${u.again}</button>`}<button type="button" class="btn${done?'':' ghost'}" data-a="quit">${u.place.garage}</button>`); }
-  function quit(){ g.on=false; cancelAnimationFrame(raf); $('#plateau').hidden=true; refresh(); if(S.plateau>=PLATEAU_GOAL&&!S.pani) setTimeout(reveal,400); }
+  function quit(){ g.on=false; cancelAnimationFrame(raf); $('#plateau').hidden=true; refresh(); check(400); }
 
   return {id:'garage',html,
     init(r){ root=r;
       $('#garSvg').addEventListener('click',e=>{ const at=[e.clientX,e.clientY], u=T();
-        const f=e.target.closest('.find'); if(f){ if(collect(f.dataset.find,at)) f.classList.add('got'); return; }
+        const f=e.target.closest('.find'); if(f){ if(collect(f.dataset.find,at)){ f.classList.add('got'); check(1800); } return; }
         const gag=e.target.closest('.gag'); if(gag){ say(GAGS[gag.dataset.gag][S.lang]); spawn('star',...at); blip(); hearts(1); return; }
         const v=e.target.closest('.veh'); if(!v) return;
         if(v.dataset.v==='r7'){ flash(v,'vroom',1200); rev(); say(DREAMS[S.lang][1]); }
         else if(v.dataset.v==='pani'){ if(S.pani){ flash(v,'vroom',1200); rev(); say(DREAMS[S.lang][0]); } else { say(u.cover1(PLATEAU_GOAL-S.plateau)); blip(); } }
+        else if(S.lambo){ flash(v,'vroom',1200); rev(); say(DREAMS[S.lang][2]); }
         else { say(lamboTaps++%2?DREAMS[S.lang][2]:u.cover2(count('w'),WATCHES)); blip(); } });
       $('#plateauBtn').onclick=()=>{ $('#plateau').hidden=false; intro(); };
       $('#pQuit').onclick=quit;
@@ -147,8 +152,7 @@ SCENES.garage=(()=>{
       $('#plateau').addEventListener('pointermove',steer); $('#plateau').addEventListener('pointerdown',steer);
       document.addEventListener('keydown',e=>{ if(g.on&&(e.key==='ArrowLeft'||e.key==='ArrowRight')) g.tx=Math.max(40,Math.min(360,g.tx+(e.key==='ArrowLeft'?-34:34))); }); },
     enter(){ const d=new Date(); $('#gH').setAttribute('transform',`rotate(${(d.getHours()%12+d.getMinutes()/60)*30} 338 86)`); $('#gM').setAttribute('transform',`rotate(${d.getMinutes()*6} 338 86)`); $('#gS').style.animationDelay=-d.getSeconds()+'s';
-      $('#plateau').hidden=true; refresh(); say(DREAMS[S.lang][1]);
-      if(S.plateau>=PLATEAU_GOAL&&!S.pani) later(700,reveal); },
+      $('#plateau').hidden=true; refresh(); say(DREAMS[S.lang][1]); check(700); },
     leave(){ g.on=false; cancelAnimationFrame(raf); },
     labels(){ if(root){ refresh(); if(!$('#plateau').hidden&&!g.on) intro(); } },
     lang(){ say(DREAMS[S.lang][1]); }};

@@ -79,14 +79,24 @@ button{font:inherit;color:inherit;cursor:pointer}
 #sheet .word{margin:.2rem 0;padding:1rem;background:#FFF8E1;border:3px dashed var(--bamboo-d);border-radius:18px;font:700 1.9rem/1.2 var(--hand);text-align:center;text-wrap:balance}
 #sheet .note{margin:0;text-align:center;font-size:.9rem;opacity:.7}
 .shelf{display:grid;grid-template-columns:repeat(6,1fr);gap:.3rem;padding:.5rem .3rem;background:#FFF8E1;border:3px solid var(--ink);border-radius:16px}
-.shelf svg{width:100%;height:3.4rem}
-.shelf .ghost{filter:brightness(0);opacity:.16}
+.shelf svg{display:block;width:100%;height:3.4rem}
+#sheet .shelf .ghost{padding:0;background:none;border:0;border-radius:10px;box-shadow:none}
+.shelf .ghost svg{filter:brightness(0);opacity:.16}
+#sheet .shelf .ghost.sel{background:#fff;box-shadow:inset 0 0 0 2.5px var(--ink)}
+.shelf .ghost.sel svg{opacity:.32}
+#sheet .song{display:flex;align-items:center;gap:.7rem;padding:.5rem .8rem;background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:0 3px 0 var(--ink);color:inherit;text-decoration:none}
+#sheet .song:active{transform:translateY(3px);box-shadow:none}
+.song svg{width:1.7rem;height:1.7rem;flex:none}
+.song span{display:grid;line-height:1.2;min-width:0}
+.song b{font-weight:600;font-size:1.05rem}
+.song small{font-size:.85rem;opacity:.7}
 
 /* ----- météo : pluie, neige, brouillard, orage ----- */
 .wx{position:absolute;inset:0;pointer-events:none}
 :is([data-wx=rain],[data-wx=storm]) .wx{background:repeating-linear-gradient(100deg,transparent 0 26px,rgba(70,120,200,.6) 26px 28.5px);-webkit-mask:repeating-linear-gradient(180deg,#000 0 14px,transparent 14px 34px);mask:repeating-linear-gradient(180deg,#000 0 14px,transparent 14px 34px);animation:rain .45s linear infinite}
 @keyframes rain{to{-webkit-mask-position:0 34px;mask-position:0 34px}}
-[data-wx=snow] .wx{--f1:#fff 2.6px,rgba(120,150,200,.55) 2.8px 3.6px,transparent 3.9px;--f2:#fff 1.8px,rgba(120,150,200,.5) 2px 2.6px,transparent 2.9px;
+.snowfall{position:absolute;inset:0;pointer-events:none}
+[data-wx=snow] .wx,.snowfall{--f1:#fff 2.6px,rgba(120,150,200,.55) 2.8px 3.6px,transparent 3.9px;--f2:#fff 1.8px,rgba(120,150,200,.5) 2px 2.6px,transparent 2.9px;
   background:radial-gradient(circle at 18px 22px,var(--f1)) 0 0/130px 150px,radial-gradient(circle at 84px 64px,var(--f1)) 0 0/130px 150px,radial-gradient(circle at 46px 118px,var(--f1)) 0 0/130px 150px,
     radial-gradient(circle at 30px 12px,var(--f2)) 0 0/96px 110px,radial-gradient(circle at 72px 70px,var(--f2)) 0 0/96px 110px,radial-gradient(circle at 8px 88px,var(--f2)) 0 0/96px 110px;animation:snow 6s linear infinite}
 @keyframes snow{to{background-position:0 150px,0 150px,0 150px,0 110px,0 110px,0 110px}}
@@ -201,7 +211,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .act span{background:var(--paper);padding:.1rem .45rem;border-radius:99px}
 #bPing i{background:var(--red)}
 @media (max-height:620px){#say{font-size:1.3rem}.act i{width:3.1rem;height:3.1rem}}
-@media (prefers-reduced-motion:reduce){#boat,.boatIn,.cl,#beam,#owl,.wing,#m,#eyesOpen,#rain,#zzz,.wx{animation:none}.p{animation-duration:.01s}}
+@media (prefers-reduced-motion:reduce){#boat,.boatIn,.cl,#beam,#owl,.wing,#m,#eyesOpen,#rain,#zzz,.wx,.snowfall,.twk,.nt,.wisp{animation:none}.p{animation-duration:.01s}}
 
 /* =====================================================================
    LA CARTE
@@ -254,10 +264,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 #s-garage{background:#C2C7D1}
 #gS{transform-origin:338px 86px;animation:tick 60s steps(60) infinite}
 @keyframes tick{to{transform:rotate(360deg)}}
-#gPani .under{visibility:hidden}
-#gPani.open .under,#gPani.reveal .under{visibility:visible}
-#gPani.open .cov{display:none}
-#gPani.reveal .cov{transform-box:fill-box;transform-origin:20% 100%;animation:coverOff 1.2s cubic-bezier(.5,0,.7,.4) forwards}
+.veh .under{visibility:hidden}
+.veh.open .under,.veh.reveal .under{visibility:visible}
+.veh.open .cov{display:none}
+.veh.reveal .cov{transform-box:fill-box;transform-origin:20% 100%;animation:coverOff 1.2s cubic-bezier(.5,0,.7,.4) forwards}
 @keyframes coverOff{30%{transform:translate(-10px,-18px) rotate(-5deg)}to{transform:translate(-220px,-60px) rotate(-28deg);opacity:0}}
 
 /* le plateau */
@@ -294,3 +304,52 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes waddle{25%{transform:translateY(-6px) rotate(-3deg)}75%{transform:translateY(-6px) rotate(3deg)}}
 #gPile.gulp{transform-box:fill-box;transform-origin:50% 100%;animation:gulp .6s ease-in forwards}
 @keyframes gulp{to{transform:translateY(96px) scale(.1);opacity:0}}
+
+/* le coin chicha */
+#s-chicha{background:#D2A074}
+.fl,.spk,.lt{cursor:pointer}
+.halo{fill:#FFD166;opacity:0;transition:opacity .2s}
+.fl.on .halo{opacity:.5}
+.fli{transition:transform .2s}
+.fl.on .fli{transform:translateY(-4px)}
+.fll{font:600 12px var(--ui);fill:#fff;text-anchor:middle;pointer-events:none}
+.twk{animation:twk 2.6s ease-in-out infinite}
+@keyframes twk{50%{opacity:.3}}
+.nt{animation:ntb 2.2s ease-in-out infinite}
+@keyframes ntb{50%{transform:translateY(-6px)}}
+.wisp{animation:wisp 2.7s ease-in-out infinite}
+@keyframes wisp{0%{transform:translateY(8px);opacity:0}35%{opacity:.9}100%{transform:translateY(-12px);opacity:0}}
+#chWater{fill:var(--mix,#7CC6FE);transition:fill .4s}
+.bub{fill:#fff;opacity:0}
+.fizz .bub{animation:bub 1.9s linear infinite}
+.blowing .bub{animation:bub .8s linear infinite}
+@keyframes bub{from{transform:translateY(0);opacity:.9}to{transform:translateY(-34px);opacity:0}}
+.ember{fill:#6B4A3A;transition:fill .3s}
+.blowing .ember{fill:#FF8A3D}
+.eglow{fill:#FF8A3D;opacity:0;transition:opacity .3s;pointer-events:none}
+.blowing .eglow{opacity:.35}
+.smk{transform-box:fill-box;transform-origin:50% 50%;pointer-events:none;animation:smk 3.6s ease-out forwards}
+@keyframes smk{0%{transform:scale(.25);opacity:0}12%{opacity:.97}70%{opacity:.95}100%{transform:translate(-56px,-206px) scale(1.5);opacity:0}}
+.smk.s{animation:smkS 1.3s ease-out forwards}
+@keyframes smkS{0%{transform:scale(.3);opacity:0}25%{opacity:.9}100%{transform:translate(8px,-70px);opacity:0}}
+.smk.c{animation:smkC 2.2s ease-out forwards}
+@keyframes smkC{0%{transform:scale(.3);opacity:0}15%{opacity:.96}100%{transform:translateY(-90px) scale(2.6);opacity:0}}
+#chMandu.mhop{animation:tokhop .34s ease-in-out 2}
+#chMandu.cough{transform-box:fill-box;transform-origin:50% 100%;animation:cough .22s ease-in-out 4}
+@keyframes cough{50%{transform:translateY(-5px) rotate(-5deg)}}
+/* le bouton sert de jauge : le bleu avance, il faut relâcher dans la bande dorée */
+#blowBtn{min-width:min(80%,300px);touch-action:none;-webkit-touch-callout:none;background:linear-gradient(90deg,#7CC6FE var(--p,0%),transparent 0),linear-gradient(90deg,#fff 0 58%,var(--sun) 58% 80%,#FFB4AE 80%)}
+
+/* Paris à Noël : chaque lumière a une couleur éteinte (--off) et une couleur allumée (--on) */
+#s-paris{background:#EEF3FB}
+.sw{fill:var(--off);transition:fill .5s}
+.sw.on{fill:var(--on)}
+.glow{opacity:0;transition:opacity .6s;pointer-events:none}
+.glow.on{opacity:1}
+.hint.on{display:none}
+.all .lk-tower .twk{animation-duration:.7s}
+.mbox{display:grid;grid-template-columns:repeat(6,1fr);gap:.2rem;padding:.4rem;background:#FFF8E1;border:3px solid var(--ink);border-radius:14px}
+.mbox svg,.mpick svg{display:block;width:100%;height:2rem}
+.mpick{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem}
+.mpick button{display:grid;gap:.1rem;padding:.35rem .2rem .3rem;background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:0 3px 0 var(--ink);font-weight:600;font-size:.8rem}
+.mpick button:active{transform:translateY(3px);box-shadow:none}

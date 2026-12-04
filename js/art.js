@@ -122,6 +122,29 @@ ART.carCover=()=>`<g stroke="${INK}" stroke-width="3" stroke-linejoin="round" st
   <path d="M52 68c26-8 50-20 80-26M232 50c24 8 50 16 76 24" fill="none" stroke="#fff" stroke-width="4" opacity=".7"/>
 </g>`;
 
+/* ----- la voiture de rêve, basse et en coin, vue de côté. Même cadre que sa bâche (340 x 120), nez à droite. ----- */
+const carWheel=cx=>`
+  <path d="M${cx-27} 104A28 28 0 0 1 ${cx+27} 104Z" fill="#2E2E38"/>
+  <circle cx="${cx}" cy="94" r="22.500" fill="#2E2E38"/><circle cx="${cx}" cy="94" r="15" fill="#3A3D4A" stroke-width="2"/>
+  <g stroke="#D5DAE3" stroke-width="4">${[0,72,144,216,288].map(a=>`<path d="M${cx} 94L${(cx+13*Math.sin(a*Math.PI/180)).toFixed(1)} ${(94-13*Math.cos(a*Math.PI/180)).toFixed(1)}"/>`).join('')}</g>
+  <circle cx="${cx}" cy="94" r="15" fill="none" stroke="#D5DAE3" stroke-width="3"/><circle cx="${cx}" cy="94" r="16.500" fill="none" stroke-width="1.500"/>
+  <circle cx="${cx}" cy="94" r="4.500" fill="#FFD166" stroke-width="1.800"/>`;
+ART.lambo=()=>`<g stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <ellipse cx="170" cy="117" rx="160" ry="6" fill="rgba(59,42,32,.16)" stroke="none"/>
+  <path d="M12 60h30l-3 7H14z" fill="#2E2E38" stroke-width="2.500"/>
+  <path d="M14 98V76q0-12 14-15l70-20q30-11 58-10 20 1 34 9l36 19 72 19q24 6 28 18v6q0 4-6 4H20q-6 0-6-6z" fill="#FFD166"/>
+  <path d="M14 90h28v14H20q-6 0-6-6z" fill="#2E2E38"/><path d="M100 96h140v8H100z" fill="#2E2E38"/><path d="M294 96h32v4q0 4-6 4h-26z" fill="#2E2E38"/>
+  <path d="M126 59l8-20q14-5 26-4 14 1 24 7l28 15z" fill="#2B3A55"/><path d="M140 40q12-4 22-3" fill="none" stroke="#fff" stroke-width="3" opacity=".5"/><path d="M170 37l-6 21" stroke-width="2.500"/>
+  <path d="M125 60l-5 37M213 58l12 39" fill="none" stroke-width="2"/><path d="M178 72h14" stroke-width="2.500"/>
+  <path d="M94 68l24-5-5 23-22 3z" fill="#2E2E38"/>
+  <path d="M44 55l-5 11M58 51l-5 11M72 47l-5 11" fill="none" stroke-width="2" opacity=".55"/>
+  <path d="M15 74l13-3v7l-13 3z" fill="#E5484D" stroke-width="2"/>
+  <path d="M283 79l31 9-2 6-32-9z" fill="#FFF3C4" stroke-width="2"/>
+  <path d="M206 54l12-3 3 6-13 2z" fill="#FFD166" stroke-width="2.500"/>
+  <path d="M232 62l44 12" fill="none" stroke="#fff" stroke-width="3.500" opacity=".55"/><path d="M34 66l52-15" fill="none" stroke="#fff" stroke-width="3" opacity=".45"/>
+  ${carWheel(74)}${carWheel(266)}
+</g>`;
+
 /* ----- la moto vue de dessus, l'ours au guidon (mini-jeu du plateau), origine au centre, nez vers le haut ----- */
 ART.bikeTop=()=>`<g stroke="${INK}" stroke-width="2.500" stroke-linejoin="round" stroke-linecap="round">
   <rect x="-5.500" y="24" width="11" height="26" rx="5" fill="#2E2E38"/><rect x="-5" y="-50" width="10" height="24" rx="5" fill="#2E2E38"/>

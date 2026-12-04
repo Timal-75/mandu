@@ -88,7 +88,7 @@ SCENES.hill=(()=>{
     $('#eyes').style.transform=`translate(${dx/d*5}px,${dy/d*4}px)`; setTimeout(()=>$('#eyes').style.transform='',900);
     blip(); taps++;
     const under=document.elementsFromPoint(e.clientX,e.clientY), hit=id=>under.some(n=>n.closest&&n.closest(id));
-    if(hit('#boat')){ flash($('#boat'),'hey',1500); spawn('heart',e.clientX,e.clientY); say(pick(BEAR[S.lang])); hearts(1); return; }
+    if(hit('#boat')){ flash($('#boat'),'hey',1500); if(bearGift([e.clientX,e.clientY])) return; spawn('heart',e.clientX,e.clientY); say(pick(BEAR[S.lang])); hearts(1); return; }
     if(hit('#moto')){ flash($('#moto'),'vroom',1500); say(pick(DREAMS[S.lang].slice(0,2))); hearts(1); return; }
     if(hit('#can')){ flash($('#can'),'vroom',1500); if(!collect('c1',[e.clientX,e.clientY])){ spawn('star',e.clientX,e.clientY); say(pick(CAN[S.lang])); hearts(1); } return; }
     if(e.clientY<innerHeight*.3){ wish(e.clientX,e.clientY); return; }

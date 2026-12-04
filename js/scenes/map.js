@@ -2,7 +2,7 @@
 SCENES.map=(()=>{
   /* x,y : là où Mandu se pose. open : le lieu existe déjà. dream : numéro de la phrase de DREAMS dite devant un lieu pas encore ouvert. */
   const P={hill:{x:112,y:368,open:1},garage:{x:274,y:452,open:1},gym:{x:152,y:542,open:1},
-    island:{x:150,y:304},light:{x:316,y:304},school:{x:300,y:602,dream:3},chicha:{x:64,y:672},airport:{x:250,y:766,dream:4},korea:{x:104,y:740,dream:4},paris:{x:330,y:700,dream:5}};
+    island:{x:150,y:304},light:{x:316,y:304},school:{x:300,y:602,dream:3},chicha:{x:84,y:602,open:1},airport:{x:250,y:766,dream:4},korea:{x:104,y:740,dream:4},paris:{x:318,y:704,open:1}};
   let root, tok, at='hill', moving=false;
 
   const tree=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s||1})"><rect x="-2" y="0" width="4" height="7" fill="#8D5A3B" stroke="${INK}" stroke-width="1.5"/><circle cy="-6" r="10" fill="var(--tree)" stroke="${INK}" stroke-width="2.5"/><path d="M-5-9q3-4 7-3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".45"/></g>`;
@@ -145,7 +145,7 @@ SCENES.map=(()=>{
       <path d="M-18-46.500v14.500M0-48.500v16.500M18-46.500v14.500" stroke-width="1.500" opacity=".5"/>
     </g>
     <g fill="#fff" opacity=".85"><circle class="puff" cx="0" cy="-33" r="3.500"/><circle class="puff" cx="0" cy="-33" r="3.500" style="animation-delay:-1.300s"/><circle class="puff" cx="0" cy="-33" r="3.500" style="animation-delay:-2.600s"/></g>
-    ${label('chicha',0,25)}${lock(26,-60)}
+    ${label('chicha',0,25)}
   </g>
 
   <!-- l'aéroport, et deux timbres : là où les avions emmènent -->
@@ -164,14 +164,14 @@ SCENES.map=(()=>{
     ${stamp(`<rect x="-19" y="-25" width="38" height="40" fill="#FFE1D6"/><circle cx="9" cy="-14" r="5" fill="#FFF3C4"/>
       <path d="M-19 15V3q11-13 23-3 8 5 15 2v13z" fill="#7BB661" stroke="${INK}" stroke-width="1.500" stroke-linejoin="round"/>
       <path d="M-7-3v-19" stroke="${INK}" stroke-width="2.200" stroke-linecap="round"/><rect x="-11" y="-15" width="8" height="5.500" rx="2" fill="#fff" stroke="${INK}" stroke-width="1.500"/>
-      <path d="M11 8v-6" stroke="#8D5A3B" stroke-width="2"/><g fill="#FF9EB5" stroke="${INK}" stroke-width="1"><circle cx="8" cy="0" r="3.200"/><circle cx="14" cy="0" r="3.200"/><circle cx="11" cy="-3.500" r="3.200"/></g>`,'서울','Jua,Gaegu,sans-serif')}${lock(14,-40)}
+      <path d="M11 8v-6" stroke="#8D5A3B" stroke-width="2"/><g fill="#FF9EB5" stroke="${INK}" stroke-width="1"><circle cx="8" cy="0" r="3.200"/><circle cx="14" cy="0" r="3.200"/><circle cx="11" cy="-3.500" r="3.200"/></g>`,'서울','Jua,Gaegu,sans-serif')}${lock(17,-9)}
   </g>
   <g class="place" data-place="paris" transform="translate(366 676) rotate(6)">
     ${stamp(`<rect x="-19" y="-25" width="38" height="40" fill="#34437A"/>
       <g fill="#fff"><circle cx="-13" cy="-18" r="1.200"/><circle cx="11" cy="-20" r="1.200"/><circle cx="14" cy="-8" r="1.200"/><circle cx="-10" cy="-6" r="1.200"/><circle cx="-15" cy="4" r="1.200"/><circle cx="8" cy="2" r="1.200"/><circle cx="2" cy="-14" r="1"/></g>
       <g fill="#E8B93C" stroke="${INK}" stroke-width="1.300" stroke-linejoin="round"><path d="M0-22l1.800 11h-3.600z"/><path d="M-2.300-11h4.600l2.200 8h-9z"/><path d="M-5.500-3h11l4.500 15h-4.500q-5.500-10-11 0h-4.500z"/></g>
       <path d="M-19 15v-5q9-4 19-1 10-3 19 1v5z" fill="#fff" stroke="${INK}" stroke-width="1.300"/>
-      <path d="M-13 10l-4.500-9h9z" fill="#2F7D4F" stroke="${INK}" stroke-width="1.200" stroke-linejoin="round"/><circle cx="-13" cy="0" r="1.500" fill="#FFD166"/>`,'PARIS','Fredoka,sans-serif')}${lock(14,-40)}
+      <path d="M-13 10l-4.500-9h9z" fill="#2F7D4F" stroke="${INK}" stroke-width="1.200" stroke-linejoin="round"/><circle cx="-13" cy="0" r="1.500" fill="#FFD166"/>`,'PARIS','Fredoka,sans-serif')}
   </g>
 
   <!-- trouvailles posées sur la carte -->
@@ -208,7 +208,7 @@ SCENES.map=(()=>{
       $('#mapSvg',r).addEventListener('click',e=>{
         const f=e.target.closest('.find'); if(f){ if(collect(f.dataset.find,[e.clientX,e.clientY])){ f.classList.add('got'); bagN(); tell($('#say').textContent); } return; }
         const pl=e.target.closest('.place'); if(!pl) return; const id=pl.dataset.place;
-        if(id==='boat'){ flash($('#mboat'),'hey',1500); spawn('heart',e.clientX,e.clientY); tell(pick(BEAR[S.lang])); hearts(1); return; }
+        if(id==='boat'){ flash($('#mboat'),'hey',1500); if(bearGift([e.clientX,e.clientY])){ bagN(); tell($('#say').textContent); return; } spawn('heart',e.clientX,e.clientY); tell(pick(BEAR[S.lang])); hearts(1); return; }
         visit(id); });
       $('#bagBtn').onclick=showBag; },
     enter(){ $$('.find',root).forEach(f=>f.classList.toggle('got',!!S.got[f.dataset.find])); bagN(); place(at,true); moving=false; tok.classList.remove('move'); tell(T().where); },

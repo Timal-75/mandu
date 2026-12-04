@@ -60,13 +60,16 @@ function hearts(n){ const before=unlocked(); S.hearts+=n; $('#count').textConten
 
 /* collection : montres de l'ours (w1…) et Red Bull (c1…) cachées dans le monde */
 const count=k=>Object.keys(S.got).filter(id=>id[0]===k).length;
-function collect(id,at){ if(S.got[id]) return false; S.got[id]=1; save(); chord(); burst('star',6,at); say(id[0]==='w'?T().found:pick(CAN[S.lang])); hearts(3); return true; }
-function showBag(){ const u=T(), row=(k,n,draw,vb)=>`<div class="shelf">${Array.from({length:n},(_,i)=>`<svg viewBox="${vb}" class="${S.got[k+(i+1)]?'':'ghost'}">${draw(i)}</svg>`).join('')}</div>`;
+function collect(id,at,line){ if(S.got[id]) return false; S.got[id]=1; save(); chord(); burst('star',6,at); const w=id[0]==='w', all=count(id[0])===(w?WATCHES:CANS);   // la dernière de chaque série a sa phrase
+  say(all?T()[w?'allw':'allc']:line||(w?T().found:pick(CAN[S.lang]))); hearts(all?10:3); return true; }
+let boatTaps=0; const bearGift=at=>!S.got.w6&&++boatTaps>=3&&collect('w6',at,WATCH_GIFT[S.lang]);   // la sixième montre : il faut insister auprès de l'ours, sur sa barque
+function showBag(){ const u=T(), row=(k,n,draw,vb)=>`<div class="shelf">${Array.from({length:n},(_,i)=>{ const id=k+(i+1), art=`<svg viewBox="${vb}">${draw(i)}</svg>`; return S.got[id]?art:`<button type="button" class="ghost" data-hint="${id}">${art}</button>`; }).join('')}</div>`;
   openSheet(`<h2>${u.watches} · ${count('w')}/${WATCHES}</h2>${row('w',WATCHES,ART.watch,'0 0 40 60')}<h2>${u.cans} · ${count('c')}/${CANS}</h2>${row('c',CANS,ART.can,'-4 -1 28 36')}<p class="note">${u.missing}</p><button type="button" class="x" data-x>${u.ok}</button>`); }
 
 /* feuille du bas : choix, mot du jour, collection */
 function openSheet(html){ sheet.innerHTML=html; sheet.hidden=false; }
-sheet.addEventListener('click',e=>{ if(e.target.closest('[data-x]')) sheet.hidden=true; });
+sheet.addEventListener('click',e=>{ if(e.target.closest('[data-x]')) sheet.hidden=true;
+  const h=e.target.closest('[data-hint]'); if(h){ $$('.sel',sheet).forEach(b=>b.classList.remove('sel')); h.classList.add('sel'); $('.note',sheet).textContent=HINTS[h.dataset.hint][S.lang]; blip(); } });   // case vide de la collection : Mandu dit où chercher
 if(window.visualViewport) visualViewport.addEventListener('resize',()=>{ sheet.style.bottom=Math.max(0,innerHeight-visualViewport.height-visualViewport.offsetTop)+'px'; });   // le clavier du téléphone ne cache pas la feuille
 document.addEventListener('pointerdown',e=>{ if(!sheet.hidden&&!e.target.closest('#sheet,button')){ sheet.hidden=true; e.stopPropagation(); } },true);
 
