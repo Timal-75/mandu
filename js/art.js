@@ -1,0 +1,182 @@
+/* ===== dessins : tout ce qui se réutilise d'une scène à l'autre ===== */
+const INK='#3B2A20';
+
+/* icônes */
+document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9.5c0 6-8 11-8 11z" fill="#E5484D" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.4 7.1L21.5 12l-7.1 2.4L12 21.5l-2.4-7.1L2.5 12l7.1-2.4z" fill="#FFD166" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 17.5V5.5l10-2v12" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="6.5" cy="17.5" rx="3" ry="2.4" fill="#7CC6FE" stroke="${INK}" stroke-width="2"/><ellipse cx="16.5" cy="15.5" rx="3" ry="2.4" fill="#7CC6FE" stroke="${INK}" stroke-width="2"/></symbol>
+  <symbol id="i-flower" viewBox="0 0 24 24"><g fill="#FF9EB5" stroke="${INK}" stroke-width="1.8"><circle cx="12" cy="6" r="3.6"/><circle cx="17.7" cy="10.2" r="3.6"/><circle cx="15.5" cy="16.9" r="3.6"/><circle cx="8.5" cy="16.9" r="3.6"/><circle cx="6.3" cy="10.2" r="3.6"/></g><circle cx="12" cy="12" r="3.2" fill="#FFD166" stroke="${INK}" stroke-width="1.8"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 14.5a4 4 0 0 1 .5-8 5 5 0 0 1 9.6 1.4A3.3 3.3 0 0 1 17 14.5z" fill="#DCE8F2" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><path d="M8 17.5l-1 3M12 17.5l-1 3M16 17.5l-1 3" stroke="#4678C8" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-laugh" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#FFD166" stroke="${INK}" stroke-width="2"/><path d="M7.5 10q1.5-2 3 0M13.5 10q1.5-2 3 0" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round"/><path d="M7.5 13.5h9a4.5 4.5 0 0 1-9 0z" fill="#E5484D" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M2.5 11.5L21.5 3l-6 18-3.5-7.5z" fill="#fff" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><path d="M12 13.5L21.5 3" stroke="${INK}" stroke-width="2"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="#FFD166" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.500l-6 2.500-6-2.500-6 2.500z" fill="#fff" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><path d="M9 4v13.500M15 6.500V20" stroke="${INK}" stroke-width="2"/><path d="M5.500 12.500q2-2.500 3.500 0" fill="none" stroke="#E5484D" stroke-width="1.800" stroke-linecap="round" stroke-dasharray="1.500 2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.500" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="M3.500 7l8.500 6.500L20.500 7" fill="none" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><path d="M12 16.800s-2.600-1.600-2.600-3.300a1.400 1.400 0 0 1 2.600-.7 1.400 1.400 0 0 1 2.600.7c0 1.700-2.600 3.300-2.600 3.300z" fill="#E5484D"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M8.500 9V7.500a3.500 3.500 0 0 1 7 0V9" fill="none" stroke="${INK}" stroke-width="2"/><path d="M5 9h14l1.200 10.500a1.500 1.500 0 0 1-1.500 1.500H5.300a1.500 1.500 0 0 1-1.500-1.500z" fill="#FFD166" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.500 5.500L8 12l6.500 6.500" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="${INK}" stroke-width="2.200"/><rect x="5.500" y="11" width="13" height="9.500" rx="2.500" fill="#FFD166" stroke="${INK}" stroke-width="2"/><circle cx="12" cy="15.500" r="1.600" fill="${INK}"/></symbol>
+  <symbol id="i-mandu" viewBox="24 36 192 176"><g stroke="${INK}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"><path d="M72 92C70 64 86 56 93 76 95 52 111 48 115 72c4-22 20-20 22 2 6-16 22-10 20 8 10-8 20 4 13 16z" fill="#FFFAF0"/><path d="M40 168C36 112 76 82 120 82s84 30 80 86c-2 28-36 36-80 36s-78-8-80-36z" fill="#FFFAF0"/><path d="M107 158q13 12 26 0" fill="none" stroke-width="7"/></g><ellipse cx="76" cy="160" rx="15" ry="9" fill="#FF9EB5" opacity=".8"/><ellipse cx="164" cy="160" rx="15" ry="9" fill="#FF9EB5" opacity=".8"/><circle cx="94" cy="140" r="10" fill="${INK}"/><circle cx="146" cy="140" r="10" fill="${INK}"/></symbol>
+  <linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>
+  <pattern id="peg" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1" fill="rgba(59,42,32,.22)"/></pattern>
+  <pattern id="tiles" width="56" height="56" patternUnits="userSpaceOnUse"><rect width="56" height="56" fill="#F6E2BF"/><rect width="28" height="28" fill="#EDD0A0"/><rect x="28" y="28" width="28" height="28" fill="#EDD0A0"/></pattern>
+  <pattern id="gingham" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#fff"/><rect width="4" height="8" fill="var(--g)"/><rect width="8" height="4" fill="var(--g)"/></pattern>
+</defs></svg>`);
+
+const ART={};
+
+/* ----- Mandu dans son panier vapeur (grand format, celui de la colline) ----- */
+ART.mandu=()=>`
+  <ellipse cx="120" cy="238" rx="98" ry="9" fill="rgba(59,42,32,.18)"/>
+  <ellipse class="st" cx="120" cy="186" rx="94" ry="20" fill="#C99A56"/>
+  <g id="m">
+    <g id="umbrella"><path class="st" d="M188 152L146 34" fill="none"/><path class="st" d="M52 52Q132-34 232 26q-22-4-40 10-18-14-42-6-16-16-42-4-22-8-56 26z" fill="#E5484D"/></g>
+    <path class="st" d="M72 92C70 64 86 56 93 76 95 52 111 48 115 72c4-22 20-20 22 2 6-16 22-10 20 8 10-8 20 4 13 16z" fill="var(--dough)"/>
+    <path class="st" d="M40 168C36 112 76 82 120 82s84 30 80 86c-2 28-36 36-80 36s-78-8-80-36z" fill="var(--dough)"/>
+    <path d="M62 124c8-18 24-28 40-30" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+    <path d="M54 176c14 16 42 21 66 21s52-5 66-21" fill="none" stroke="rgba(201,154,86,.3)" stroke-width="9" stroke-linecap="round"/>
+    <ellipse class="st arm" id="armL" cx="46" cy="160" rx="11" ry="15" fill="var(--dough)"/>
+    <ellipse class="st arm" id="armR" cx="194" cy="160" rx="11" ry="15" fill="var(--dough)"/>
+    <ellipse cx="80" cy="160" rx="13" ry="7.5" fill="var(--blush)" opacity=".75"/><ellipse cx="160" cy="160" rx="13" ry="7.5" fill="var(--blush)" opacity=".75"/>
+    <g id="eyes">
+      <g id="eyesOpen"><circle cx="96" cy="142" r="7.5" fill="${INK}"/><circle cx="144" cy="142" r="7.5" fill="${INK}"/><circle cx="98.5" cy="139.3" r="2.4" fill="#fff"/><circle cx="146.5" cy="139.3" r="2.4" fill="#fff"/></g>
+      <g id="eyesJoy" class="st" fill="none"><path d="M87 146q9-12 18 0M135 146q9-12 18 0"/></g>
+      <g id="eyesShut" class="st" fill="none"><path d="M87 143q9 7 18 0M135 143q9 7 18 0"/></g>
+    </g>
+    <path id="mouth" class="st" d="M111 157q9 9 18 0" fill="none"/>
+    <ellipse id="mouthO" class="st" cx="120" cy="162" rx="7" ry="8.5" fill="#E5484D" stroke-width="3"/>
+    <g class="acc" data-a="1"><path class="st" d="M150 78l-20-12v24zM150 78l20-12v24z" fill="#E5484D" stroke-width="3.5"/><circle class="st" cx="150" cy="78" r="6" fill="#FF9EB5" stroke-width="3.5"/></g>
+    <g class="acc" data-a="2" transform="translate(64 62) scale(1.7)"><use href="#i-flower" width="24" height="24"/></g>
+    <g class="acc st" data-a="3" fill="rgba(255,255,255,.35)" stroke-width="3.5"><circle cx="96" cy="142" r="15"/><circle cx="144" cy="142" r="15"/><path d="M111 142h18" fill="none"/></g>
+    <g class="acc" data-a="4"><path class="st" d="M70 84c-8-26 22-40 52-40s58 12 50 38c-30-12-72-12-102 2z" fill="#3D5A80"/><path class="st" d="M122 44v-10" fill="none"/></g>
+    <g class="acc" data-a="5"><path class="st" d="M88 72l-4-30 18 14 18-22 18 22 18-14-4 30z" fill="#FFD166"/><circle cx="120" cy="56" r="4" fill="#E5484D"/></g>
+    <text id="zzz" x="170" y="92">z z</text>
+  </g>
+  <path class="st" d="M26 186v34a94 20 0 0 0 188 0v-34a94 20 0 0 1-188 0z" fill="#E9C98F"/>
+  <path d="M26 204a94 20 0 0 0 188 0" fill="none" stroke="rgba(59,42,32,.3)" stroke-width="3"/>`;
+
+/* ----- l'ours dans sa barque (colline et carte) ----- */
+ART.boat=()=>`<g class="boatIn" stroke="${INK}" stroke-width="2" stroke-linejoin="round">
+    <path d="M26 0v-34" fill="none"/><path d="M28-33l17 25h-17z" fill="#fff"/>
+    <circle cx="5.5" cy="-18" r="3.6" fill="#B07A4B"/><circle cx="20.5" cy="-18" r="3.6" fill="#B07A4B"/><circle cx="13" cy="-10" r="9.5" fill="#B07A4B"/>
+    <ellipse cx="13" cy="-7" rx="4.2" ry="3.2" fill="#F1D3B0" stroke-width="1.2"/><ellipse cx="13" cy="-8.3" rx="1.5" ry="1" fill="${INK}" stroke="none"/>
+    <circle cx="9.3" cy="-12" r="1.2" fill="${INK}" stroke="none"/><circle cx="16.7" cy="-12" r="1.2" fill="${INK}" stroke="none"/>
+    <circle cx="6.5" cy="-7.5" r="1.8" fill="#FF9EB5" stroke="none" opacity=".8"/><circle cx="19.5" cy="-7.5" r="1.8" fill="#FF9EB5" stroke="none" opacity=".8"/>
+    <path d="M-5 0h52l-8 12h-36z" fill="#E5484D"/>
+  </g>`;
+
+/* ----- moto sportive vue de côté, 300 x 190, roues posées à y=174 -----
+   o : body (carénage), fork (fourche), rim (jantes), text (inscription), swing (bras oscillant visible), wing (ailettes) */
+const wheel=(cx,rim,disc)=>`
+  <circle cx="${cx}" cy="138" r="34.5" fill="#2E2E38"/>
+  <circle cx="${cx}" cy="138" r="24" fill="#55596A" stroke-width="2"/>
+  ${disc?`<circle cx="${cx}" cy="138" r="15" fill="none" stroke="#D5DAE3" stroke-width="5"/><circle cx="${cx}" cy="138" r="15" fill="none" stroke-width="1" stroke-dasharray="1 4.200"/>`:''}
+  <g stroke="${rim}" stroke-width="5">${[0,72,144,216,288].map(a=>`<path d="M${cx} 138L${(cx+22*Math.sin(a*Math.PI/180)).toFixed(1)} ${(138-22*Math.cos(a*Math.PI/180)).toFixed(1)}"/>`).join('')}</g>
+  <circle cx="${cx}" cy="138" r="24" fill="none" stroke="${rim}" stroke-width="4"/><circle cx="${cx}" cy="138" r="26" fill="none" stroke-width="1.500"/>
+  <circle cx="${cx}" cy="138" r="6.500" fill="${rim}" stroke-width="2"/>`;
+ART.bike=o=>`<g stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <ellipse cx="150" cy="176" rx="128" ry="7" fill="rgba(59,42,32,.16)" stroke="none"/>
+  <path d="M148 158L138 174" fill="none" stroke-width="4"/>
+  ${wheel(66,o.rim,false)}${wheel(234,o.rim,true)}
+  ${o.swing?`<path d="M130 120l4 18-64 9-8-15z" fill="#8E96A8"/><circle cx="66" cy="138" r="5" fill="#D5DAE3" stroke-width="2"/>`:''}
+  <path d="M212 82L234 138" fill="none" stroke-width="11"/><path d="M212 82L234 138" fill="none" stroke="${o.fork}" stroke-width="5.500"/>
+  <rect x="224" y="116" width="9" height="16" rx="3" transform="rotate(-22 228 124)" fill="#2E2E38" stroke-width="2"/>
+  <path d="M199.400 118A40 40 0 0 1 264.600 112.300" fill="none" stroke-width="10"/><path d="M199.400 118A40 40 0 0 1 264.600 112.300" fill="none" stroke="${o.body}" stroke-width="5"/>
+  <path d="M114 96l84-8 8 62-80 8z" fill="#4A4A55"/>
+  <rect x="96" y="146" width="40" height="14" rx="7" fill="#C3C9D4"/><path d="M96 153h-5" stroke-width="6"/>
+  <path d="M98 96l24-4 8 30-18 3z" fill="#4A4A55"/>
+  <path d="M44 58l70 14 10 20-26 5-38-18z" fill="${o.body}"/>
+  <path d="M44 58l11 2.500 3 9-8-2.500z" fill="#FF7A7A" stroke-width="2"/>
+  <path d="M66 62.500l30 6.500-1 6-25-5.500z" fill="#2E2E38" stroke-width="2.500"/>
+  <path d="M109 71c12 7 28 9 43 8l-2 14-27 1z" fill="#2E2E38"/>
+  <path d="M148 91c-3-24 19-41 44-39 13 1 21 8 23 20l-4 16z" fill="${o.body}"/>
+  <path d="M160 68c7-8 18-11 30-10" fill="none" stroke="#fff" stroke-width="3.500" opacity=".55"/>
+  <path d="M199 62l14-7" fill="none" stroke-width="7"/>
+  <path d="M208 60l30-2 16 16-4 12-26 10c-18 4-32 20-36 46l-4 15-56 2-8-15 20-32 10-24 62-2z" fill="${o.body}"/>
+  <path d="M190 134l-6 23-56 2-8-15 14-7z" fill="#2E2E38"/>
+  <path d="M254 74l-4 12-15 5 4-13z" fill="#FFF3C4" stroke-width="2"/>
+  <path d="M162 110l32-10-3 9-29 9z" fill="#2E2E38" stroke-width="2"/>
+  ${o.wing?`<path d="M200 106l30-9 1 7-29 9z" fill="#2E2E38" stroke-width="2"/>`:''}
+  <path d="M209 60c1-12 5-20 12-24 10 6 17 15 22 25z" fill="#CDEBFA" stroke-width="2.500"/>
+  <path d="M236 58l10-11" fill="none" stroke-width="3"/><ellipse cx="250" cy="44" rx="7" ry="4.500" transform="rotate(-24 250 44)" fill="#2E2E38" stroke-width="2"/>
+  <path d="M136 118l-7 14" fill="none"/><path d="M123 133h12" fill="none" stroke-width="4.500"/>
+  <path d="M170 82c10-2 22-2 34 0" fill="none" stroke="#fff" stroke-width="3" opacity=".4"/>
+  <text x="142" y="131" font-family="Fredoka,sans-serif" font-size="15" font-weight="600" font-style="italic" fill="#fff" stroke="none">${o.text}</text>
+</g>`;
+ART.r7=()=>ART.bike({body:'#2456D6',fork:'#8E96A8',rim:'#2456D6',text:'R7',swing:true});
+ART.panigale=()=>ART.bike({body:'#D7262E',fork:'#E8B93C',rim:'#2E2E38',text:'V4S',wing:true});
+
+/* bâche posée sur une moto (même cadre 300 x 190) et sur une voiture basse (340 x 120) */
+ART.bikeCover=()=>`<g stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <ellipse cx="150" cy="176" rx="128" ry="7" fill="rgba(59,42,32,.16)" stroke="none"/>
+  <circle cx="66" cy="138" r="34.500" fill="#2E2E38"/><circle cx="234" cy="138" r="34.500" fill="#2E2E38"/>
+  <path d="M30 162c-8-40-2-84 14-106 26 4 56 14 84 20 30-14 56-46 92-44 28 8 44 40 50 74 4 22 2 40 4 58l-18-6-16 8-22-8-24 8-26-8-28 8-28-8-28 8-24-8z" fill="#D8DEE8"/>
+  <path d="M128 76c-10 22-14 50-12 78M220 32c-6 30-4 70 4 122M72 62c-6 30-8 62-4 92" fill="none" stroke="rgba(59,42,32,.28)" stroke-width="2.500"/>
+  <path d="M56 70c20 4 40 10 62 16M150 70c20-12 38-26 62-28" fill="none" stroke="#fff" stroke-width="4" opacity=".7"/>
+</g>`;
+ART.carCover=()=>`<g stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <ellipse cx="170" cy="117" rx="160" ry="6" fill="rgba(59,42,32,.16)" stroke="none"/>
+  <circle cx="74" cy="94" r="23" fill="#2E2E38"/><circle cx="266" cy="94" r="23" fill="#2E2E38"/>
+  <path d="M12 104c-6-22 2-36 26-42 30-8 58-24 96-30 30-4 60-2 84 8 30 12 62 20 92 30 16 6 20 20 18 36l-16-5-18 7-22-7-24 7-26-7-28 7-28-7-28 7-28-7-26 7-24-7z" fill="#D8DEE8"/>
+  <path d="M134 32c-8 20-10 44-8 68M218 40c8 18 12 38 12 60M58 58c-4 14-4 28-2 42" fill="none" stroke="rgba(59,42,32,.28)" stroke-width="2.500"/>
+  <path d="M52 68c26-8 50-20 80-26M232 50c24 8 50 16 76 24" fill="none" stroke="#fff" stroke-width="4" opacity=".7"/>
+</g>`;
+
+/* ----- la moto vue de dessus, l'ours au guidon (mini-jeu du plateau), origine au centre, nez vers le haut ----- */
+ART.bikeTop=()=>`<g stroke="${INK}" stroke-width="2.500" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="-5.500" y="24" width="11" height="26" rx="5" fill="#2E2E38"/><rect x="-5" y="-50" width="10" height="24" rx="5" fill="#2E2E38"/>
+  <path d="M-8 16h16l-3 24h-10z" fill="#2456D6"/>
+  <path d="M0-42c9 2 13 14 12 30l-3 28h-18l-3-28c-1-16 3-28 12-30z" fill="#2456D6"/>
+  <path d="M-19-24h38" fill="none" stroke-width="5"/>
+  <path d="M-11 0l-6-22M11 0l6-22" fill="none" stroke-width="10"/><path d="M-11 0l-6-22M11 0l6-22" fill="none" stroke="#B07A4B" stroke-width="5.500"/>
+  <ellipse cx="0" cy="8" rx="13" ry="15" fill="#E5484D"/>
+  <circle cx="-9" cy="-13" r="4.500" fill="#B07A4B"/><circle cx="9" cy="-13" r="4.500" fill="#B07A4B"/>
+  <circle cx="0" cy="-6" r="11" fill="#FFFAF0"/><path d="M-8-13.500a11 11 0 0 1 16 0l-2 3.500h-12z" fill="#2E2E38" stroke-width="2"/>
+</g>`;
+ART.cone=()=>`<g stroke="${INK}" stroke-width="2.500" stroke-linejoin="round"><rect x="-12" y="-12" width="24" height="24" rx="5" fill="#F0883E"/><circle r="8.500" fill="#F0883E"/><circle r="5.500" fill="#fff" stroke-width="2"/><circle r="2.600" fill="#F0883E" stroke-width="2"/></g>`;
+
+/* ----- l'inspecteur Hibou, perché, avec son bloc-notes (90 x 124) ----- */
+ART.owl=()=>`<g stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M0 108h90" stroke-width="7"/><path d="M33 104v6M41 104v6M51 104v6M59 104v6" stroke="#F0883E" stroke-width="4"/>
+  <path d="M26 30l-6-20 18 12zM64 30l6-20-18 12z" fill="#8D6E63"/>
+  <path d="M45 20c22 0 30 20 29 46-1 24-12 38-29 38S17 90 16 66c-1-26 7-46 29-46z" fill="#A1887F"/>
+  <ellipse cx="45" cy="76" rx="17" ry="21" fill="#EADBD0" stroke-width="2"/>
+  <path d="M38 68l3 3 3-3M46 68l3 3 3-3M42 78l3 3 3-3M38 88l3 3 3-3M46 88l3 3 3-3" fill="none" stroke="#A1887F" stroke-width="2"/>
+  <path d="M17 60c-6 14-4 30 6 40 0-14-1-27-1-38z" fill="#8D6E63"/>
+  <circle cx="33" cy="46" r="11.500" fill="#fff"/><circle cx="57" cy="46" r="11.500" fill="#fff"/>
+  <g class="owlEye"><circle cx="34" cy="47" r="4.800" fill="${INK}" stroke="none"/><circle cx="56" cy="47" r="4.800" fill="${INK}" stroke="none"/></g>
+  <path d="M45 52l-5 8h10z" fill="#FFB74D" stroke-width="2.500"/>
+  <path d="M22 26c14-10 32-10 46 0l-3-12c-12-6-28-6-40 0z" fill="#3D5A80"/><path d="M20 27c16-6 34-6 50 0" fill="none" stroke-width="4"/>
+  <g class="owlPad"><rect x="54" y="64" width="26" height="32" rx="3" fill="#fff"/><rect x="61" y="60" width="12" height="7" rx="2" fill="#9AA3B5" stroke-width="2"/><path d="M59 74h16M59 80h16M59 86h10" stroke="#9AA3B5" stroke-width="2"/>
+  <path d="M73 60c8 10 9 26 3 38-6-8-10-18-9-30z" fill="#8D6E63"/></g>
+</g>`;
+
+/* ----- l'ours de face, debout. Origine entre les pieds, 0,0 au sol. Bras et accessoires ajoutés par la scène. ----- */
+ART.bear=()=>`<g stroke="${INK}" stroke-width="3.500" stroke-linejoin="round" stroke-linecap="round">
+  <ellipse cx="0" cy="2" rx="62" ry="8" fill="rgba(59,42,32,.16)" stroke="none"/>
+  <rect x="-40" y="-44" width="34" height="42" rx="15" fill="#B07A4B"/><rect x="6" y="-44" width="34" height="42" rx="15" fill="#B07A4B"/>
+  <ellipse cx="-25" cy="-5" rx="21" ry="9.500" fill="#B07A4B"/><ellipse cx="25" cy="-5" rx="21" ry="9.500" fill="#B07A4B"/>
+  <ellipse cx="0" cy="-80" rx="50" ry="52" fill="#B07A4B"/>
+  <path d="M-29-122q29 22 58 0l17 30q8 36-4 58-42 14-84 0-12-22-4-58z" fill="#E5484D"/>
+  <text x="0" y="-52" text-anchor="middle" font-family="Jua,Gaegu,sans-serif" font-size="32" fill="#fff" stroke="none">곰</text>
+  <circle cx="-39" cy="-208" r="16" fill="#B07A4B"/><circle cx="39" cy="-208" r="16" fill="#B07A4B"/>
+  <circle cx="-39" cy="-207" r="7.500" fill="#E2B98F" stroke="none"/><circle cx="39" cy="-207" r="7.500" fill="#E2B98F" stroke="none"/>
+  <circle cx="0" cy="-168" r="51" fill="#B07A4B"/>
+  <ellipse cx="-35" cy="-153" rx="10" ry="6" fill="#FF9EB5" stroke="none" opacity=".85"/><ellipse cx="35" cy="-153" rx="10" ry="6" fill="#FF9EB5" stroke="none" opacity=".85"/>
+  <ellipse cx="0" cy="-150" rx="23" ry="17.500" fill="#F1D3B0" stroke-width="2.500"/>
+  <ellipse cx="0" cy="-158" rx="8.500" ry="5.800" fill="${INK}" stroke="none"/>
+  <g class="bFace f0"><circle cx="-21" cy="-174" r="6" fill="${INK}" stroke="none"/><circle cx="21" cy="-174" r="6" fill="${INK}" stroke="none"/><circle cx="-19" cy="-176" r="2" fill="#fff" stroke="none"/><circle cx="23" cy="-176" r="2" fill="#fff" stroke="none"/><path d="M-8-146q8 8 16 0" fill="none" stroke-width="3"/></g>
+  <g class="bFace f1"><path d="M-28-180l12 6-12 6M28-180l-12 6 12 6" fill="none"/><path d="M-9-146h18v6h-18z" fill="#fff" stroke-width="2.500"/><path d="M-3-146v6M3-146v6" stroke-width="2"/></g>
+  <g class="bFace f2"><path d="M-28-172q7-9 14 0M14-172q7-9 14 0" fill="none"/><ellipse cx="0" cy="-141" rx="9" ry="7" fill="#E5484D" stroke-width="2.500"/></g>
+</g>`;
+
+/* ----- collection : montres (40 x 60) et canettes (20 x 34) ----- */
+const WATCH_LOOK=[{c:'#C9CED8',b:'#3D5A80',d:'#1F2A44',s:'#C9CED8',h:'#fff'},{c:'#E8B93C',b:'#E8B93C',d:'#FFFAF0',s:'#8D5A3B',h:INK},{c:'#C9CED8',b:'#2E2E38',d:'#fff',s:'#2E2E38',h:INK},
+  {c:'#C9CED8',b:'#2F7D4F',d:'#2F7D4F',s:'#C9CED8',h:'#fff'},{c:'#E8B93C',b:'#E5484D',d:'#3D5A80',s:'#E8B93C',h:'#fff'},{c:'#2E2E38',b:'#F0883E',d:'#2E2E38',s:'#F0883E',h:'#fff'}];
+ART.watch=i=>{const w=WATCH_LOOK[i%6];return `<g stroke="${INK}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="13" y="2" width="14" height="20" rx="3" fill="${w.s}"/><rect x="13" y="38" width="14" height="20" rx="3" fill="${w.s}"/>
+  <rect x="32" y="27" width="5" height="6" rx="1.500" fill="${w.c}"/><circle cx="20" cy="30" r="14" fill="${w.c}"/>
+  <circle cx="20" cy="30" r="11" fill="${w.b}" stroke-width="1.500"/><circle cx="20" cy="30" r="8" fill="${w.d}" stroke-width="1.500"/>
+  <path d="M20 30v-5.500M20 30l4 2.500" fill="none" stroke="${w.h}" stroke-width="1.800"/></g>`};
+const CAN_LOOK=['#3D5A80','#E5484D','#FFD166','#B79CED','#7BB661','#FF9EB5'];
+ART.can=i=>`<g stroke="${INK}" stroke-width="2" stroke-linejoin="round"><rect x="6" y="1" width="8" height="4" rx="1" fill="#9AA3B5"/><rect x="2" y="4" width="16" height="28" rx="3" fill="#C9D3E0"/><path d="M2 13h16v10H2z" fill="${CAN_LOOK[i%6]}"/></g>`;

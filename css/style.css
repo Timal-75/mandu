@@ -1,0 +1,296 @@
+/* ===== Mandu : styles ===== */
+:root{
+  --ink:#3B2A20; --dough:#FFFAF0; --blush:#FF9EB5; --red:#E5484D; --bamboo:#E9C98F; --bamboo-d:#C99A56; --leaf:#7BB661; --sun:#FFD166;
+  --wall:#CFE6F2; --g:rgba(110,180,225,.45); --paper:#fff;
+  --hand:"Patrick Hand","Gaegu",cursive; --ui:"Fredoka","Jua",system-ui,sans-serif;
+  --sky1:#BFE3F7;--sky2:#EAF7FF;--sea:#6EC1E4;--isle:#7BB661;--isle2:#5E9A4A;--grass:#9BD17A;--win:#FFF3C4;--sand:#F6E3B4;--road:#EFE3CF;--tree:#7BB661;--tree2:#5E9A4A;
+  --pad:max(.7rem,env(safe-area-inset-top)); --bar:calc(var(--pad) + 3.1rem);
+}
+[data-time=morning]{--wall:#FFE3D3;--g:rgba(255,150,130,.42);--sky1:#FFC9B5;--sky2:#FFF0DE;--sea:#7FCBD6;--isle:#8CBF6B;--isle2:#6DA352;--grass:#A8D98A;--tree:#8CBF6B;--tree2:#6DA352}
+[data-time=evening]{--wall:#E3D4F5;--g:rgba(150,120,225,.42);--sky1:#8E7CC3;--sky2:#F9B7A0;--sea:#6F7FCC;--isle:#5B4B96;--isle2:#473A7A;--grass:#7FB87A;--sand:#E9C9A8;--road:#DCCDBE;--tree:#5F9E78;--tree2:#467F62}
+[data-time=night]{--wall:#2B2D5B;--g:rgba(92,95,168,.6);--paper:#FFFDF6;--sky1:#171A45;--sky2:#2B2D5B;--sea:#2B3674;--isle:#252A5E;--isle2:#1B1F4A;--grass:#3F6B5A;--win:#FFD166;--sand:#7C7FA6;--road:#8A8CB0;--tree:#2C5550;--tree2:#213F40}
+/* ciel couvert : la vraie météo grise le décor, sauf la nuit */
+:root:is([data-wx=cloud],[data-wx=rain],[data-wx=snow],[data-wx=storm],[data-wx=fog]):not([data-time=night]){--sky1:#9FB0C3;--sky2:#DDE5EC;--sea:#6C9DB8}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:var(--ui);color:var(--ink);background:var(--ink);overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+/* ----- un lieu = une scène plein écran ; on passe de l'une à l'autre par un iris ----- */
+.scene{position:fixed;inset:0;overflow:hidden;overflow:clip;background:var(--wall)}
+.scene[hidden]{display:none}
+.scene.out{animation:irisOut .32s ease-in forwards}
+.scene.in{animation:irisIn .45s ease-out}
+@keyframes irisOut{from{clip-path:circle(120% at 50% 55%)}to{clip-path:circle(0 at 50% 55%)}}
+@keyframes irisIn{from{clip-path:circle(0 at 50% 55%)}to{clip-path:circle(120% at 50% 55%)}}
+
+/* ----- barre du haut, pastilles ----- */
+#top{position:fixed;left:0;right:0;top:0;max-width:520px;margin:0 auto;padding:var(--pad) .8rem 0;display:flex;justify-content:space-between;align-items:center;z-index:5;pointer-events:none}
+#top>div{display:flex;gap:.45rem;pointer-events:auto}
+.chip{display:inline-flex;align-items:center;gap:.35rem;height:2.5rem;min-width:2.5rem;padding:0 .7rem;background:var(--paper);border:3px solid var(--ink);border-radius:99px;box-shadow:0 3px 0 var(--ink);font-weight:600;white-space:nowrap}
+.chip:active{transform:translateY(3px);box-shadow:none}
+.chip svg{width:1.25rem;height:1.25rem;flex:none}
+.chip.go{background:var(--sun)}
+#soundBtn[aria-pressed=false]{opacity:.55}
+.row2{position:absolute;left:0;right:0;top:var(--bar);max-width:520px;margin:0 auto;padding:0 .8rem;display:flex;justify-content:space-between;z-index:4;pointer-events:none}
+.row2>*{pointer-events:auto}
+#wordBtn{position:relative}
+.unread #wordBtn::after{content:"";position:absolute;right:-3px;top:-3px;width:.8rem;height:.8rem;border-radius:50%;background:var(--red);border:2.5px solid var(--ink)}
+
+/* ----- bulle ----- */
+#bubble{position:relative;max-width:min(92%,420px);padding:.75rem 1.1rem .8rem;background:var(--paper);border:3px solid var(--ink);border-radius:24px;box-shadow:0 4px 0 var(--ink);text-align:center;transform-origin:50% 100%;transition:opacity .3s}
+#bubble::after{content:"";position:absolute;left:50%;bottom:-11px;width:18px;height:18px;margin-left:-9px;background:var(--paper);border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg)}
+#bubble.pop{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+#say{margin:0;font:700 1.6rem/1.15 var(--hand);text-wrap:balance;word-break:keep-all}
+#gloss{display:block;margin-top:.15rem;font-size:.82rem;opacity:.65}
+#gloss:empty{display:none}
+/* hors de la colline, Mandu parle depuis un coin de l'écran : sa tête à gauche de la bulle */
+.slot.dlg{position:absolute;left:0;right:0;top:calc(var(--bar) + 3.1rem);max-width:520px;margin:0 auto;padding:0 .8rem 0 4.3rem;z-index:4;pointer-events:none;display:flex;min-height:3.6rem}
+.slot.dlg::before{content:"";position:absolute;left:.7rem;top:.1rem;width:3.2rem;height:3rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='24 36 192 176'%3E%3Cg stroke='%233B2A20' stroke-width='9' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M72 92C70 64 86 56 93 76 95 52 111 48 115 72c4-22 20-20 22 2 6-16 22-10 20 8 10-8 20 4 13 16z' fill='%23FFFAF0'/%3E%3Cpath d='M40 168C36 112 76 82 120 82s84 30 80 86c-2 28-36 36-80 36s-78-8-80-36z' fill='%23FFFAF0'/%3E%3Cpath d='M107 158q13 12 26 0' fill='none' stroke-width='7'/%3E%3C/g%3E%3Cellipse cx='76' cy='160' rx='15' ry='9' fill='%23FF9EB5' opacity='.8'/%3E%3Cellipse cx='164' cy='160' rx='15' ry='9' fill='%23FF9EB5' opacity='.8'/%3E%3Ccircle cx='94' cy='140' r='10' fill='%233B2A20'/%3E%3Ccircle cx='146' cy='140' r='10' fill='%233B2A20'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 3px 0 rgba(59,42,32,.25))}
+.slot.dlg #bubble{max-width:none;text-align:left;border-radius:20px;padding:.55rem .9rem .6rem;transform-origin:0 50%}
+.slot.dlg #bubble::after{left:-10px;top:1.1rem;bottom:auto;margin:0;border-width:0 0 3px 3px}
+.slot.dlg #say{font-size:1.3rem}
+.slot.dlg #bubble.idle{opacity:0}
+.slot.dlg:has(#bubble.idle)::before{opacity:0}
+.slot.dlg::before{transition:opacity .3s}
+
+/* ----- petites choses qui s'envolent ----- */
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:7}
+.p{position:absolute;display:flex;flex-direction:column;align-items:center;font:700 1.15rem var(--hand);color:var(--ink);animation:float 1.5s ease-out forwards;--dx:0px;--r:0deg;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff}
+.p svg{width:var(--s,34px);height:var(--s,34px)}
+@keyframes float{0%{transform:translate(-50%,-50%) scale(.2);opacity:0}15%{transform:translate(-50%,-70%) scale(1.15) rotate(var(--r));opacity:1}100%{transform:translate(calc(-50% + var(--dx)),-260%) scale(.9) rotate(var(--r));opacity:0}}
+.plane{position:absolute;width:52px;height:52px;animation:plane 1.6s cubic-bezier(.4,0,.6,1) forwards}
+@keyframes plane{to{transform:translate(70vw,-80vh) rotate(-18deg) scale(.4);opacity:.2}}
+
+/* ----- feuille du bas ----- */
+#sheet{position:fixed;left:0;right:0;bottom:0;max-width:500px;margin:0 auto .6rem;width:calc(100% - 1.2rem);z-index:8;background:var(--paper);border:3px solid var(--ink);border-radius:26px;box-shadow:0 5px 0 var(--ink);padding:1rem;display:grid;gap:.55rem;animation:up .3s cubic-bezier(.3,1.3,.5,1);max-height:calc(100% - 5rem);overflow:auto}
+#sheet[hidden]{display:none}
+@keyframes up{from{transform:translateY(110%)}}
+#sheet h2{margin:0 0 .2rem;font:700 1.5rem var(--hand);text-align:center}
+#sheet button{padding:.55rem 1rem;background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:0 3px 0 var(--ink);font-weight:600;font-size:1.05rem}
+#sheet button:active{transform:translateY(3px);box-shadow:none}
+.own{display:grid;grid-template-columns:1fr auto;gap:.5rem;align-items:stretch;margin-top:.2rem}
+.own textarea{min-width:0;padding:.55rem .8rem;border:3px solid var(--ink);border-radius:16px;background:#FFF8E1;font:inherit;font-size:1.05rem;color:inherit;resize:none;user-select:text;-webkit-user-select:text}
+.own textarea:focus{outline:3px solid var(--sun);outline-offset:1px}
+#sheet .own .btn{background:var(--sun)}
+#sheet .x{background:none;border-color:transparent;box-shadow:none;font-weight:500;opacity:.7}
+#sheet .word{margin:.2rem 0;padding:1rem;background:#FFF8E1;border:3px dashed var(--bamboo-d);border-radius:18px;font:700 1.9rem/1.2 var(--hand);text-align:center;text-wrap:balance}
+#sheet .note{margin:0;text-align:center;font-size:.9rem;opacity:.7}
+.shelf{display:grid;grid-template-columns:repeat(6,1fr);gap:.3rem;padding:.5rem .3rem;background:#FFF8E1;border:3px solid var(--ink);border-radius:16px}
+.shelf svg{width:100%;height:3.4rem}
+.shelf .ghost{filter:brightness(0);opacity:.16}
+
+/* ----- météo : pluie, neige, brouillard, orage ----- */
+.wx{position:absolute;inset:0;pointer-events:none}
+:is([data-wx=rain],[data-wx=storm]) .wx{background:repeating-linear-gradient(100deg,transparent 0 26px,rgba(70,120,200,.6) 26px 28.5px);-webkit-mask:repeating-linear-gradient(180deg,#000 0 14px,transparent 14px 34px);mask:repeating-linear-gradient(180deg,#000 0 14px,transparent 14px 34px);animation:rain .45s linear infinite}
+@keyframes rain{to{-webkit-mask-position:0 34px;mask-position:0 34px}}
+[data-wx=snow] .wx{--f1:#fff 2.6px,rgba(120,150,200,.55) 2.8px 3.6px,transparent 3.9px;--f2:#fff 1.8px,rgba(120,150,200,.5) 2px 2.6px,transparent 2.9px;
+  background:radial-gradient(circle at 18px 22px,var(--f1)) 0 0/130px 150px,radial-gradient(circle at 84px 64px,var(--f1)) 0 0/130px 150px,radial-gradient(circle at 46px 118px,var(--f1)) 0 0/130px 150px,
+    radial-gradient(circle at 30px 12px,var(--f2)) 0 0/96px 110px,radial-gradient(circle at 72px 70px,var(--f2)) 0 0/96px 110px,radial-gradient(circle at 8px 88px,var(--f2)) 0 0/96px 110px;animation:snow 6s linear infinite}
+@keyframes snow{to{background-position:0 150px,0 150px,0 150px,0 110px,0 110px,0 110px}}
+[data-wx=fog] .wx{background:linear-gradient(transparent 12%,rgba(255,255,255,.8) 48%,rgba(255,255,255,.35) 82%)}
+[data-wx=storm] .wx::after{content:"";position:absolute;inset:0;background:#fff;opacity:0;animation:bolt 7s linear infinite}
+@keyframes bolt{0%,90%,94.5%,100%{opacity:0}91%,93.5%{opacity:.75}92.3%{opacity:.2}}
+
+/* =====================================================================
+   LA COLLINE DE MANDU
+   ===================================================================== */
+#wall{position:absolute;inset:0;background:linear-gradient(var(--sky1),var(--sky2) 62%)}
+[data-time=night] #wall{background:radial-gradient(circle,#fff 1px,transparent 1.6px) 0 0/90px 70px,radial-gradient(circle,rgba(255,255,255,.7) 1px,transparent 1.5px) 40px 30px/130px 110px,linear-gradient(var(--sky1),var(--sky2) 62%)}
+#view{position:absolute;left:0;right:0;bottom:29%;width:100%;height:36%;overflow:visible}
+#table{position:absolute;left:-14%;right:-14%;bottom:0;height:33%;background:var(--grass);border-top:4px solid var(--ink);border-radius:50% 50% 0 0/24% 24% 0 0}
+#boat{animation:sail 50s linear infinite alternate}
+@keyframes sail{from{transform:translateX(-4px)}to{transform:translateX(34px)}}
+.boatIn{transform-box:fill-box;transform-origin:50% 100%;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(2px) rotate(3deg)}}
+.hey .boatIn{animation:hey .4s ease-in-out 4}
+@keyframes hey{50%{transform:translateY(-9px) rotate(-6deg)}}
+.cl{animation:drift 110s linear infinite}
+.cl.g{display:none}
+:is([data-wx=cloud],[data-wx=rain],[data-wx=snow],[data-wx=storm]) .cl.g{display:block}
+@keyframes drift{from{transform:translateX(-420px)}to{transform:translateX(640px)}}
+#beam{display:none;transform-box:fill-box;transform-origin:100% 50%}
+[data-time=night] #beam{display:block;animation:beam 5s ease-in-out infinite alternate}
+@keyframes beam{from{transform:rotate(-10deg)}to{transform:rotate(12deg)}}
+#dipper{position:absolute;top:10%;left:6%;width:48%;max-width:230px;display:none}
+[data-time=night] #dipper{display:block}
+#owl{position:absolute;top:19%;left:0;width:58px;animation:fly 36s linear infinite}
+@keyframes fly{0%{transform:translate(-80px,0)}22%{transform:translate(38vw,-28px)}45%,100%{transform:translate(112vw,8px)}}
+.wing{transform-box:fill-box;animation:flapL .45s ease-in-out infinite alternate}
+.wl{transform-origin:100% 85%}.wr{transform-origin:0 85%;animation-name:flapR}
+@keyframes flapL{to{transform:rotate(34deg)}} @keyframes flapR{to{transform:rotate(-34deg)}}
+.shoot{position:absolute;width:110px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#fff);animation:shoot .9s ease-out forwards}
+.shoot::after{content:"";position:absolute;right:-5px;top:-4px;width:11px;height:11px;border-radius:50%;background:#FFF3C4;box-shadow:0 0 0 2px rgba(59,42,32,.25)}
+@keyframes shoot{from{transform:translate(-150px,-70px) rotate(25deg);opacity:0}30%{opacity:1}to{transform:translate(30px,14px) rotate(25deg);opacity:0}}
+#moto{position:absolute;left:-30%;bottom:36%;width:52%;z-index:-1}
+#can{position:absolute;right:-3%;bottom:4%;width:9%}
+.vroom{animation:vroom .2s linear 6}
+@keyframes vroom{50%{translate:2px -2px}}
+/* nappe de pique-nique sous le panier, et pattes de l'ours pour le câlin */
+#pet::before{content:"";position:absolute;left:-10%;right:-10%;bottom:-3%;height:30%;z-index:-1;border:3px solid var(--ink);border-radius:50%;background-color:#fff;background-image:linear-gradient(90deg,var(--g) 50%,transparent 50%),linear-gradient(var(--g) 50%,transparent 50%);background-size:22px 22px}
+.paw{position:absolute;top:44%;width:44%;height:24%;background:#B07A4B;border:4px solid var(--ink);opacity:0;transition:transform .5s cubic-bezier(.3,1.4,.5,1),opacity .2s;pointer-events:none}
+.paw::after{content:"";position:absolute;top:20%;bottom:20%;width:30%;background:#E2B98F;border-radius:50%}
+#pawL{left:-22%;border-radius:0 99px 99px 0;transform:translateX(-140%)} #pawL::after{right:10%}
+#pawR{right:-22%;border-radius:99px 0 0 99px;transform:translateX(140%)} #pawR::after{left:10%}
+.bearhug .paw{opacity:1}
+.bearhug #pawL,.bearhug #pawR{transform:none}
+
+#stage{position:absolute;inset:0;max-width:520px;margin:0 auto;display:flex;flex-direction:column;align-items:center;padding:calc(var(--bar) + 2.9rem) .8rem max(.7rem,env(safe-area-inset-bottom))}
+/* ciel : lune, soleil du jour, nuage, pluie, soleil et arc-en-ciel d'après la pluie */
+#sky{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#moon{position:absolute;top:13%;right:12%;width:64px;height:64px;border-radius:50%;background:#FFF3C4;box-shadow:inset -14px -6px 0 #EBD98A;display:none}
+[data-time=night] #moon{display:block}
+#daysun{position:absolute;top:15%;right:11%;width:70px;height:70px;border-radius:50%;background:var(--sun);border:4px solid var(--ink);box-shadow:0 0 0 10px rgba(255,209,102,.3),0 0 0 22px rgba(255,209,102,.16);display:none}
+[data-wx=clear]:not([data-time=night]) #daysun{display:block}
+[data-mood] #daysun{display:none}
+#cloud{position:absolute;top:16%;left:50%;width:210px;margin-left:-105px;transform:translateX(-120vw);transition:transform 1.1s cubic-bezier(.3,1.2,.5,1)}
+#rain{position:absolute;top:24%;left:50%;width:180px;height:42%;margin-left:-90px;opacity:0;transition:opacity .4s;background:repeating-linear-gradient(100deg,transparent 0 16px,rgba(70,120,200,.75) 16px 19px);-webkit-mask:repeating-linear-gradient(180deg,#000 0 14px,transparent 14px 30px);mask:repeating-linear-gradient(180deg,#000 0 14px,transparent 14px 30px);animation:rain .5s linear infinite}
+#sun{position:absolute;top:12%;left:50%;width:96px;height:96px;margin-left:-48px;border-radius:50%;background:var(--sun);border:4px solid var(--ink);transform:translateY(120vh);transition:transform 1.2s cubic-bezier(.3,1.3,.5,1)}
+#rainbow{position:absolute;top:8%;left:50%;width:340px;height:170px;margin-left:-170px;border-radius:170px 170px 0 0;opacity:0;transition:opacity 1s;
+  background:radial-gradient(circle at 50% 100%,transparent 92px,#B79CED 93px 106px,#7CC6FE 107px 120px,#7BB661 121px 134px,#FFD166 135px 148px,#FF9EB5 149px 162px,transparent 163px)}
+[data-mood=rain] #cloud{transform:none}
+[data-mood=rain] #rain{opacity:1}
+[data-mood=clear] #sun{transform:none}
+[data-mood=clear] #rainbow{opacity:.95}
+
+#bubbleWrap{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;min-height:0;z-index:2;pointer-events:none}
+
+/* Mandu */
+#pet{position:relative;width:min(74vw,300px,40vh);margin-top:.9rem;z-index:2;flex:none}
+#mandu{display:block;width:100%;overflow:visible}
+#mandu .st{stroke:var(--ink);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+#m{transform-box:fill-box;transform-origin:50% 100%;animation:breathe 3.2s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.015,.975)}}
+#eyesOpen{transform-box:fill-box;transform-origin:50% 50%;animation:blink 4.6s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+#eyes{transition:transform .25s}
+#eyesJoy,#eyesShut,#mouthO,#umbrella,.acc,#zzz{display:none}
+.arm{transform-box:fill-box;transform-origin:50% 20%;transition:transform .3s}
+.joy #eyesOpen,.sleep #eyesOpen{display:none}
+.joy #eyesJoy{display:block}
+.sleep #eyesShut,.sleep #zzz{display:block}
+.sing #mouth,.joy.wide #mouth{display:none}
+.sing #mouthO,.joy.wide #mouthO{display:block}
+#zzz{font:700 26px var(--ui);fill:#fff;stroke:var(--ink);stroke-width:1.5;animation:zz 2.4s ease-in-out infinite}
+@keyframes zz{50%{transform:translate(6px,-8px)}}
+.hop #m{animation:hop .55s cubic-bezier(.3,.6,.4,1)}
+@keyframes hop{0%{transform:scale(1.08,.9)}35%{transform:translateY(-16%) scale(.95,1.06)}70%{transform:translateY(0) scale(1.08,.92)}100%{transform:none}}
+.hug #m{animation:hug 2.4s ease-in-out}
+@keyframes hug{15%,80%{transform:translateY(6%) scale(1.42)}30%,60%{transform:translateY(6%) scale(1.46,1.38)}45%{transform:translateY(6%) scale(1.38,1.46)}}
+.hug #armL{transform:rotate(70deg) translateY(-6px)}
+.hug #armR{transform:rotate(-70deg) translateY(-6px)}
+.dance #m{animation:dance .5s ease-in-out 4}
+@keyframes dance{25%{transform:rotate(-9deg) translateY(-6%)}75%{transform:rotate(9deg) translateY(-6%)}}
+.fall #m{animation:fall 1.5s ease-in-out}
+@keyframes fall{20%{transform:rotate(-12deg)}45%,75%{transform:translate(18%,2%) rotate(88deg)}100%{transform:none}}
+.sing #m{animation:sway 1.4s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.throw #armR{transform:rotate(-150deg) translateY(-4px)}
+[data-mood=rain] #umbrella,:is([data-wx=rain],[data-wx=storm],[data-wx=snow]) #umbrella{display:block}
+[data-mood=clear] #umbrella{display:none}
+.acc.on{display:block}
+
+/* boutons du bas */
+#dock{width:100%;display:flex;justify-content:space-between;gap:.3rem;margin-top:.7rem;z-index:3;flex:none}
+.act{flex:1;display:flex;flex-direction:column;align-items:center;gap:.3rem;padding:0;background:none;border:0;font-weight:600;font-size:.74rem;line-height:1.05;text-align:center}
+.act i{display:grid;place-items:center;width:3.6rem;height:3.6rem;background:var(--paper);border:3px solid var(--ink);border-radius:50%;box-shadow:0 4px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.act:active i{transform:translateY(4px);box-shadow:none}
+.act svg{width:1.9rem;height:1.9rem}
+.act span{background:var(--paper);padding:.1rem .45rem;border-radius:99px}
+#bPing i{background:var(--red)}
+@media (max-height:620px){#say{font-size:1.3rem}.act i{width:3.1rem;height:3.1rem}}
+@media (prefers-reduced-motion:reduce){#boat,.boatIn,.cl,#beam,#owl,.wing,#m,#eyesOpen,#rain,#zzz,.wx{animation:none}.p{animation-duration:.01s}}
+
+/* =====================================================================
+   LA CARTE
+   ===================================================================== */
+#s-map{background:var(--sea)}
+#mapSvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.place,.find{cursor:pointer}
+.plabel{font:600 11.5px var(--ui);fill:var(--ink);stroke:#fff;stroke-width:4.5px;paint-order:stroke;stroke-linejoin:round;text-anchor:middle;pointer-events:none}
+.lk{pointer-events:none}
+.find.got{display:none}
+.find{animation:glint 2.4s ease-in-out infinite}
+@keyframes glint{0%,80%,100%{filter:none}90%{filter:brightness(1.5) drop-shadow(0 0 6px #fff)}}
+.ring{fill:none;stroke:#fff;stroke-width:3;pointer-events:none;transform-box:fill-box;transform-origin:center;animation:ring 1.8s ease-out infinite}
+@keyframes ring{from{transform:scale(.5);opacity:.95}to{transform:scale(1.7);opacity:0}}
+#tok{transition:transform .7s ease-in-out;pointer-events:none}
+#tok.move .tokIn{animation:tokhop .34s ease-in-out infinite}
+@keyframes tokhop{50%{transform:translateY(-10px)}}
+#mboat{animation:sail 40s linear infinite alternate}
+.puff{animation:puff 3.9s linear infinite}
+@keyframes puff{from{transform:translate(0,0) scale(.5);opacity:.9}to{transform:translate(7px,-22px) scale(1.5);opacity:0}}
+#mbeam{display:none;pointer-events:none;transform-origin:330px 120px}
+[data-time=night] #mbeam{display:block;animation:sweep 16s linear infinite}
+@keyframes sweep{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.ring,.find,#mboat,.puff,#mbeam{animation:none}}
+.slot.near{position:absolute;z-index:4;pointer-events:none}
+.slot.near #bubble{max-width:min(calc(100vw - 16px),330px);width:max-content;padding:.55rem .9rem .6rem;border-radius:20px}
+.slot.near #say{font-size:1.3rem}
+.slot.near #bubble::after{left:var(--tail,50%)}
+.slot.near.below #bubble{transform-origin:50% 0}
+.slot.near.below #bubble::after{top:-11px;bottom:auto;transform:rotate(225deg)}
+.slot.near #bubble.idle{opacity:0}
+
+/* =====================================================================
+   INTÉRIEURS (garage, salle) et MINI-JEUX
+   ===================================================================== */
+.art{position:absolute;left:0;right:0;top:calc(var(--bar) + 7rem);bottom:5.4rem}   /* le dessin laisse la place à la bulle en haut et au bouton en bas */
+.art svg{display:block;width:100%;height:100%;overflow:visible}
+.veh,.gag{cursor:pointer}
+.cta{position:absolute;left:50%;bottom:max(1rem,env(safe-area-inset-bottom));transform:translateX(-50%);height:3.4rem;padding:0 1.5rem;background:var(--sun);border:3px solid var(--ink);border-radius:99px;box-shadow:0 5px 0 var(--ink);font-weight:600;font-size:1.12rem;white-space:nowrap;z-index:3}
+.cta:active{transform:translate(-50%,5px);box-shadow:none}
+.cta[hidden]{display:none}
+.card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88%,360px);background:var(--paper);border:3px solid var(--ink);border-radius:24px;box-shadow:0 5px 0 var(--ink);padding:1.1rem;display:grid;gap:.7rem;text-align:center;z-index:3;animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+.card[hidden]{display:none}
+.card p{margin:0;font:700 1.45rem/1.2 var(--hand);text-wrap:balance}
+.btn{padding:.6rem 1rem;background:var(--sun);border:3px solid var(--ink);border-radius:16px;box-shadow:0 3px 0 var(--ink);font-weight:600;font-size:1.08rem}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.btn.ghost{background:#fff}
+
+/* le garage */
+#s-garage{background:#C2C7D1}
+#gS{transform-origin:338px 86px;animation:tick 60s steps(60) infinite}
+@keyframes tick{to{transform:rotate(360deg)}}
+#gPani .under{visibility:hidden}
+#gPani.open .under,#gPani.reveal .under{visibility:visible}
+#gPani.open .cov{display:none}
+#gPani.reveal .cov{transform-box:fill-box;transform-origin:20% 100%;animation:coverOff 1.2s cubic-bezier(.5,0,.7,.4) forwards}
+@keyframes coverOff{30%{transform:translate(-10px,-18px) rotate(-5deg)}to{transform:translate(-220px,-60px) rotate(-28deg);opacity:0}}
+
+/* le plateau */
+#plateau{position:absolute;inset:0;z-index:4;background:#70768A;touch-action:none;cursor:ew-resize}
+#plateau[hidden]{display:none}
+#pSvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#plateau.shake{animation:shake .3s linear}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.cn{transform-box:fill-box;transform-origin:center;transition:transform .25s,opacity .25s}
+.cn.down{transform:rotate(75deg) scale(.85);opacity:.55}
+#pHud{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+#pOwl{transform-box:fill-box;transform-origin:50% 100%}
+#pOwl.write .owlPad{animation:scribble .14s linear 5}
+@keyframes scribble{50%{transform:translate(1.5px,-2px) rotate(3deg)}}
+#pOwl.nod{animation:nod .4s ease-in-out 3}
+@keyframes nod{50%{transform:translateY(7px) rotate(5deg)}}
+.owlEye{transform-box:fill-box;transform-origin:center;animation:blink 3.8s infinite}
+
+/* la salle et le McDo */
+#s-gym{background:#8FA0BE;touch-action:none}
+#cam{transition:transform 1.4s ease-in-out}
+.f1,.f2,#gSweat{display:none}
+[data-f="1"] .f0,[data-f="2"] .f0{display:none}
+[data-f="1"] .f1,[data-f="2"] .f2{display:block}
+[data-f="1"] #gSweat{display:block;animation:sweat .55s ease-in infinite}
+@keyframes sweat{to{transform:translateY(16px);opacity:0}}
+#gBeam{transform-origin:0 14px;transform:rotate(var(--a,0deg));transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.pan{transform:rotate(calc(-1*var(--a,0deg)));transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.kc{font:600 16px var(--ui);fill:var(--ink);stroke:#fff;stroke-width:4.5px;paint-order:stroke;stroke-linejoin:round;text-anchor:middle}
+.kc.net{font-size:19px;fill:var(--red)}
+#gScale.even .net{animation:pulse .5s ease-in-out 4}
+@keyframes pulse{50%{font-size:23px}}
+#gBearIn.walk{animation:waddle .34s ease-in-out infinite}
+@keyframes waddle{25%{transform:translateY(-6px) rotate(-3deg)}75%{transform:translateY(-6px) rotate(3deg)}}
+#gPile.gulp{transform-box:fill-box;transform-origin:50% 100%;animation:gulp .6s ease-in forwards}
+@keyframes gulp{to{transform:translateY(96px) scale(.1);opacity:0}}
