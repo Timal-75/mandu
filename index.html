@@ -30,11 +30,37 @@ body{font-family:var(--ui);color:var(--ink);background:var(--wall);overflow:hidd
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
 
-/* décor : mur à pois, table vichy */
-#wall,#table{position:fixed;left:0;right:0}
-#wall{top:0;bottom:0;background:radial-gradient(circle,rgba(255,255,255,.55) 2.5px,transparent 3px) 0 0/30px 30px var(--wall);transition:background-color 1s}
-[data-time=night] #wall{background:radial-gradient(circle,#fff 1px,transparent 1.6px) 0 0/90px 70px,radial-gradient(circle,rgba(255,255,255,.7) 1px,transparent 1.5px) 40px 30px/130px 110px,var(--wall)}
-#table{bottom:0;height:36%;background-color:#fff;background-image:linear-gradient(90deg,var(--g) 50%,transparent 50%),linear-gradient(var(--g) 50%,transparent 50%);background-size:44px 44px;border-top:4px solid var(--ink)}
+/* décor : ciel, mer, île de l'ours au loin, colline au premier plan */
+:root{--sky1:#BFE3F7;--sky2:#EAF7FF;--sea:#6EC1E4;--isle:#7BB661;--isle2:#5E9A4A;--grass:#9BD17A;--win:#FFF3C4}
+[data-time=morning]{--sky1:#FFC9B5;--sky2:#FFF0DE;--sea:#7FCBD6;--isle:#8CBF6B;--isle2:#6DA352;--grass:#A8D98A}
+[data-time=evening]{--sky1:#8E7CC3;--sky2:#F9B7A0;--sea:#6F7FCC;--isle:#5B4B96;--isle2:#473A7A;--grass:#7FB87A}
+[data-time=night]{--sky1:#171A45;--sky2:#2B2D5B;--sea:#2B3674;--isle:#252A5E;--isle2:#1B1F4A;--grass:#3F6B5A;--win:#FFD166}
+#wall{position:fixed;inset:0;background:linear-gradient(var(--sky1),var(--sky2) 62%)}
+[data-time=night] #wall{background:radial-gradient(circle,#fff 1px,transparent 1.6px) 0 0/90px 70px,radial-gradient(circle,rgba(255,255,255,.7) 1px,transparent 1.5px) 40px 30px/130px 110px,linear-gradient(var(--sky1),var(--sky2) 62%)}
+#view{position:fixed;left:0;right:0;bottom:29%;width:100%;height:36%;overflow:visible}
+#table{position:fixed;left:-14%;right:-14%;bottom:0;height:33%;background:var(--grass);border-top:4px solid var(--ink);border-radius:50% 50% 0 0/24% 24% 0 0}
+#boat{animation:sail 50s linear infinite alternate}
+@keyframes sail{from{transform:translateX(-6px)}to{transform:translateX(54px)}}
+#boatIn{transform-box:fill-box;transform-origin:50% 100%;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(2px) rotate(3deg)}}
+.hey #boatIn{animation:hey .4s ease-in-out 4}
+@keyframes hey{50%{transform:translateY(-9px) rotate(-6deg)}}
+.cl{animation:drift 110s linear infinite}
+@keyframes drift{from{transform:translateX(-420px)}to{transform:translateX(640px)}}
+#beam{display:none;transform-box:fill-box;transform-origin:100% 50%}
+[data-time=night] #beam{display:block;animation:beam 5s ease-in-out infinite alternate}
+@keyframes beam{from{transform:rotate(-10deg)}to{transform:rotate(12deg)}}
+#dipper{position:absolute;top:10%;left:6%;width:48%;display:none}
+[data-time=night] #dipper{display:block}
+/* nappe de pique-nique sous le panier, et pattes de l'ours pour le câlin */
+#pet::before{content:"";position:absolute;left:-10%;right:-10%;bottom:-3%;height:30%;z-index:-1;border:3px solid var(--ink);border-radius:50%;background-color:#fff;background-image:linear-gradient(90deg,var(--g) 50%,transparent 50%),linear-gradient(var(--g) 50%,transparent 50%);background-size:22px 22px}
+.paw{position:absolute;top:44%;width:44%;height:24%;background:#B07A4B;border:4px solid var(--ink);opacity:0;transition:transform .5s cubic-bezier(.3,1.4,.5,1),opacity .2s;pointer-events:none}
+.paw::after{content:"";position:absolute;top:20%;bottom:20%;width:30%;background:#E2B98F;border-radius:50%}
+#pawL{left:-22%;border-radius:0 99px 99px 0;transform:translateX(-140%)} #pawL::after{right:10%}
+#pawR{right:-22%;border-radius:99px 0 0 99px;transform:translateX(140%)} #pawR::after{left:10%}
+.bearhug .paw{opacity:1}
+.bearhug #pawL,.bearhug #pawR{transform:none}
+@media (prefers-reduced-motion:reduce){#boat,#boatIn,.cl,#beam{animation:none}}
 
 #stage{position:fixed;inset:0;max-width:520px;margin:0 auto;display:flex;flex-direction:column;align-items:center;padding:max(.7rem,env(safe-area-inset-top)) .8rem max(.7rem,env(safe-area-inset-bottom))}
 #top{width:100%;display:flex;justify-content:space-between;align-items:center;z-index:3}
@@ -145,9 +171,37 @@ button{font:inherit;color:inherit;cursor:pointer}
   <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.500h3.500L12 5.500v13l-4.500-4H4z" fill="#FFD166" stroke="#3B2A20" stroke-width="2" stroke-linejoin="round"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a7.500 7.500 0 0 1 0 11" fill="none" stroke="#3B2A20" stroke-width="2" stroke-linecap="round"/></symbol>
 </defs></svg>
 
-<div id="wall"></div><div id="table"></div>
+<div id="wall"></div>
+<svg id="view" viewBox="0 0 260 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <g class="cl"><path d="M20 44a14 14 0 0 1 4-27 20 20 0 0 1 38-2 15 15 0 0 1 22 13 9 9 0 0 1-3 16z" fill="#fff" opacity=".85"/></g>
+  <g class="cl" style="animation-duration:150s;animation-delay:-60s"><g fill="#fff" opacity=".85"><circle cx="40" cy="84" r="15"/><circle cx="28" cy="71" r="6.5"/><circle cx="52" cy="71" r="6.5"/></g></g>
+  <rect x="-3000" y="124" width="6260" height="90" fill="var(--sea)"/>
+  <path d="M-3000 124h6260" stroke="#3B2A20" stroke-width="2.5"/>
+  <path d="M14 146q6-5 12 0M96 168q6-5 12 0M60 140q6-5 12 0M150 152q6-5 12 0M222 170q6-5 12 0" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2" stroke-linecap="round"/>
+  <!-- l'île de l'ours : une tête d'ours qui dépasse de la mer, sa cabane, son phare -->
+  <g stroke="#3B2A20" stroke-width="3" stroke-linejoin="round">
+    <circle cx="150" cy="76" r="11" fill="var(--isle)"/><circle cx="200" cy="76" r="11" fill="var(--isle)"/>
+    <path d="M120 125c0-38 24-58 55-58s55 20 55 58z" fill="var(--isle)"/>
+  </g>
+  <path d="M198 72c18 8 30 26 31 52h-22c1-22-1-40-9-52z" fill="var(--isle2)" opacity=".6"/>
+  <circle cx="150" cy="77" r="5" fill="var(--isle2)" opacity=".6"/><circle cx="200" cy="77" r="5" fill="var(--isle2)" opacity=".6"/>
+  <g stroke="#3B2A20" stroke-width="2" stroke-linejoin="round">
+    <path d="M158 110h20v14h-20z" fill="#FFF8EC"/><path d="M155 111l13-11 13 11z" fill="#E5484D"/><rect x="165" y="114" width="6" height="6" fill="var(--win)"/>
+    <path d="M234 125c0-8 6-12 12-12s12 4 12 12z" fill="#9AA3B5"/>
+    <path d="M242 114l1-24h6l1 24z" fill="#fff"/><path d="M242.5 104h7" stroke="#E5484D" stroke-width="4"/><circle cx="246" cy="87" r="4" fill="var(--win)"/>
+  </g>
+  <path id="beam" d="M243 87l-130-20v40z" fill="rgba(255,241,170,.3)"/>
+  <!-- l'ours dans sa barque -->
+  <g id="boat"><g transform="translate(16 132)"><g id="boatIn" stroke="#3B2A20" stroke-width="2" stroke-linejoin="round">
+    <path d="M22 0v-30" fill="none"/><path d="M24-29l16 22h-16z" fill="#fff"/>
+    <circle cx="6" cy="-16" r="3" fill="#B07A4B"/><circle cx="18" cy="-16" r="3" fill="#B07A4B"/><circle cx="12" cy="-9" r="8" fill="#B07A4B"/>
+    <ellipse cx="12" cy="-6.5" rx="3.6" ry="2.8" fill="#E2B98F" stroke-width="1.2"/><circle cx="9" cy="-11" r="1" fill="#3B2A20" stroke="none"/><circle cx="15" cy="-11" r="1" fill="#3B2A20" stroke="none"/>
+    <path d="M-4 0h46l-7 11h-32z" fill="#E5484D"/>
+  </g></g></g>
+</svg>
+<div id="table"></div>
 <main id="stage">
-  <div id="sky"><div id="moon"></div><div id="rainbow"></div><div id="sun"></div><div id="rain"></div>
+  <div id="sky"><div id="moon"></div><svg id="dipper" viewBox="0 0 200 100" aria-hidden="true"><path d="M10 40L50 30 85 38 120 50 128 82 175 84 182 48 120 50" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/><g fill="#FFF3C4"><circle cx="10" cy="40" r="3.5"/><circle cx="50" cy="30" r="3.5"/><circle cx="85" cy="38" r="3.5"/><circle cx="120" cy="50" r="4"/><circle cx="128" cy="82" r="3.5"/><circle cx="175" cy="84" r="3.5"/><circle cx="182" cy="48" r="4"/></g></svg><div id="rainbow"></div><div id="sun"></div><div id="rain"></div>
     <svg id="cloud" viewBox="0 0 210 100"><path d="M40 86a30 30 0 0 1 4-60 44 44 0 0 1 84-4 34 34 0 0 1 48 30 20 20 0 0 1-6 34z" fill="#DCE8F2" stroke="#3B2A20" stroke-width="4" stroke-linejoin="round"/></svg></div>
   <header id="top">
     <button class="chip" id="jar" type="button"><svg><use href="#i-heart"/></svg><span id="count">0</span></button>
@@ -184,6 +238,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       <path class="st" d="M26 186v34a94 20 0 0 0 188 0v-34a94 20 0 0 1-188 0z" fill="#E9C98F"/>
       <path d="M26 204a94 20 0 0 0 188 0" fill="none" stroke="rgba(59,42,32,.3)" stroke-width="3"/>
     </svg>
+    <div class="paw" id="pawL"></div><div class="paw" id="pawR"></div>
   </div>
   <nav id="dock">
     <button class="act" id="bHug" type="button"><i><svg><use href="#i-heart"/></svg></i><span></span></button>
@@ -198,40 +253,44 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <script>
 /* ===== À personnaliser : tout ce que Mandu dit ===== */
-const TOPIC='mandu-ay92gdat16lzeio5l9433h';                      // canal ntfy secret : celui auquel le téléphone est abonné
-const MESSAGES=[                              // [texte, traduction facultative]
- ['Coucou mon amour. Tu m’as manqué depuis tout à l’heure.'],['Mon cœur, tu es la plus belle chose de ma journée.'],
- ['Ma puce, respire. Tu fais déjà de ton mieux, et c’est beaucoup.'],['Je suis fier de toi. Voilà, c’est dit.'],
- ['Tu as bu de l’eau ? Mandu surveille.'],['Mon trésor, même tes défauts sont mes préférés.'],['Avec toi, tout est plus doux.'],
- ['Un bisou ici, un bisou là. Voilà, tu es soignée.'],['Si tu lis ça, c’est qu’il pense à toi. Là, maintenant.'],
- ['Hé schatje. Ik hou van jou, gewoon zodat je het weet.'],['Liefje, jij bent mijn lievelingsmens.'],['Je lach maakt alles beter. Echt alles.'],
- ['Lieverd, je doet het zo goed. Ik ben trots op je.'],['Bij jou voelt het als thuis.'],['Dikke knuffel van Mandu. En eentje van hem.'],
- ['Heb je al gegeten, mooie?'],['Ik mis je. Een beetje. Oké, heel erg.'],
- ['Hi sunshine. You make ordinary days my favourite.'],['Sweetheart, you are doing better than you think.'],['You, me and snacks. That’s the whole plan.'],
- ['I’d pick you. Every single time.'],['You’re my favourite notification.'],['Darling, the world is nicer with you in it.'],
- ['Soft reminder: you are very, very loved.'],['My love, I’m on your team. Always.'],
- ['자기야, 사랑해','honey, I love you'],['보고 싶어','I miss you'],['오늘도 수고했어','you did so well today'],['밥 먹었어?','have you eaten?'],
- ['화이팅!','you’ve got this!'],['너는 내 전부야','you are my everything'],['힘내, 내 사랑','cheer up, my love'],['내 공주님, 예뻐','my princess, you’re pretty']
-];
-const STICKERS=['amour','liefde','love','사랑','bisou','kusje','kiss','뽀뽀','câlin','knuffel','hug','♡'];
-const GREET={morning:[['Bonjour mon cœur. Bien dormi ?'],['Goedemorgen schatje.'],['Good morning, sunshine.'],['좋은 아침, 자기야','good morning, honey']],
- day:[['Coucou toi. Je t’attendais.'],['Hé jij. Ik zat al op je te wachten.'],['Oh, it’s you. Best part of my day.'],['안녕, 내 사랑','hi, my love']],
- evening:[['Bonsoir ma belle. Raconte-moi ta journée.'],['Goedenavond liefje. Hoe was je dag?'],['Evening, darling. Come sit with me.'],['오늘도 수고했어','you did so well today']],
- night:[['Oh… c’est toi. Viens, il fait doux ici.'],['Kun je niet slapen, schatje?'],['Can’t sleep, my love? Stay a while.'],['잘 자, 좋은 꿈 꿔','sleep well, sweet dreams']]};
-const HUG=[['Câliiin. Je te serre fort, fort, fort.'],['Kom hier. Dikke, dikke knuffel.'],['Come here. Biggest squeeze.'],['안아줄게','I’ll hug you']];
-const RAIN={fr:['Journée pourrie ? Viens sous mon parapluie.','Ça va passer. Tu n’as pas à être forte tout le temps.','Et il t’aime, même les jours gris.'],
- nl:['Rotdag gehad? Kom onder mijn paraplu.','Het gaat voorbij. Je hoeft niet altijd sterk te zijn.','En hij houdt van je, ook op grijze dagen.'],
- en:['Rough day? Come under my umbrella.','It will pass. You don’t have to be strong all the time.','And he loves you, on grey days too.']};
-const JOKES=[['On dit que je suis farci de bêtises. Faux : je suis farci d’amour.'],['Je suis tombé pour toi. Littéralement. Regarde.'],
- ['Ik zit vol liefde. En een beetje ui.'],['Ik vind je om op te eten. Zegt de dumpling.'],
- ['I’m stuffed with love. And a little garlic.'],['I fell for you. Literally. Look.'],['히히히','hee hee hee']];
-const LYRICS=[['Je pense à toi'],['Ik denk aan jou'],['I think of you'],['보고 싶어, 사랑해','I miss you, I love you']];
-const UI={fr:{hug:'Câlin',rain:'Journée nulle',lol:'Fais-moi rire',song:'Chanson',ping:'Besoin de toi',ask:'Qu’est-ce que je lui dis ?',
-   why:['J’ai besoin d’un câlin','Appelle-moi','Tu me manques','Viens vite'],x:'Annuler',sent:'C’est parti. Il est prévenu.',fail:'Ça n’est pas parti. Réessaie dans un instant.',wait:'Il vient d’être prévenu. Laisse-lui une minute.',look:'Mandu a un nouveau look !',hearts:'cœurs donnés à Mandu'},
- nl:{hug:'Knuffel',rain:'Rotdag',lol:'Laat me lachen',song:'Liedje',ping:'Ik heb je nodig',ask:'Wat zal ik hem zeggen?',
-   why:['Ik wil een knuffel','Bel me','Ik mis je','Kom snel'],x:'Annuleren',sent:'Verstuurd. Hij weet het.',fail:'Niet gelukt. Probeer het zo nog eens.',wait:'Hij weet het net. Geef hem een minuutje.',look:'Mandu heeft een nieuwe look!',hearts:'hartjes voor Mandu'},
- en:{hug:'Hug',rain:'Bad day',lol:'Make me laugh',song:'Song',ping:'I need you',ask:'What should I tell him?',
-   why:['I need a hug','Call me','I miss you','Come quick'],x:'Cancel',sent:'Sent. He knows.',fail:'It didn’t go through. Try again in a moment.',wait:'He was just told. Give him a minute.',look:'Mandu has a new look!',hearts:'hearts given to Mandu'}};
+const TOPIC='mandu-ay92gdat16lzeio5l9433h';   // canal ntfy secret : celui auquel le téléphone est abonné
+const K=(ko,fr,nl,en)=>[ko,{fr,nl,en}];       // phrase coréenne + sa traduction dans chaque langue
+const MESSAGES={
+ fr:[['Coucou mon amour. Tu m’as manqué depuis tout à l’heure.'],['Mon cœur, tu es la plus belle chose de ma journée.'],
+  ['Ma puce, respire. Tu fais déjà de ton mieux, et c’est beaucoup.'],['Je suis fier de toi. Voilà, c’est dit.'],['Tu as bu de l’eau ? Mandu surveille.'],
+  ['Mon trésor, même tes défauts sont mes préférés.'],['Avec toi, tout est plus doux.'],['Un bisou ici, un bisou là. Voilà, tu es soignée.'],
+  ['Ton ours pense à toi. Oui, là, maintenant.'],['Tu vois l’île là-bas ? C’est celle de ton ours.'],['Câlin d’ours en approche.'],['En coréen, ours se dit 곰. Devine qui c’est.']],
+ nl:[['Hé schatje. Ik hou van jou, gewoon zodat je het weet.'],['Liefje, jij bent mijn lievelingsmens.'],['Je lach maakt alles beter. Echt alles.'],
+  ['Lieverd, je doet het zo goed. Ik ben trots op je.'],['Bij jou voelt het als thuis.'],['Heb je al gegeten, mooie?'],['Ik mis je. Een beetje. Oké, heel erg.'],
+  ['Je beer denkt aan je. Ja, nu.'],['Zie je dat eiland daar? Daar woont je beer.'],['Berenknuffel onderweg.'],['In het Koreaans is beer 곰. Raad eens wie dat is.']],
+ en:[['Hi sunshine. You make ordinary days my favourite.'],['Sweetheart, you are doing better than you think.'],['You, me and snacks. That’s the whole plan.'],
+  ['I’d pick you. Every single time.'],['You’re my favourite notification.'],['Darling, the world is nicer with you in it.'],['Soft reminder: you are very, very loved.'],
+  ['Your bear is thinking of you. Yes, right now.'],['See that island over there? That’s where your bear lives.'],['Bear hug incoming.'],['In Korean, bear is 곰. Guess who that is.']],
+ ko:[K('자기야, 사랑해','mon amour, je t’aime','schat, ik hou van je','honey, I love you'),K('보고 싶어','tu me manques','ik mis je','I miss you'),
+  K('오늘도 수고했어','tu as bien travaillé aujourd’hui','je hebt het goed gedaan vandaag','you did so well today'),K('밥 먹었어?','tu as mangé ?','heb je al gegeten?','have you eaten?'),
+  K('화이팅!','courage, tu vas y arriver !','zet ’m op!','you’ve got this!'),K('너는 내 전부야','tu es tout pour moi','jij bent mijn alles','you are my everything'),
+  K('곰은 너를 사랑해','l’ours t’aime','de beer houdt van je','the bear loves you'),K('곰돌이가 보고 싶대','ton nounours dit que tu lui manques','je beertje zegt dat hij je mist','your teddy bear says he misses you')]};
+const STICKERS={fr:['amour','bisou','câlin','곰'],nl:['liefde','kusje','knuffel','곰'],en:['love','kiss','hug','곰']};
+const GREET={
+ morning:{fr:[['Bonjour mon cœur. Bien dormi ?']],nl:[['Goedemorgen schatje. Lekker geslapen?']],en:[['Good morning, sunshine.']],ko:[K('좋은 아침, 자기야','bonjour, mon amour','goedemorgen, schat','good morning, honey')]},
+ day:{fr:[['Coucou toi. Je t’attendais.']],nl:[['Hé jij. Ik zat al op je te wachten.']],en:[['Oh, it’s you. Best part of my day.']],ko:[K('안녕, 내 사랑','coucou, mon amour','hoi, mijn liefste','hi, my love')]},
+ evening:{fr:[['Bonsoir ma belle. Raconte-moi ta journée.']],nl:[['Goedenavond liefje. Hoe was je dag?']],en:[['Evening, darling. Come sit with me.']],ko:[K('오늘도 수고했어','tu as bien travaillé aujourd’hui','je hebt het goed gedaan vandaag','you did so well today')]},
+ night:{fr:[['Regarde là-haut : la Grande Ourse. Ton ours veille sur toi.']],nl:[['Kijk omhoog: de Grote Beer. Je beer waakt over je.']],en:[['Look up: the Great Bear. Your bear is watching over you.']],ko:[K('잘 자, 좋은 꿈 꿔','dors bien, fais de beaux rêves','slaap lekker, droom zacht','sleep well, sweet dreams')]}};
+const HUG={fr:[['Câlin d’ours. Je te serre fort, fort, fort.']],nl:[['Berenknuffel. Dikke, dikke knuffel.']],en:[['Bear hug. Biggest squeeze.']],ko:[K('안아줄게','je te prends dans mes bras','ik knuffel je','I’ll hug you')]};
+const RAIN={fr:['Journée pourrie ? Viens sous mon parapluie.','Ça va passer. Tu n’as pas à être forte tout le temps.','Et ton ours t’aime, même les jours gris.'],
+ nl:['Rotdag gehad? Kom onder mijn paraplu.','Het gaat voorbij. Je hoeft niet altijd sterk te zijn.','En je beer houdt van je, ook op grijze dagen.'],
+ en:['Rough day? Come under my umbrella.','It will pass. You don’t have to be strong all the time.','And your bear loves you, on grey days too.']};
+const OKAY=K('괜찮아','ça va aller','het komt goed','it’s okay');
+const JOKES={fr:[['On dit que je suis farci de bêtises. Faux : je suis farci d’amour.'],['Je suis tombé pour toi. Littéralement. Regarde.'],['Un ours et un ravioli entrent dans un bar. Le ravioli rentre à la maison dans la poche de l’ours.']],
+ nl:[['Ik zit vol liefde. En een beetje ui.'],['Ik vind je om op te eten. Zegt de dumpling.'],['Een beer en een dumpling lopen een café in. De dumpling gaat naar huis in de zak van de beer.']],
+ en:[['I’m stuffed with love. And a little garlic.'],['I fell for you. Literally. Look.'],['A bear and a dumpling walk into a bar. The dumpling goes home in the bear’s pocket.']]};
+const LYRICS=[['Je pense à toi'],['Ik denk aan jou'],['I think of you'],K('보고 싶어, 사랑해','tu me manques, je t’aime','ik mis je, ik hou van je','I miss you, I love you')];
+const UI={fr:{hug:'Câlin',rain:'Journée nulle',lol:'Fais-moi rire',song:'Chanson',ping:'Appeler mon ours',ask:'Qu’est-ce que je dis à ton ours ?',
+   why:['J’ai besoin d’un câlin','Appelle-moi','Tu me manques','Viens vite'],x:'Annuler',sent:'C’est parti. Ton ours est prévenu.',fail:'Ça n’est pas parti. Réessaie dans un instant.',wait:'Ton ours vient d’être prévenu. Laisse-lui une minute.',look:'Mandu a un nouveau look !',hearts:'cœurs donnés à Mandu'},
+ nl:{hug:'Knuffel',rain:'Rotdag',lol:'Laat me lachen',song:'Liedje',ping:'Roep mijn beer',ask:'Wat zeg ik tegen je beer?',
+   why:['Ik wil een knuffel','Bel me','Ik mis je','Kom snel'],x:'Annuleren',sent:'Verstuurd. Je beer weet het.',fail:'Niet gelukt. Probeer het zo nog eens.',wait:'Je beer weet het net. Geef hem een minuutje.',look:'Mandu heeft een nieuwe look!',hearts:'hartjes voor Mandu'},
+ en:{hug:'Hug',rain:'Bad day',lol:'Make me laugh',song:'Song',ping:'Call my bear',ask:'What do I tell your bear?',
+   why:['I need a hug','Call me','I miss you','Come quick'],x:'Cancel',sent:'Sent. Your bear knows.',fail:'It didn’t go through. Try again in a moment.',wait:'Your bear was just told. Give him a minute.',look:'Mandu has a new look!',hearts:'hearts given to Mandu'}};
 const PING_TEXT=['Elle a besoin d’un câlin','Elle veut que tu l’appelles','Tu lui manques','Elle a besoin de toi maintenant'];   // ce que reçoit le téléphone
 const UNLOCK=[10,30,60,100,150];              // cœurs nécessaires pour chaque accessoire
 
@@ -245,7 +304,11 @@ const stage=$('#stage'),pet=$('#pet'),fx=$('#fx'),sheet=$('#sheet');
 const h=new Date().getHours(), TIME=h<5?'night':h<11?'morning':h<17?'day':h<21?'evening':'night';
 document.documentElement.dataset.time=TIME;
 
-function say(m){ $('#say').textContent=m[0]; $('#gloss').textContent=m[1]||''; const b=$('#bubble'); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
+/* Mandu parle la langue choisie, avec un peu de coréen de temps en temps */
+const speak=o=>pick(o.ko&&Math.random()<.2?o.ko:o[S.lang]);
+let last=null;
+function say(m){ last=m; const g=m[1]; $('#say').textContent=m[0]; $('#gloss').textContent=g?(g[S.lang]||g):'';
+  const b=$('#bubble'); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
 function spawn(icon,x,y,label,size){ const r=stage.getBoundingClientRect(), p=document.createElement('div'); p.className='p';
   p.style.cssText=`left:${x-r.left}px;top:${y-r.top}px;--dx:${(Math.random()*90-45)|0}px;--r:${(Math.random()*30-15)|0}deg;--s:${size||34}px`;
   p.innerHTML=`<svg><use href="#i-${icon}"/></svg>${label?`<span>${label}</span>`:''}`; fx.append(p); setTimeout(()=>p.remove(),1500); }
@@ -261,39 +324,40 @@ function labels(){ const u=UI[S.lang]; document.documentElement.lang=S.lang; $('
   $('#jar').setAttribute('aria-label',S.hearts+' '+u.hearts); $('#soundBtn').setAttribute('aria-pressed',S.sound); }
 
 /* son : petite boîte à musique, mélodie originale */
-let ac; const audio=()=>ac||(ac=new (window.AudioContext||window.webkitAudioContext)());
-function tone(midi,t,dur,vol,type){ if(!S.sound)return; const a=audio(),o=a.createOscillator(),g=a.createGain(); o.type=type||'triangle'; o.frequency.value=440*2**((midi-69)/12);
-  g.gain.setValueAtTime(vol||.12,t); g.gain.exponentialRampToValueAtTime(.0001,t+dur); o.connect(g).connect(a.destination); o.start(t); o.stop(t+dur+.05); }
+let ac, songOut=null; const audio=()=>ac||(ac=new (window.AudioContext||window.webkitAudioContext)());
+function tone(midi,t,dur,vol,type,out){ if(!S.sound)return; const a=audio(),o=a.createOscillator(),g=a.createGain(); o.type=type||'triangle'; o.frequency.value=440*2**((midi-69)/12);
+  g.gain.setValueAtTime(vol||.12,t); g.gain.exponentialRampToValueAtTime(.0001,t+dur); o.connect(g).connect(out||a.destination); o.start(t); o.stop(t+dur+.05); }
 const blip=()=>{ if(S.sound) tone(72+pick([0,4,7,12]),audio().currentTime,.2,.07,'sine') };
 const chord=()=>{ if(S.sound){const t=audio().currentTime;[72,76,79,84].forEach((m,i)=>tone(m,t+i*.07,.5,.08))} };
 const SONG=[76,1,79,1,84,1, 83,2,79,1, 81,1,84,1,88,1, 86,3, 84,1,81,1,77,1, 76,2,79,1, 77,1,76,1,74,1, 79,3,
             76,1,79,1,84,1, 83,2,86,1, 84,1,81,1,77,1, 81,2,79,1, 77,1,81,1,84,1, 88,2,86,1, 84,1,83,1,86,1, 84,3];
 const BASS=[48,43,41,43,41,48,50,43,48,43,41,48,41,48,43,48], BEAT=.36;
-function playSong(){ const t0=audio().currentTime+.1; let b=0;
-  for(let i=0;i<SONG.length;i+=2){ tone(SONG[i],t0+b*BEAT,SONG[i+1]*BEAT+.5,.13); tone(SONG[i]+12,t0+b*BEAT,.25,.03,'sine'); b+=SONG[i+1]; }
-  BASS.forEach((m,i)=>{ tone(m,t0+i*3*BEAT,3*BEAT,.1,'sine'); tone(m+7,t0+(i*3+1)*BEAT,BEAT,.04,'sine'); tone(m+12,t0+(i*3+2)*BEAT,BEAT,.04,'sine'); });
+function stopSong(){ if(songOut){ try{ songOut.gain.value=0; songOut.disconnect(); }catch(e){} songOut=null; } }   // coupe la mélodie en cours : jamais deux à la fois
+function playSong(){ const a=audio(); stopSong(); songOut=a.createGain(); songOut.connect(a.destination); const out=songOut, t0=a.currentTime+.1; let b=0;
+  for(let i=0;i<SONG.length;i+=2){ tone(SONG[i],t0+b*BEAT,SONG[i+1]*BEAT+.5,.13,0,out); tone(SONG[i]+12,t0+b*BEAT,.25,.03,'sine',out); b+=SONG[i+1]; }
+  BASS.forEach((m,i)=>{ tone(m,t0+i*3*BEAT,3*BEAT,.1,'sine',out); tone(m+7,t0+(i*3+1)*BEAT,BEAT,.04,'sine',out); tone(m+12,t0+(i*3+2)*BEAT,BEAT,.04,'sine',out); });
   return b*BEAT*1000; }
 
 /* scènes : une seule à la fois */
 let sc=0; const later=(ms,fn)=>{const id=sc;setTimeout(()=>{if(id===sc)fn()},ms)};
-function scene(name){ sc++; pet.className=''; if(name)stage.dataset.scene=name; else delete stage.dataset.scene; }
-function hug(){ scene(); react('hug joy',2400); say(pick(HUG)); burst('heart',10); chord(); hearts(3); }
+function scene(name){ sc++; stopSong(); pet.className=''; if(name)stage.dataset.scene=name; else delete stage.dataset.scene; }
+function hug(){ scene(); react('hug joy bearhug',2400); say(speak(HUG)); burst('heart',10); chord(); hearts(3); }
 function rain(){ const t=RAIN[S.lang]; scene('rain'); say([t[0]]);
-  later(3200,()=>say([t[1]])); later(6400,()=>{ scene('clear'); react('joy hop',900); say([t[2]+' 괜찮아.','it’s okay']); burst('flower',7); chord(); hearts(3); }); later(11500,()=>scene()); }
-function lol(){ const j=pick(JOKES); scene(); react('dance joy wide',2000); say(j); later(2000,()=>{ react('fall joy wide',1500); burst('star',6); }); hearts(2); }
-function song(){ S.sound=true; labels(); save(); scene(); pet.classList.add('sing'); const ms=playSong(), [x,y]=petXY();
+  later(3200,()=>say([t[1]])); later(6400,()=>{ scene('clear'); react('joy hop',900); say([t[2]+' '+OKAY[0]+'.',OKAY[1]]); burst('flower',7); chord(); hearts(3); }); later(11500,()=>scene()); }
+function lol(){ scene(); react('dance joy wide',2000); say(pick(JOKES[S.lang])); later(2000,()=>{ react('fall joy wide',1500); burst('star',6); }); hearts(2); }
+function song(){ S.sound=true; labels(); save(); scene(); pet.classList.add('sing'); const ms=playSong(), [x,y]=petXY();   // rappuyer : la chanson repart du début
   LYRICS.forEach((l,i)=>later(i*ms/4,()=>say(l)));
   for(let i=0;i<ms/600;i++) later(i*600,()=>spawn('note',x+Math.random()*140-70,y-70));
   later(ms+400,()=>{ scene(); react('joy hop',900); burst('heart',6); hearts(3); }); }
 
-/* prévenir : notification envoyée par ntfy.sh */
+/* prévenir l'ours : notification envoyée par ntfy.sh */
 let lastPing=0;
 function openSheet(){ const u=UI[S.lang]; sheet.innerHTML=`<h2>${u.ask}</h2>`+u.why.map((w,i)=>`<button type="button" data-why="${i}">${w}</button>`).join('')+`<button type="button" class="x" data-why="x">${u.x}</button>`; sheet.hidden=false; }
 async function ping(i){ const u=UI[S.lang]; sheet.hidden=true; if(Date.now()-lastPing<45000){ say([u.wait]); return; }
   react('throw joy',1200); const [x,y]=petXY(), pl=document.createElement('div'), r=stage.getBoundingClientRect(); pl.className='plane'; pl.style.cssText=`left:${x-r.left+40}px;top:${y-r.top-60}px`;
   pl.innerHTML='<svg width="52" height="52"><use href="#i-plane"/></svg>'; fx.append(pl); setTimeout(()=>pl.remove(),1700);
-  try{ const res=await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:TOPIC,title:'Mandu',message:PING_TEXT[i],tags:['heart'],priority:i===3?5:4})});
-    if(!res.ok) throw 0; lastPing=Date.now(); say([u.sent]); burst('heart',5); chord(); }
+  try{ const res=await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:TOPIC,title:'Mandu',message:PING_TEXT[i],tags:['bear'],priority:i===3?5:4})});
+    if(!res.ok) throw 0; lastPing=Date.now(); say([u.sent]); burst('heart',5); chord(); const bo=$('#boat'); bo.classList.add('hey'); setTimeout(()=>bo.classList.remove('hey'),1600); }
   catch(e){ say([u.fail]); } }
 
 /* toucher n'importe où */
@@ -307,17 +371,17 @@ stage.addEventListener('pointerdown',e=>{
   $('#eyes').style.transform=`translate(${dx/d*5}px,${dy/d*4}px)`; setTimeout(()=>$('#eyes').style.transform='',900);
   blip(); taps++;
   if(e.target.closest('#pet')){ S.acc=(S.acc+1)%(unlocked()+1); wear(); react('hop joy',600); burst('heart',3); hearts(1); if(!wasAsleep) return; }
-  else { react('hop',560); spawn(pick(['heart','heart','star','flower']),e.clientX,e.clientY,taps%3?'':pick(STICKERS)); hearts(1); }
-  if(wasAsleep||taps%4===1) say(pick(wasAsleep?GREET.night:MESSAGES));
+  else { react('hop',560); spawn(pick(['heart','heart','star','flower']),e.clientX,e.clientY,taps%3?'':pick(STICKERS[S.lang])); hearts(1); }
+  if(wasAsleep||taps%4===1) say(speak(wasAsleep?GREET.night:MESSAGES));
 });
 $('#bHug').onclick=hug; $('#bRain').onclick=rain; $('#bLol').onclick=lol; $('#bSong').onclick=song; $('#bPing').onclick=openSheet;
 sheet.onclick=e=>{ const w=e.target.dataset.why; if(w==='x') sheet.hidden=true; else if(w!==undefined) ping(+w); };
-$('#langBtn').onclick=()=>{ S.lang=({fr:'nl',nl:'en',en:'fr'})[S.lang]; labels(); save(); say(pick(MESSAGES)); };
-$('#soundBtn').onclick=()=>{ S.sound=!S.sound; labels(); save(); if(S.sound) chord(); };
+$('#langBtn').onclick=()=>{ S.lang=({fr:'nl',nl:'en',en:'fr'})[S.lang]; labels(); save(); if(!sheet.hidden) openSheet(); scene(); say(speak(GREET[TIME])); };   // tout bascule d'un coup
+$('#soundBtn').onclick=()=>{ S.sound=!S.sound; labels(); save(); if(S.sound) chord(); else stopSong(); };
 $('#jar').onclick=()=>{ say([S.hearts+' '+UI[S.lang].hearts]); burst('heart',4); };
 
 $('#count').textContent=S.hearts; wear(); labels();
-if(TIME==='night'){ pet.classList.add('sleep'); say(['z z z…']); } else say(pick(GREET[TIME]));
+if(TIME==='night'){ pet.classList.add('sleep'); say(['z z z…']); } else say(speak(GREET[TIME]));
 </script>
 </body>
 </html>
