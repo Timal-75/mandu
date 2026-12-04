@@ -13,10 +13,10 @@
    Mise en service, depuis le dossier relay/ :
      npm install
      npx wrangler login
+     npx wrangler deploy
      npx wrangler secret put NTFY_TOPIC
      npx wrangler secret put ANTHROPIC_API_KEY
-     npx wrangler deploy
-   Puis coller l'adresse affichée dans RELAY, dans js/content.js.
+   Puis coller l'adresse affichée par « deploy » dans RELAY, dans js/content.js.
    Vérifier sans rien envoyer : npm run check
    ===================================================================== */
 import Anthropic from '@anthropic-ai/sdk';
