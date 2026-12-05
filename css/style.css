@@ -159,6 +159,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes shoot{from{transform:translate(-150px,-70px) rotate(25deg);opacity:0}30%{opacity:1}to{transform:translate(30px,14px) rotate(25deg);opacity:0}}
 #moto{position:absolute;left:calc(50% - var(--pet)*.8);bottom:24%;width:calc(var(--pet)*.52);z-index:1}   /* sur l'herbe, à gauche derrière Mandu ; assez bas pour ne jamais passer devant la barque */
 #can{position:absolute;right:-3%;bottom:4%;width:9%}
+#snap{position:absolute;left:78%;bottom:36%;width:30%;z-index:-1;rotate:9deg;overflow:visible}   /* leur photo, posée contre le panier : elle suit Mandu sur tous les écrans */
+#snap.tdim{pointer-events:none}   /* pendant le tuto, elle ne s'ouvre pas */
+#snap.new{animation:snap 2.6s ease-in-out infinite}
+@keyframes snap{0%,70%,100%{rotate:9deg}78%{rotate:3deg}86%{rotate:14deg}94%{rotate:7deg}}
 .vroom{animation:vroom .2s linear 6}
 @keyframes vroom{50%{translate:2px -2px}}
 /* nappe de pique-nique sous le panier, et pattes de l'ours pour le câlin */
@@ -413,7 +417,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #sheet .fou{display:block;width:min(100%,15rem,36vh);margin:0 auto;background:#D6ECFA;border-radius:26px;animation:slap .45s cubic-bezier(.3,1.4,.5,1)}   /* le fond bleu fait ressortir le bord blanc du sticker */
 #sheet .fou+h2{text-wrap:balance}
 @keyframes slap{from{transform:scale(.2) rotate(-24deg);opacity:0}}
-.shelf.stk{grid-template-columns:repeat(4,1fr)}
+.shelf.stk{grid-template-columns:repeat(3,1fr)}
 .shelf.stk svg{height:4.4rem}
 #sheet .shelf.stk button{padding:0;background:none;border:0;box-shadow:none}
 /* ----- « Copier la blague », sous la bulle ----- */

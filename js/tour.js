@@ -26,6 +26,7 @@
     {at:['#bRain'],title:u.rain,text:t.bad},
     {at:['#bLol','#bSong'],title:t.fun[0],text:t.fun[1]},
     {at:['#bPing'],title:u.ping,text:t.ping},
+    ...(t.top?[{at:['#top>div'],title:t.top[0],text:t.top[1]}]:[]),
     {at:['.row2>*'],title:t.more[0],text:t.more[1],btn:t.done}]; };
 
   function draw(){ const s=steps[n], t=T().tour;
@@ -38,8 +39,9 @@
 
   /* tout ce qui n'est pas la cible devient flou (un filtre par morceau du décor : pas de couture, et ça marche partout) ; l'ombre du trou assombrit ;
      quatre voiles invisibles arrêtent les touchers autour. Sans cible, le trou est vide, au milieu. */
-  const units=()=>[$('#top'),...$$('#view,#table,.row2>*,#sky,#bubbleWrap,#moto,#pet,#dock>.act',SCENES.hill.root)];
-  function place(){ const s=steps[n], W=innerWidth, H=innerHeight, lit=(s.at||[]).flatMap(q=>$$(q,SCENES.hill.root)), rs=lit.map(e=>e.getBoundingClientRect()), p=8; let b={x:W/2,y:H/2,w:0,h:0};
+  const find=q=>$$(q,q.startsWith('#top')?document:SCENES.hill.root);   // la barre du haut est hors de la colline
+  const units=()=>[...$$('#top>div'),...$$('#view,#table,.row2>*,#sky,#bubbleWrap,#moto,#snap,#pet,#dock>.act',SCENES.hill.root)];
+  function place(){ const s=steps[n], W=innerWidth, H=innerHeight, lit=(s.at||[]).flatMap(find), rs=lit.map(e=>e.getBoundingClientRect()), p=8; let b={x:W/2,y:H/2,w:0,h:0};
     units().forEach(e=>e.classList.toggle('tdim',!lit.includes(e)));
     if(rs.length){ const x0=Math.max(4,Math.min(...rs.map(r=>r.left))-p), y0=Math.max(4,Math.min(...rs.map(r=>r.top))-p), x1=Math.min(W-4,Math.max(...rs.map(r=>r.right))+p), y1=Math.min(H-4,Math.max(...rs.map(r=>r.bottom))+p); b={x:x0,y:y0,w:x1-x0,h:y1-y0}; }
     hole.className='hole'+(rs.length?'':' none')+(s.tap?' thru':''); hole.style.cssText=`left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px`;
