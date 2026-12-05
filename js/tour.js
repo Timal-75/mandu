@@ -1,5 +1,5 @@
 /* ===== le tuto d'arrivée : Mandu se présente, puis montre chaque bouton pendant que le reste devient flou =====
-   Une seule fois (S.tour). À revoir depuis la collection (« Revoir le tuto »), ou avec ?tour dans l'adresse ;
+   Une seule fois (S.tour). À revoir depuis la collection (« Revoir le tuto »), ou avec ?tour dans l'adresse (qui s'efface aussitôt : recharger ne le rejoue pas) ;
    ?tour=ios force la carte « écran d'accueil », qui ne s'affiche sinon que sur iPhone, dans le navigateur.
    Ses étapes suivent Safari sur iOS 26 (filmé par l'ours) : les trois traits, Partager, la flèche, Sur l'écran d'accueil, Ajouter.
    Les textes sont dans content.js (UI.<langue>.tour). Ce fichier se lance tout seul et rien d'autre n'en dépend. */
@@ -19,7 +19,9 @@
   const [vT,vB,vL,vR]=$$('.tv',el), hole=$('.hole',el), card=$('.tcard',el);
   let steps=[], n=0, wait=false;
 
-  /* les étapes. at : ce qu'on éclaire. tap : il faut toucher la cible pour avancer (le toucher la traverse). */
+  /* les étapes. at : ce qu'on éclaire. zone : un rectangle à éclairer à la place (le ciel n'a pas de bord). tap : il faut toucher la cible pour avancer (le toucher la traverse). */
+  const sky=()=>{ const r=$('.row2 .chip',SCENES.hill.root).getBoundingClientRect(), W=Math.min(innerWidth,520), x=(innerWidth-W)/2+12;   // la bande où un toucher fait filer une étoile (hill.js : au-dessus de 30 % de l'écran)
+    return {left:x,right:x+W-24,top:r.bottom+10,bottom:Math.max(r.bottom+58,innerHeight*.3)}; };
   const list=()=>{ const u=T(), t=u.tour; return [
     {title:t.hi[0],text:t.hi[1],icon:true,langs:true,btn:t.go},
     ...(QS.get('tour')==='ios'||(IOS&&!HOMED)?[{title:t.home[0],rows:t.home[1],note:t.home[2],icon:true}]:[]),
@@ -29,7 +31,9 @@
     ...(t.think?[{at:['#bThink'],title:u.think,text:t.think}]:[]),
     {at:['#bLol','#bSong'],title:t.fun[0],text:t.fun[1]},
     {at:['#bPing'],title:u.ping,text:t.ping},
+    ...(t.sky?[{at:['#sky'],zone:sky,title:t.sky[0],text:t.sky[1]}]:[]),
     ...(t.top?[{at:['#top>div'],title:t.top[0],text:t.top[1]}]:[]),
+    ...(t.diary?[{at:['#diaryBtn'],title:u.diaryT,text:t.diary}]:[]),
     {at:['.row2>*'],title:t.more[0],text:t.more[1],btn:t.done}]; };
 
   function draw(){ const s=steps[n], t=T().tour;
@@ -44,7 +48,7 @@
      quatre voiles invisibles arrêtent les touchers autour. Sans cible, le trou est vide, au milieu. */
   const find=q=>$$(q,q.startsWith('#top')?document:SCENES.hill.root);   // la barre du haut est hors de la colline
   const units=()=>[...$$('#top>div'),...$$('#view,#table,.row2>*,#sky,#bubbleWrap,#moto,#snap,#pet,#dock>.act',SCENES.hill.root)];
-  function place(){ const s=steps[n], W=innerWidth, H=innerHeight, lit=(s.at||[]).flatMap(find), rs=lit.map(e=>e.getBoundingClientRect()), p=8; let b={x:W/2,y:H/2,w:0,h:0};
+  function place(){ const s=steps[n], W=innerWidth, H=innerHeight, lit=(s.at||[]).flatMap(find), rs=s.zone?[s.zone()]:lit.map(e=>e.getBoundingClientRect()), p=8; let b={x:W/2,y:H/2,w:0,h:0};
     units().forEach(e=>e.classList.toggle('tdim',!lit.includes(e)));
     if(rs.length){ const x0=Math.max(4,Math.min(...rs.map(r=>r.left))-p), y0=Math.max(4,Math.min(...rs.map(r=>r.top))-p), x1=Math.min(W-4,Math.max(...rs.map(r=>r.right))+p), y1=Math.min(H-4,Math.max(...rs.map(r=>r.bottom))+p); b={x:x0,y:y0,w:x1-x0,h:y1-y0}; }
     hole.className='hole'+(rs.length?'':' none')+(s.tap?' thru':''); hole.style.cssText=`left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px`;
@@ -67,4 +71,5 @@
   sheet.addEventListener('click',e=>{ if(!e.target.closest('[data-tour]')) return; sheet.hidden=true; if(cur.id==='hill') start(); else { go('hill'); setTimeout(start,900); } });
 
   if((QS.has('tour')||!S.tour)&&cur&&cur.id==='hill') setTimeout(start,900);
+  if(QS.has('tour')){ const u=new URL(location); u.searchParams.delete('tour'); history.replaceState(null,'',u); }   // le lien ?tour ne le montre qu'une fois : l'adresse redevient l'adresse normale
 })();

@@ -204,8 +204,10 @@ ART.watch=i=>{const w=WATCH_LOOK[i%6];return `<g stroke="${INK}" stroke-width="2
   <rect x="32" y="27" width="5" height="6" rx="1.500" fill="${w.c}"/><circle cx="20" cy="30" r="14" fill="${w.c}"/>
   <circle cx="20" cy="30" r="11" fill="${w.b}" stroke-width="1.500"/><circle cx="20" cy="30" r="8" fill="${w.d}" stroke-width="1.500"/>
   <path d="M20 30v-5.500M20 30l4 2.500" fill="none" stroke="${w.h}" stroke-width="1.800"/></g>`};
-const CAN_LOOK=['#3D5A80','#E5484D','#FFD166','#B79CED','#7BB661','#FF9EB5'];
-ART.can=i=>`<g stroke="${INK}" stroke-width="2" stroke-linejoin="round"><rect x="6" y="1" width="8" height="4" rx="1" fill="#9AA3B5"/><rect x="2" y="4" width="16" height="28" rx="3" fill="#C9D3E0"/><path d="M2 13h16v10H2z" fill="${CAN_LOOK[i%6]}"/></g>`;
+const CAN_LOOK=['#1B3F94','#E5484D','#F2A900','#8E6FD8','#4E9F3D','#FF7FA3'];   // la bleue d'origine, puis les éditions de couleur
+const CAN_BODY='M5.6 3h8.8L16 5v25.6L14.2 33H5.8L4 30.6V5z', CAN_BULL='M4.9 20l.3-1.8q.4-1.5 2-1.5l1.4.7.6-.9.3 1.6.4 1.1-1.2-.2-.3 1.4-.8-1-1.3.1-.4 1.1z';
+/* une Red Bull : canette fine, argent et bleu en damier penché, le soleil doré, deux taureaux rouges face à face, le nom en rouge dessous. Même encombrement qu'avant (20 × 34). */
+ART.can=i=>`<g stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"><rect x="5.9" y="1" width="8.2" height="2.4" rx=".8" fill="#9AA3B5"/><path d="${CAN_BODY}" fill="#DCE2EA"/><g stroke="none" pointer-events="none"><path d="M5.6 3h5.8L10 18.6 4 20V5zM10 18.6l6-1.4v13.4L14.2 33H8.8z" fill="${CAN_LOOK[i%6]}"/><circle cx="10" cy="18.5" r="3.3" fill="#FFC72C"/><path d="${CAN_BULL}" fill="#D7092F"/><path d="${CAN_BULL}" fill="#D7092F" transform="matrix(-1 0 0 1 20 0)"/><g fill="#D7092F" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="3.5" text-anchor="middle"><text x="10" y="25.6">Red</text><text x="10" y="29">Bull</text></g></g><path d="${CAN_BODY}" fill="none"/></g>`;
 
 /* ----- stickers de fou furieux (240 x 240) : Mandu en sort un quand elle demande à rire, et elle peut l'envoyer à l'ours.
    Couleurs en dur et aucun texte : chacun s'exporte tel quel en image (stickers/<id>.png) pour le téléphone de l'ours. ----- */
