@@ -18,7 +18,8 @@ const DAY=864e5, today=new Date(new Date().toDateString()), together=Math.round(
 const until=([m,d])=>{ const t=new Date(today.getFullYear(),m-1,d); if(t<today) t.setFullYear(t.getFullYear()+1); return Math.round((t-today)/DAY); };
 
 /* Mandu parle la langue choisie, avec un peu de coréen de temps en temps */
-const bubble=$('#bubble'), fx=$('#fx'), sheet=$('#sheet'), copyBtn=$('#copyBtn');
+const bubble=$('#bubble'), fx=$('#fx'), sheet=$('#sheet'), // le bouton est créé ici s'il manque : une page HTML restée en cache ne doit pas casser le jeu
+  copyBtn=$('#copyBtn')||bubble.appendChild(Object.assign(document.createElement('button'),{id:'copyBtn',type:'button',hidden:true}));
 const speak=o=>pick(o.ko&&Math.random()<.2?o.ko:o[S.lang]);
 const nick=(t,i)=>{ const c=t.startsWith('{n}'); t=t.replace(/\{n\}/g,()=>i===undefined?pick(NICKS):NICKS[i%NICKS.length]); return c?t[0].toUpperCase()+t.slice(1):t; };   // glisse un petit nom
 let bubbleTimer;
