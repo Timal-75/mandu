@@ -9,6 +9,10 @@
    ATTENTION : le turc (tr) n'a pas été relu par quelqu'un qui le parle.
    Pour l'ours, toujours « ayıcık », jamais « ayı » seul.
 
+   RÈGLE : aucune promesse au nom de l'ours. Rien qui l'engage (« il viendra », « il s'en occupe »,
+   « on ira », « bientôt ») s'il ne l'a pas dit lui-même. Écrire au présent, ou comme un vœu.
+   La seule promesse gardée est la sienne : l'école (« ton ours sera là »).
+
    Pour tester sans attendre : ajouter à l'adresse ?time=day (ou morning,
    evening, night) et ?wx=rain (ou clear, cloud, snow, storm, fog).
    ===================================================================== */
@@ -101,10 +105,10 @@ const BAD={
   nl:['Verdrietig, {n}? Kom onder mijn paraplu. Je hoeft niets uit te leggen.','Je mag huilen. Ik smelt niet, ik ben al gestoomd.','En je beer houdt van je, juist op dagen als deze.'],
   en:['Sad, {n}? Come under my umbrella. No need to explain.','You’re allowed to cry. I won’t melt, I’m already steamed.','And your bear loves you, especially on days like this.'],
   tr:['Üzgün müsün, {n}? Şemsiyemin altına gel. Anlatmana gerek yok.','Ağlayabilirsin. Ben erimem, zaten buharda piştim.','Ve ayıcığın seni seviyor, özellikle böyle günlerde.']},
- angry:{fr:['Énervée, {n} ? Râle un bon coup. Mandu encaisse.','Souffle un grand coup. Ce qui t’a énervée ne mérite pas ta soirée.','Et ton ours est de ton côté. Toujours.'],
-  nl:['Boos, {n}? Mopper maar. Mandu kan ertegen.','Blaas het er even uit. Wat je boos maakte, verdient je avond niet.','En je beer staat aan jouw kant. Altijd.'],
-  en:['Angry, {n}? Go on, rant. Mandu can take it.','Let it all out. What annoyed you doesn’t deserve your evening.','And your bear is on your side. Always.'],
-  tr:['Sinirli misin, {n}? Hadi, söylen. Mandu dayanır.','Derin bir nefes ver. Seni kızdıran şey akşamını hak etmiyor.','Ve ayıcığın senin tarafında. Her zaman.']},
+ angry:{fr:['Énervée, {n} ? Râle un bon coup. Mandu encaisse.','Souffle un grand coup. Ce qui t’a énervée ne mérite pas ta soirée.','Et ton ours est de ton côté.'],
+  nl:['Boos, {n}? Mopper maar. Mandu kan ertegen.','Blaas het er even uit. Wat je boos maakte, verdient je avond niet.','En je beer staat aan jouw kant.'],
+  en:['Angry, {n}? Go on, rant. Mandu can take it.','Let it all out. What annoyed you doesn’t deserve your evening.','And your bear is on your side.'],
+  tr:['Sinirli misin, {n}? Hadi, söylen. Mandu dayanır.','Derin bir nefes ver. Seni kızdıran şey akşamını hak etmiyor.','Ve ayıcığın senin tarafında.']},
  stress:{fr:['Stressée, {n} ? On ralentit. Une chose à la fois.','Inspire avec moi… et souffle. Encore une fois.','Tu vas y arriver. Ton ours n’en doute pas une seconde.'],
   nl:['Gestrest, {n}? We doen rustig aan. Eén ding tegelijk.','Adem met me in… en blaas uit. Nog een keer.','Het gaat je lukken. Je beer twijfelt er geen seconde aan.'],
   en:['Stressed, {n}? We slow down. One thing at a time.','Breathe in with me… and out. Once more.','You’ll make it. Your bear doesn’t doubt it for a second.'],
@@ -190,18 +194,18 @@ const AJAE=[
 
 /* ----- rêves et projets : étoile filante sur la colline, et lieux pas encore ouverts sur la carte -----
    ordre : 0 Panigale, 1 permis et R7, 2 Lamborghini, 3 son école, 4 la Corée, 5 Paris à Noël, 6 les macarons en Maybach */
-const DREAMS={fr:[['Vœu n° 1 : une Panigale V4S rouge. Toi devant, ton ours derrière. Ou l’inverse.'],['Ton ours passe son permis moto. D’abord une R7, et vous roulerez à deux.'],
+const DREAMS={fr:[['Vœu n° 1 : une Panigale V4S rouge. Toi devant, ton ours derrière. Ou l’inverse.'],['Ton ours passe son permis moto. D’abord une R7. Son rêve : rouler à deux.'],
   ['Ton ours rêve d’une Lamborghini. Moi je rêve d’y monter dans ta poche.'],['Ton école, {n}. Tu y retourneras pour faire ce que tu aimes, et ton ours sera là. Promis. 화이팅 !'],
-  ['La Corée, l’an prochain. Il te garde une place, et tu as tout le temps d’y réfléchir.'],['Paris à Noël, les lumières, et des macarons à goûter un par un.'],['Un jour : des macarons Ladurée, à l’arrière d’une Maybach. Ton ours n’a pas oublié.']],
- nl:[['Wens 1: een rode Panigale V4S. Jij voorop, je beer achterop. Of andersom.'],['Je beer haalt zijn motorrijbewijs. Eerst een R7, en dan rijden jullie samen.'],
+  ['La Corée, l’an prochain : c’est le projet. Et tu as tout le temps d’y réfléchir.'],['Paris à Noël, les lumières, et des macarons à goûter un par un.'],['Vœu de ton ours : des macarons Ladurée, à l’arrière d’une Maybach.']],
+ nl:[['Wens 1: een rode Panigale V4S. Jij voorop, je beer achterop. Of andersom.'],['Je beer haalt zijn motorrijbewijs. Eerst een R7. Zijn droom: samen rijden.'],
   ['Je beer droomt van een Lamborghini. Ik droom ervan mee te rijden in jouw zak.'],['Jouw school, {n}. Je gaat terug om te doen waar je van houdt, en je beer is erbij. Beloofd. 화이팅!'],
-  ['Korea, volgend jaar. Hij houdt een plekje voor je vrij, en je hebt alle tijd om erover na te denken.'],['Parijs met kerst, de lichtjes, en macarons om één voor één te proeven.'],['Ooit: macarons van Ladurée, achter in een Maybach. Je beer is het niet vergeten.']],
- en:[['Wish no. 1: a red Panigale V4S. You in front, your bear behind. Or the other way round.'],['Your bear is getting his bike licence. First an R7, then you two ride together.'],
+  ['Korea, volgend jaar: dat is het plan. En je hebt alle tijd om erover na te denken.'],['Parijs met kerst, de lichtjes, en macarons om één voor één te proeven.'],['Wens van je beer: macarons van Ladurée, achter in een Maybach.']],
+ en:[['Wish no. 1: a red Panigale V4S. You in front, your bear behind. Or the other way round.'],['Your bear is getting his bike licence. First an R7. His dream: riding together.'],
   ['Your bear dreams of a Lamborghini. I dream of riding along in your pocket.'],['Your school, {n}. You’ll go back to do what you love, and your bear will be there. Promise. 화이팅!'],
-  ['Korea, next year. He’s saving you a seat, and you have all the time you need to think about it.'],['Paris at Christmas, the lights, and macarons to taste one by one.'],['One day: Ladurée macarons, in the back of a Maybach. Your bear hasn’t forgotten.']],
- tr:[['Dilek 1: kırmızı bir Panigale V4S. Sen önde, ayıcığın arkada. Ya da tam tersi.'],['Ayıcığın motosiklet ehliyeti alıyor. Önce bir R7, sonra birlikte süreceksiniz.'],
+  ['Korea, next year: that’s the plan. And you have all the time you need to think about it.'],['Paris at Christmas, the lights, and macarons to taste one by one.'],['Your bear’s wish: Ladurée macarons, in the back of a Maybach.']],
+ tr:[['Dilek 1: kırmızı bir Panigale V4S. Sen önde, ayıcığın arkada. Ya da tam tersi.'],['Ayıcığın motosiklet ehliyeti alıyor. Önce bir R7. Hayali: birlikte sürmek.'],
   ['Ayıcığın bir Lamborghini hayal ediyor. Ben de senin cebinde gelmeyi.'],['Okulun, {n}. Sevdiğin işi yapmak için döneceksin, ayıcığın da yanında olacak. Söz. 화이팅!'],
-  ['Seneye Kore. Sana bir yer ayırıyor, düşünmek için de bolca vaktin var.'],['Noel’de Paris, ışıklar ve tek tek tadılacak makaronlar.'],['Bir gün: bir Maybach’ın arka koltuğunda Ladurée makaronları. Ayıcığın unutmadı.']]};
+  ['Seneye Kore: plan bu. Düşünmek için de bolca vaktin var.'],['Noel’de Paris, ışıklar ve tek tek tadılacak makaronlar.'],['Ayıcığının dileği: bir Maybach’ın arka koltuğunda Ladurée makaronları.']]};
 
 /* ----- lieux de la carte qui n'ont pas de rêve associé ----- */
 const TEASE={
@@ -249,7 +253,7 @@ const CHICHA={
   off:{fr:'De l’eau claire. Classique.',nl:'Gewoon water. Klassiek.',en:'Plain water. Classic.',tr:'Sade su. Klasik.'}},
  house:{fr:'Double pomme-menthe, Red Bull dans l’eau. La recette de la maison, {n}.',nl:'Dubbele appel met munt, Red Bull in het water. Het recept van het huis, {n}.',en:'Double apple and mint, Red Bull in the water. The house recipe, {n}.',tr:'Çift elma-nane, suda Red Bull. Evin tarifi, {n}.'},
  none:{fr:'Choisis d’abord tes goûts sur l’étagère.',nl:'Kies eerst je smaken op de plank.',en:'Pick your flavours on the shelf first.',tr:'Önce raftan tatlarını seç.'},
- sent:{fr:'Commande envoyée. Ton ours prépare les charbons.',nl:'Bestelling verstuurd. Je beer zet de kooltjes klaar.',en:'Order sent. Your bear is getting the coals ready.',tr:'Sipariş gönderildi. Ayıcığın kömürleri hazırlıyor.'},
+ sent:{fr:'Commande envoyée à ton ours. Il connaît ta recette, maintenant.',nl:'Bestelling verstuurd naar je beer. Nu kent hij jouw recept.',en:'Order sent to your bear. Now he knows your recipe.',tr:'Sipariş ayıcığına gönderildi. Artık tarifini biliyor.'},
  small:{fr:'Trop timide. Garde le doigt appuyé plus longtemps.',nl:'Te voorzichtig. Hou je vinger langer ingedrukt.',en:'Too shy. Hold your finger down longer.',tr:'Çok çekingen. Parmağını daha uzun basılı tut.'},
  ok:{fr:'Joli rond. Relâche dans la zone dorée pour une surprise.',nl:'Mooi kringetje. Laat los in de gouden zone voor een verrassing.',en:'Nice ring. Let go in the golden zone for a surprise.',tr:'Güzel halka. Sürpriz için altın bölgede bırak.'},
  cough:{fr:'Trop fort. Même Mandu tousse, et Mandu est cuit à la vapeur.',nl:'Te hard. Zelfs Mandu hoest, en Mandu is gestoomd.',en:'Too strong. Even Mandu is coughing, and Mandu is steamed.',tr:'Çok sert. Mandu bile öksürüyor, üstelik Mandu buharda pişti.'},
@@ -279,7 +283,7 @@ const PARIS={
  all:{fr:'Paris est allumé. C’est pour toi, {n}.',nl:'Parijs brandt. Voor jou, {n}.',en:'Paris is lit. It’s for you, {n}.',tr:'Paris ışıl ışıl. Senin için, {n}.'},
  each:{fr:'Un de chaque. La bonne méthode pour goûter un par un.',nl:'Van elk één. Zo proef je ze één voor één.',en:'One of each. The right way to taste them one by one.',tr:'Her birinden bir tane. Tek tek tatmanın doğru yolu.'},
  mixed:{fr:'Jolie boîte. Elle ne passera pas la soirée.',nl:'Mooi doosje. Het haalt de avond niet.',en:'Lovely box. It won’t survive the evening.',tr:'Güzel kutu. Akşamı çıkarmaz.'},
- shared:{fr:'Commande envoyée à ton ours. Il sait quoi prendre chez Ladurée.',nl:'Bestelling verstuurd naar je beer. Hij weet wat hij bij Ladurée moet halen.',en:'Order sent to your bear. He knows what to get at Ladurée.',tr:'Sipariş ayıcığına gönderildi. Ladurée’den ne alacağını biliyor.'},
+ shared:{fr:'Commande envoyée à ton ours. Il connaît ta boîte idéale, maintenant.',nl:'Bestelling verstuurd naar je beer. Nu kent hij jouw ideale doos.',en:'Order sent to your bear. Now he knows your perfect box.',tr:'Sipariş ayıcığına gönderildi. Artık ideal kutunu biliyor.'},
  kept:{fr:'Tout pour toi. Mandu n’a rien vu.',nl:'Allemaal voor jou. Mandu heeft niets gezien.',en:'All for you. Mandu saw nothing.',tr:'Hepsi senin. Mandu hiçbir şey görmedi.'}};
 
 /* ----- l'île de l'ours : la pêche. CATCH : les prises, dans l'ordre où elles sortent le plus volontiers (le poisson doré en dernier).
@@ -349,7 +353,9 @@ const CH_FR=['menthe','double pomme','pastèque'];
 const NEWS={bad:x=>`Journée nulle. ${x}.`,song:x=>`Elle te fait écouter : « ${x} »`,box:x=>`Sa boîte de macarons : ${x}`,chicha:x=>`Sa chicha : ${x}`,
  hug:n=>`Câlin record : ${n} secondes avec Mandu`,watch:(n,m)=>`Elle a trouvé une de tes montres (${n}/${m})`,can:(n,m)=>`Elle a trouvé une Red Bull (${n}/${m})`,
  plateau:(n,m)=>`Plateau validé (${n}/${m})`,pani:'Elle a débloqué la Panigale',lambo:'Elle a débloqué la Lamborghini',gym:'Séance à la salle terminée. Puis McDo.',paris:'Elle a allumé tout Paris',fish:(x,n,m)=>`Sur ton île, elle a pêché : ${x} (${n}/${m})`,fishAll:'Elle a tout pêché sur ton île, même le poisson doré',fou:(t,c)=>`Elle t’envoie un sticker : ${t}. « ${c} »`,tally:(a,b)=>`Son carnet : ${a} découvertes sur ${b}`,diary:x=>`Une page de son journal, pour toi : « ${x} »`};
-const PING_TEXT=['Elle a besoin d’un câlin','Elle veut que tu l’appelles','Tu lui manques','Elle a besoin de toi maintenant','Elle a un problème','Elle a besoin d’une Red Bull'];
+/* sa phrase à elle, une blague entre eux : telle quelle, en tête de « Appeler mon ours » */
+const SAVE_ME='오빠아아 !!! Save me !!!! 곰 !!! 채리이!!!';
+const PING_TEXT=['Elle a besoin d’un câlin','Elle veut que tu l’appelles','Tu lui manques','Elle a besoin de toi maintenant','Elle a un problème','Elle a besoin d’une Red Bull',`Elle crie : « ${SAVE_ME} »`];
 
 /* ----- quand elle écrit son propre message à l'ours : Mandu cherche un mot connu et répond en conséquence.
    Ce n'est pas une IA, juste des mots-clés. Avec le relais (RELAY), c'est l'IA qui répond et ces phrases servent de secours.
@@ -358,23 +364,23 @@ const PING_TEXT=['Elle a besoin d’un câlin','Elle veut que tu l’appelles','
 const OWN_MESSAGE=true;   // false = retire le champ « écris-lui ton message »
 const REPLIES=[
  {k:['peur','aide','urgent','urgence','problème','probleme','help','scared','afraid','bang','hulp','dringend','kork','yardım','yardim','acil'],urgent:true,
-  fr:'C’est parti en priorité. Respire, {n}. Ton ours s’en occupe.',nl:'Met voorrang verstuurd. Adem even, {n}. Je beer regelt het.',en:'Sent as urgent. Breathe, {n}. Your bear is on it.',tr:'Öncelikli gönderildi. Nefes al, {n}. Ayıcığın ilgileniyor.'},
+  fr:'C’est parti en priorité. Respire, {n}. Ton ours est prévenu.',nl:'Met voorrang verstuurd. Adem even, {n}. Je beer weet het.',en:'Sent as urgent. Breathe, {n}. Your bear has been told.',tr:'Öncelikli gönderildi. Nefes al, {n}. Ayıcığına haber verildi.'},
  {k:['triste','pleur','déprim','deprim','seule','sad','cry','lonely','verdriet','huil','alleen','üzgün','uzgun','ağl','agl','yalnız','yalniz'],
-  fr:'Envoyé. Viens là, {n}. Ça va aller, ton ours s’en occupe.',nl:'Verstuurd. Kom hier, {n}. Het komt goed, je beer regelt het.',en:'Sent. Come here, {n}. It’s going to be okay, your bear is on it.',tr:'Gönderildi. Gel buraya, {n}. Her şey yoluna girecek, ayıcığın ilgileniyor.'},
+  fr:'Envoyé. Viens là, {n}. Ton ours est prévenu.',nl:'Verstuurd. Kom hier, {n}. Je beer weet het.',en:'Sent. Come here, {n}. Your bear has been told.',tr:'Gönderildi. Gel buraya, {n}. Ayıcığına haber verildi.'},
  {k:['fatigu','épuis','epuis','crev','stress','tired','exhaust','moe','kapot','yorgun','stres'],
-  fr:'Envoyé. Pose tout deux minutes, {n}. Ton ours prend le relais.',nl:'Verstuurd. Leg alles even neer, {n}. Je beer neemt het over.',en:'Sent. Put everything down for a minute, {n}. Your bear takes over.',tr:'Gönderildi. Her şeyi iki dakika bırak, {n}. Gerisi ayıcığında.'},
+  fr:'Envoyé. Pose tout deux minutes, {n}. Ton ours est prévenu.',nl:'Verstuurd. Leg alles even neer, {n}. Je beer weet het.',en:'Sent. Put everything down for a minute, {n}. Your bear has been told.',tr:'Gönderildi. Her şeyi iki dakika bırak, {n}. Ayıcığına haber verildi.'},
  {k:['faim','manger','mcdo','hungry','food','honger','eten','acıktım','aciktim','yemek','red bull','redbull'],
-  fr:'Commande transmise à ton ours, {n}. Il a reçu le message.',nl:'Bestelling doorgegeven aan je beer, {n}. Hij heeft het bericht.',en:'Order passed on to your bear, {n}. He has the message.',tr:'Sipariş ayıcığına iletildi, {n}. Mesaj onda.'},
+  fr:'Commande transmise à ton ours, {n}.',nl:'Bestelling doorgegeven aan je beer, {n}.',en:'Order passed on to your bear, {n}.',tr:'Sipariş ayıcığına iletildi, {n}.'},
  {k:['manque','aime','miss','love','mis je','hou van','özle','ozle','seviyor'],
   fr:'Envoyé, mot pour mot. Ton ours va fondre, {n}.',nl:'Verstuurd, woord voor woord. Je beer gaat smelten, {n}.',en:'Sent, word for word. Your bear is going to melt, {n}.',tr:'Kelimesi kelimesine gönderildi. Ayıcığın eriyecek, {n}.'},
- {fr:'C’est envoyé, mot pour mot. Ne t’en fais pas, {n}, ton ours s’en occupe.',nl:'Verstuurd, woord voor woord. Maak je geen zorgen, {n}, je beer regelt het.',en:'Sent, word for word. Don’t worry, {n}, your bear is on it.',tr:'Kelimesi kelimesine gönderildi. Merak etme, {n}, ayıcığın ilgileniyor.'}];
+ {fr:'C’est envoyé, mot pour mot, {n}. Ton ours est prévenu.',nl:'Verstuurd, woord voor woord, {n}. Je beer weet het.',en:'Sent, word for word, {n}. Your bear has been told.',tr:'Kelimesi kelimesine gönderildi, {n}. Ayıcığına haber verildi.'}];
 
 /* ----- boutons, lieux, mini-jeux ----- */
 const UI={
  fr:{hug:'Câlin',rain:'Journée nulle',lol:'Fais-moi rire',song:'Chanson',ping:'Appeler mon ours',ask:'Qu’est-ce que je dis à ton ours ?',
    why:['J’ai besoin d’un câlin','Appelle-moi','Tu me manques','Viens vite','J’ai un problème','J’ai besoin d’une Red Bull'],x:'Annuler',ok:'Fermer',sending:'J’envoie à ton ours…',sent:'C’est parti. Ton ours est prévenu.',fail:'Ça n’est pas parti. Réessaie dans un instant.',wait:'Ton ours vient d’être prévenu. Laisse-lui une minute.',look:'Mandu a un nouveau look !',hearts:'cœurs donnés à Mandu',days:'jours',
    d:[n=>`${n} jours ensemble.`,(n,d)=>`Nos ${n} jours, dans ${d} jours.`,d=>`L’anniversaire de ton ours, dans ${d} jours.`,d=>`Ton anniversaire, dans ${d} jours.`],
-   someday:'Un jour',own:'Ou écris-lui ton message…',send:'Envoyer',map:'Carte',where:'Où va-t-on, {n} ?',word:'Mot du jour',bag:'Collection',watches:'Les montres de ton ours',cans:'Tes Red Bull',soon:'Ce lieu ouvre bientôt.',
+   someday:'Un jour',own:'Ou écris-lui ton message…',send:'Envoyer',map:'Carte',where:'Où va-t-on, {n} ?',word:'Mot du jour',bag:'Collection',watches:'Les montres de ton ours',cans:'Tes Red Bull',soon:'Ce lieu n’est pas encore ouvert.',
    place:{hill:'La colline de Mandu',island:'L’île de l’ours',light:'Le phare',garage:'Le garage',gym:'La salle et le McDo',school:'Ton école',chicha:'Le coin chicha',airport:'L’aéroport',paris:'Paris à Noël',korea:'La Corée'},
    found:'Une montre pour la collection de ton ours !',allw:'Toutes ses montres ! Le garage a une surprise pour toi, {n}.',allc:'Les six Red Bull ! Mandu n’en a bu aucune, promis.',missing:'Touche une case vide : Mandu te dit où chercher.',
    plateau:'Passer le plateau',level:n=>`Niveau ${n}`,how:'Glisse le doigt pour passer entre les cônes. Trois fautes, et l’inspecteur Hibou te recale.',go:'C’est parti',again:'Rejouer',
@@ -387,16 +393,16 @@ const UI={
    sing:'Qu’est-ce que je te chante ?',tunes:['Je pense à toi','La berceuse de l’ours','Courage, 화이팅 !'],
    open2:'La Lamborghini est débloquée !',blow:'Souffler',flav:['Menthe','Pomme','Pastèque','Red Bull'],listen:'Tiens, écoute ça',tube:'Chaque morceau s’ouvre dans YouTube.',
    lights:'Lumières',left:n=>`Encore ${n} à allumer.`,boxBtn:'Composer ma boîte',boxHow:'Choisis six macarons.',mac:['framboise','pistache','citron','chocolat','violette','caramel'],
-   many:x=>`Beaucoup de ${x}. Tu sais ce que tu veux.`,share:'Envoyer à mon ours',fouTease:'Attends. J’ai fait un sticker.',fouKeep:'Garder pour moi',fouSent:'Parti. Ton ours ne va pas s’en remettre.',fouNote:'Mandu en sort un nouveau de temps en temps, quand tu lui demandes de te faire rire.',told:'Ton ours est au courant.',tellBad:'Ton ours sera prévenu, pour prendre soin de toi.',songOwn:'Une chanson pour ton ours : titre ou lien…',songSent:'Envoyé. Ton ours va l’écouter en pensant à toi.',mixFor:'Ta chicha, pour ton ours',
+   many:x=>`Beaucoup de ${x}. Tu sais ce que tu veux.`,share:'Envoyer à mon ours',copy:'Copier la blague',copied:'Copié !',saved:'Mandu crie avec toi : 곰 !!! C’est parti.',fouTease:'Attends. J’ai fait un sticker.',fouKeep:'Garder pour moi',fouSent:'Parti. Ton ours ne va pas s’en remettre.',fouNote:'Mandu en sort un nouveau de temps en temps, quand tu lui demandes de te faire rire.',told:'Ton ours est au courant.',tellBad:'Ton ours sera prévenu.',songOwn:'Une chanson pour ton ours : titre ou lien…',songSent:'Envoyé à ton ours. Bon choix.',mixFor:'Ta chicha, pour ton ours',
    tally:'Découvertes',cat:{joke:'Blagues',gag:'Secrets du décor',shape:'Formes de fumée',fish:'Pêche',fou:'Stickers',tune:'Mélodies',bad:'Jours de pluie',wish:'Vœux',place:'Lieux',extra:'Exploits',look:'Looks de Mandu',ride:'Garage'},
    followT:'Une petite question',followAsk:'Ton ours aimerait suivre tes aventures ici : tes trouvailles, tes étapes. C’est toi qui décides.',followYes:'Oui, raconte-lui',followNo:'Non, ça reste entre nous',
-   followNote:'Tu peux changer d’avis dans la collection.',followTick:'Raconter mes aventures à mon ours',followOk:'D’accord. Il saura, et il sera fier.',followKo:'D’accord. Ça reste entre toi et Mandu.',fishCast:'Lancer la ligne',fishWait:'Attends…',fishPull:'Tire !',fishT:'Ta pêche',fishNote:'Les ombres : ce qu’il reste à sortir de l’eau.',
+   followNote:'Tu peux changer d’avis dans la collection.',followTick:'Raconter mes aventures à mon ours',followOk:'D’accord. Ton ours aura de tes nouvelles.',followKo:'D’accord. Ça reste entre toi et Mandu.',fishCast:'Lancer la ligne',fishWait:'Attends…',fishPull:'Tire !',fishT:'Ta pêche',fishNote:'Les ombres : ce qu’il reste à sortir de l’eau.',
   fishN:{fish:'Poisson',boot:'Botte',can:'Red Bull',crab:'Crabe',star:'Étoile de mer',watch:'Montre',jelly:'Méduse',bottle:'Bouteille',gold:'Poisson doré'},diary:'Journal',diaryT:'Mon journal',diaryPh:'Écris ce que tu veux. Personne ne lit.',diaryKeep:'Garder',diaryKept:'C’est gardé. Mandu ne lit pas par-dessus ton épaule.',diaryNote:'Ton journal reste sur cet appareil. Ton ours ne lit que ce que tu lui envoies.',
   diaryPart:'Garde seulement ce que tu veux lui dire. Ta page, elle, ne change pas.',diaryDel:'Supprimer',diarySure:'Supprimer pour de bon ?',diarySent:'Envoyé à ton ours. Le reste du journal reste à toi.',diaryMark:'envoyé',back:'Retour',keep:'Tout garder'},
  nl:{hug:'Knuffel',rain:'Rotdag',lol:'Laat me lachen',song:'Liedje',ping:'Roep mijn beer',ask:'Wat zeg ik tegen je beer?',
    why:['Ik wil een knuffel','Bel me','Ik mis je','Kom snel','Ik heb een probleem','Ik heb een Red Bull nodig'],x:'Annuleren',ok:'Sluiten',sending:'Ik stuur het naar je beer…',sent:'Verstuurd. Je beer weet het.',fail:'Niet gelukt. Probeer het zo nog eens.',wait:'Je beer weet het net. Geef hem een minuutje.',look:'Mandu heeft een nieuwe look!',hearts:'hartjes voor Mandu',days:'dagen',
    d:[n=>`${n} dagen samen.`,(n,d)=>`Onze ${n} dagen, over ${d} dagen.`,d=>`Je beer is jarig over ${d} dagen.`,d=>`Jij bent jarig over ${d} dagen.`],
-   someday:'Ooit',own:'Of schrijf hem zelf iets…',send:'Versturen',map:'Kaart',where:'Waar gaan we heen, {n}?',word:'Woord van de dag',bag:'Verzameling',watches:'De horloges van je beer',cans:'Jouw Red Bulls',soon:'Deze plek gaat binnenkort open.',
+   someday:'Ooit',own:'Of schrijf hem zelf iets…',send:'Versturen',map:'Kaart',where:'Waar gaan we heen, {n}?',word:'Woord van de dag',bag:'Verzameling',watches:'De horloges van je beer',cans:'Jouw Red Bulls',soon:'Deze plek is nog niet open.',
    place:{hill:'De heuvel van Mandu',island:'Het bereneiland',light:'De vuurtoren',garage:'De garage',gym:'Sportschool en McDo',school:'Jouw school',chicha:'De shishahoek',airport:'De luchthaven',paris:'Parijs met kerst',korea:'Korea'},
    found:'Een horloge voor de verzameling van je beer!',allw:'Al zijn horloges! De garage heeft een verrassing voor je, {n}.',allc:'Alle zes de Red Bulls! Mandu heeft er geen één opgedronken, beloofd.',missing:'Tik op een leeg vakje: Mandu zegt waar je moet zoeken.',
    plateau:'Examen doen',level:n=>`Niveau ${n}`,how:'Sleep met je vinger om tussen de kegels door te rijden. Drie fouten en inspecteur Uil laat je zakken.',go:'Start',again:'Opnieuw',
@@ -409,16 +415,16 @@ const UI={
    sing:'Wat zal ik voor je zingen?',tunes:['Ik denk aan jou','Het slaapliedje van de beer','Zet ’m op, 화이팅!'],
    open2:'De Lamborghini is vrijgespeeld!',blow:'Blazen',flav:['Munt','Appel','Meloen','Red Bull'],listen:'Hé, luister eens',tube:'Elk nummer opent in YouTube.',
    lights:'Lichtjes',left:n=>`Nog ${n} te gaan.`,boxBtn:'Mijn doosje vullen',boxHow:'Kies zes macarons.',mac:['framboos','pistache','citroen','chocolade','viooltje','karamel'],
-   many:x=>`Veel ${x}. Jij weet wat je wilt.`,share:'Stuur naar mijn beer',fouTease:'Wacht. Ik heb een sticker gemaakt.',fouKeep:'Zelf houden',fouSent:'Verstuurd. Hier komt je beer nooit meer overheen.',fouNote:'Mandu maakt er af en toe een nieuwe bij, als je vraagt om je aan het lachen te maken.',told:'Je beer weet het.',tellBad:'Je beer krijgt een seintje, zodat hij voor je kan zorgen.',songOwn:'Een liedje voor je beer: titel of link…',songSent:'Verstuurd. Je beer gaat luisteren en aan je denken.',mixFor:'Jouw shisha, voor je beer',
+   many:x=>`Veel ${x}. Jij weet wat je wilt.`,share:'Stuur naar mijn beer',copy:'Kopieer de grap',copied:'Gekopieerd!',saved:'Mandu schreeuwt mee: 곰 !!! Verstuurd.',fouTease:'Wacht. Ik heb een sticker gemaakt.',fouKeep:'Zelf houden',fouSent:'Verstuurd. Hier komt je beer nooit meer overheen.',fouNote:'Mandu maakt er af en toe een nieuwe bij, als je vraagt om je aan het lachen te maken.',told:'Je beer weet het.',tellBad:'Je beer krijgt een seintje.',songOwn:'Een liedje voor je beer: titel of link…',songSent:'Verstuurd naar je beer. Goede keuze.',mixFor:'Jouw shisha, voor je beer',
    tally:'Ontdekt',cat:{joke:'Grappen',gag:'Geheimen in het decor',shape:'Rookfiguren',fish:'Vangst',fou:'Stickers',tune:'Melodieën',bad:'Regendagen',wish:'Wensen',place:'Plekken',extra:'Stunts',look:'Looks van Mandu',ride:'Garage'},
    followT:'Een vraagje',followAsk:'Je beer zou je avonturen hier graag volgen: wat je vindt, wat je haalt. Jij beslist.',followYes:'Ja, vertel het hem',followNo:'Nee, dit blijft tussen ons',
-   followNote:'Je kunt dit altijd aanpassen in de verzameling.',followTick:'Mijn avonturen aan mijn beer vertellen',followOk:'Oké. Hij hoort het, en hij zal trots zijn.',followKo:'Oké. Dit blijft tussen jou en Mandu.',fishCast:'Hengel uitgooien',fishWait:'Wachten…',fishPull:'Trekken!',fishT:'Jouw vangst',fishNote:'De schaduwen: wat er nog in het water zit.',
+   followNote:'Je kunt dit altijd aanpassen in de verzameling.',followTick:'Mijn avonturen aan mijn beer vertellen',followOk:'Oké. Je beer hoort van je avonturen.',followKo:'Oké. Dit blijft tussen jou en Mandu.',fishCast:'Hengel uitgooien',fishWait:'Wachten…',fishPull:'Trekken!',fishT:'Jouw vangst',fishNote:'De schaduwen: wat er nog in het water zit.',
   fishN:{fish:'Vis',boot:'Laars',can:'Red Bull',crab:'Krab',star:'Zeester',watch:'Horloge',jelly:'Kwal',bottle:'Flessenpost',gold:'Gouden vis'},diary:'Dagboek',diaryT:'Mijn dagboek',diaryPh:'Schrijf wat je wilt. Niemand leest mee.',diaryKeep:'Bewaren',diaryKept:'Bewaard. Mandu kijkt niet mee over je schouder.',diaryNote:'Je dagboek blijft op dit toestel. Je beer leest alleen wat jij hem stuurt.',
   diaryPart:'Laat alleen staan wat je hem wilt vertellen. Je bladzijde zelf verandert niet.',diaryDel:'Verwijderen',diarySure:'Echt verwijderen?',diarySent:'Naar je beer gestuurd. De rest van je dagboek blijft van jou.',diaryMark:'verstuurd',back:'Terug',keep:'Alles houden'},
  en:{hug:'Hug',rain:'Bad day',lol:'Make me laugh',song:'Song',ping:'Call my bear',ask:'What do I tell your bear?',
    why:['I need a hug','Call me','I miss you','Come quick','I have a problem','I need a Red Bull'],x:'Cancel',ok:'Close',sending:'Sending it to your bear…',sent:'Sent. Your bear knows.',fail:'It didn’t go through. Try again in a moment.',wait:'Your bear was just told. Give him a minute.',look:'Mandu has a new look!',hearts:'hearts given to Mandu',days:'days',
    d:[n=>`${n} days together.`,(n,d)=>`Our ${n} days, in ${d} days.`,d=>`Your bear’s birthday, in ${d} days.`,d=>`Your birthday, in ${d} days.`],
-   someday:'One day',own:'Or write him your own message…',send:'Send',map:'Map',where:'Where to, {n}?',word:'Today’s note',bag:'Collection',watches:'Your bear’s watches',cans:'Your Red Bulls',soon:'This place opens soon.',
+   someday:'One day',own:'Or write him your own message…',send:'Send',map:'Map',where:'Where to, {n}?',word:'Today’s note',bag:'Collection',watches:'Your bear’s watches',cans:'Your Red Bulls',soon:'This place isn’t open yet.',
    place:{hill:'Mandu’s hill',island:'Bear island',light:'The lighthouse',garage:'The garage',gym:'Gym & McDonald’s',school:'Your school',chicha:'Shisha corner',airport:'The airport',paris:'Paris at Christmas',korea:'Korea'},
    found:'A watch for your bear’s collection!',allw:'All his watches! The garage has a surprise for you, {n}.',allc:'All six Red Bulls! Mandu didn’t drink a single one, promise.',missing:'Tap an empty slot: Mandu tells you where to look.',
    plateau:'Take the test',level:n=>`Level ${n}`,how:'Slide your finger to ride between the cones. Three faults and Inspector Owl fails you.',go:'Go',again:'Play again',
@@ -431,16 +437,16 @@ const UI={
    sing:'What shall I sing you?',tunes:['I think of you','The bear’s lullaby','You’ve got this, 화이팅!'],
    open2:'The Lamborghini is unlocked!',blow:'Blow',flav:['Mint','Apple','Melon','Red Bull'],listen:'Here, listen to this',tube:'Each track opens in YouTube.',
    lights:'Lights',left:n=>`${n} more to light.`,boxBtn:'Fill my box',boxHow:'Pick six macarons.',mac:['raspberry','pistachio','lemon','chocolate','violet','caramel'],
-   many:x=>`A lot of ${x}. You know what you want.`,share:'Send to my bear',fouTease:'Wait. I made a sticker.',fouKeep:'Keep it to myself',fouSent:'Sent. Your bear will never recover.',fouNote:'Mandu makes a new one now and then, when you ask him to make you laugh.',told:'Your bear knows.',tellBad:'Your bear will be told, so he can look after you.',songOwn:'A song for your bear: title or link…',songSent:'Sent. Your bear will listen and think of you.',mixFor:'Your shisha, for your bear',
+   many:x=>`A lot of ${x}. You know what you want.`,share:'Send to my bear',copy:'Copy the joke',copied:'Copied!',saved:'Mandu screams with you: 곰 !!! Sent.',fouTease:'Wait. I made a sticker.',fouKeep:'Keep it to myself',fouSent:'Sent. Your bear will never recover.',fouNote:'Mandu makes a new one now and then, when you ask him to make you laugh.',told:'Your bear knows.',tellBad:'Your bear will be told.',songOwn:'A song for your bear: title or link…',songSent:'Sent to your bear. Good pick.',mixFor:'Your shisha, for your bear',
    tally:'Discoveries',cat:{joke:'Jokes',gag:'Hidden details',shape:'Smoke shapes',fish:'Catch',fou:'Stickers',tune:'Melodies',bad:'Rainy days',wish:'Wishes',place:'Places',extra:'Feats',look:'Mandu’s looks',ride:'Garage'},
    followT:'A quick question',followAsk:'Your bear would love to follow your adventures here: what you find, what you unlock. You decide.',followYes:'Yes, tell him',followNo:'No, this stays between us',
-   followNote:'You can change your mind in the collection.',followTick:'Tell my bear about my adventures',followOk:'Okay. He’ll know, and he’ll be proud.',followKo:'Okay. It stays between you and Mandu.',fishCast:'Cast the line',fishWait:'Wait…',fishPull:'Pull!',fishT:'Your catch',fishNote:'The shadows: what’s still in the water.',
+   followNote:'You can change your mind in the collection.',followTick:'Tell my bear about my adventures',followOk:'Okay. Your bear will hear about your adventures.',followKo:'Okay. It stays between you and Mandu.',fishCast:'Cast the line',fishWait:'Wait…',fishPull:'Pull!',fishT:'Your catch',fishNote:'The shadows: what’s still in the water.',
   fishN:{fish:'Fish',boot:'Boot',can:'Red Bull',crab:'Crab',star:'Starfish',watch:'Watch',jelly:'Jellyfish',bottle:'Bottle',gold:'Golden fish'},diary:'Diary',diaryT:'My diary',diaryPh:'Write whatever you like. Nobody reads it.',diaryKeep:'Keep',diaryKept:'Kept. Mandu doesn’t read over your shoulder.',diaryNote:'Your diary stays on this device. Your bear only reads what you send him.',
   diaryPart:'Keep only what you want to tell him. Your page itself doesn’t change.',diaryDel:'Delete',diarySure:'Delete for good?',diarySent:'Sent to your bear. The rest of your diary stays yours.',diaryMark:'sent',back:'Back',keep:'Keep them all'},
  tr:{hug:'Sarıl',rain:'Kötü gün',lol:'Güldür beni',song:'Şarkı',ping:'Ayıcığımı çağır',ask:'Ayıcığına ne diyeyim?',
    why:['Sarılmak istiyorum','Beni ara','Seni özledim','Çabuk gel','Bir sorunum var','Bir Red Bull lazım'],x:'Vazgeç',ok:'Kapat',sending:'Ayıcığına gönderiyorum…',sent:'Gönderildi. Ayıcığın haberdar.',fail:'Gönderilemedi. Biraz sonra tekrar dene.',wait:'Ayıcığına az önce haber verildi. Bir dakika bekle.',look:'Mandu’nun yeni bir görünüşü var!',hearts:'kalp Mandu’ya verildi',days:'gün',
    d:[n=>`${n} gündür birlikteyiz.`,(n,d)=>`${n}. günümüze ${d} gün kaldı.`,d=>`Ayıcığının doğum gününe ${d} gün kaldı.`,d=>`Doğum gününe ${d} gün kaldı.`],
-   someday:'Bir gün',own:'Ya da ona kendi mesajını yaz…',send:'Gönder',map:'Harita',where:'Nereye gidiyoruz, {n}?',word:'Günün notu',bag:'Koleksiyon',watches:'Ayıcığının saatleri',cans:'Senin Red Bull’ların',soon:'Burası yakında açılıyor.',
+   someday:'Bir gün',own:'Ya da ona kendi mesajını yaz…',send:'Gönder',map:'Harita',where:'Nereye gidiyoruz, {n}?',word:'Günün notu',bag:'Koleksiyon',watches:'Ayıcığının saatleri',cans:'Senin Red Bull’ların',soon:'Burası henüz açık değil.',
    place:{hill:'Mandu’nun tepesi',island:'Ayıcık adası',light:'Deniz feneri',garage:'Garaj',gym:'Spor salonu ve McDonald’s',school:'Okulun',chicha:'Nargile köşesi',airport:'Havalimanı',paris:'Noel’de Paris',korea:'Kore'},
    found:'Ayıcığının koleksiyonu için bir saat!',allw:'Bütün saatleri! Garajda sana bir sürpriz var, {n}.',allc:'Altı Red Bull’un hepsi! Mandu hiçbirini içmedi, söz.',missing:'Boş bir kutuya dokun: Mandu nereye bakacağını söyler.',
    plateau:'Sınava gir',level:n=>`Seviye ${n}`,how:'Konilerin arasından geçmek için parmağını kaydır. Üç hata olursa Müfettiş Baykuş seni bırakır.',go:'Başla',again:'Tekrar oyna',
@@ -453,9 +459,9 @@ const UI={
    sing:'Sana ne söyleyeyim?',tunes:['Aklımdasın','Ayıcığın ninnisi','Başaracaksın, 화이팅!'],
    open2:'Lamborghini açıldı!',blow:'Üfle',flav:['Nane','Elma','Karpuz','Red Bull'],listen:'Al, şunu dinle',tube:'Her şarkı YouTube’da açılır.',
    lights:'Işıklar',left:n=>`${n} tane kaldı.`,boxBtn:'Kutumu doldur',boxHow:'Altı makaron seç.',mac:['ahududu','fıstık','limon','çikolata','menekşe','karamel'],
-   many:x=>`Bol bol ${x}. Ne istediğini biliyorsun.`,share:'Ayıcığıma gönder',fouTease:'Dur. Bir sticker yaptım.',fouKeep:'Bende kalsın',fouSent:'Gitti. Ayıcığın bunu atlatamayacak.',fouNote:'Mandu ara sıra yenisini yapıyor, ondan seni güldürmesini istediğinde.',told:'Ayıcığının haberi var.',tellBad:'Ayıcığına haber gidecek, seninle ilgilenebilsin diye.',songOwn:'Ayıcığın için bir şarkı: adı ya da linki…',songSent:'Gönderildi. Ayıcığın seni düşünerek dinleyecek.',mixFor:'Senin nargilen, ayıcığın için',
+   many:x=>`Bol bol ${x}. Ne istediğini biliyorsun.`,share:'Ayıcığıma gönder',copy:'Şakayı kopyala',copied:'Kopyalandı!',saved:'Mandu da seninle bağırıyor: 곰 !!! Gitti.',fouTease:'Dur. Bir sticker yaptım.',fouKeep:'Bende kalsın',fouSent:'Gitti. Ayıcığın bunu atlatamayacak.',fouNote:'Mandu ara sıra yenisini yapıyor, ondan seni güldürmesini istediğinde.',told:'Ayıcığının haberi var.',tellBad:'Ayıcığına haber gidecek.',songOwn:'Ayıcığın için bir şarkı: adı ya da linki…',songSent:'Ayıcığına gönderildi. İyi seçim.',mixFor:'Senin nargilen, ayıcığın için',
    tally:'Keşifler',cat:{joke:'Şakalar',gag:'Gizli ayrıntılar',shape:'Duman şekilleri',fish:'Oltaya gelenler',fou:'Stickerlar',tune:'Melodiler',bad:'Yağmurlu günler',wish:'Dilekler',place:'Yerler',extra:'Başarılar',look:'Mandu’nun görünüşleri',ride:'Garaj'},
    followT:'Küçük bir soru',followAsk:'Ayıcığın buradaki maceralarını takip etmek isterdi: bulduklarını, açtıklarını. Karar senin.',followYes:'Evet, anlat ona',followNo:'Hayır, aramızda kalsın',
-   followNote:'Fikrini koleksiyondan değiştirebilirsin.',followTick:'Maceralarımı ayıcığıma anlat',followOk:'Tamam. Haberi olacak, gurur da duyacak.',followKo:'Tamam. Bu seninle Mandu arasında kalıyor.',fishCast:'Oltayı at',fishWait:'Bekle…',fishPull:'Çek!',fishT:'Tuttukların',fishNote:'Gölgeler: hâlâ suda olanlar.',
+   followNote:'Fikrini koleksiyondan değiştirebilirsin.',followTick:'Maceralarımı ayıcığıma anlat',followOk:'Tamam. Ayıcığın maceralarından haberdar olacak.',followKo:'Tamam. Bu seninle Mandu arasında kalıyor.',fishCast:'Oltayı at',fishWait:'Bekle…',fishPull:'Çek!',fishT:'Tuttukların',fishNote:'Gölgeler: hâlâ suda olanlar.',
   fishN:{fish:'Balık',boot:'Çizme',can:'Red Bull',crab:'Yengeç',star:'Deniz yıldızı',watch:'Saat',jelly:'Denizanası',bottle:'Şişe',gold:'Altın balık'},diary:'Günlük',diaryT:'Günlüğüm',diaryPh:'İstediğini yaz. Kimse okumuyor.',diaryKeep:'Sakla',diaryKept:'Saklandı. Mandu omzunun üstünden bakmıyor.',diaryNote:'Günlüğün bu cihazda kalır. Ayıcığın yalnızca senin gönderdiğini okur.',
   diaryPart:'Yalnızca ona söylemek istediğini bırak. Sayfan değişmez.',diaryDel:'Sil',diarySure:'Gerçekten silinsin mi?',diarySent:'Ayıcığına gönderildi. Günlüğünün gerisi sende kalır.',diaryMark:'gönderildi',back:'Geri',keep:'Hepsini sakla'}};

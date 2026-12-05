@@ -18,13 +18,20 @@ const DAY=864e5, today=new Date(new Date().toDateString()), together=Math.round(
 const until=([m,d])=>{ const t=new Date(today.getFullYear(),m-1,d); if(t<today) t.setFullYear(t.getFullYear()+1); return Math.round((t-today)/DAY); };
 
 /* Mandu parle la langue choisie, avec un peu de coréen de temps en temps */
-const bubble=$('#bubble'), fx=$('#fx'), sheet=$('#sheet');
+const bubble=$('#bubble'), fx=$('#fx'), sheet=$('#sheet'), copyBtn=$('#copyBtn');
 const speak=o=>pick(o.ko&&Math.random()<.2?o.ko:o[S.lang]);
 const nick=(t,i)=>{ const c=t.startsWith('{n}'); t=t.replace(/\{n\}/g,()=>i===undefined?pick(NICKS):NICKS[i%NICKS.length]); return c?t[0].toUpperCase()+t.slice(1):t; };   // glisse un petit nom
 let bubbleTimer;
-function say(m){ if(typeof m==='string')m=[m]; const g=m[1]; $('#say').textContent=nick(m[0]); $('#gloss').textContent=g?(g[S.lang]||g):'';
+function say(m){ if(typeof m==='string')m=[m]; const g=m[1]; copyBtn.hidden=true; $('#say').textContent=nick(m[0]); $('#gloss').textContent=g?(g[S.lang]||g):'';
   bubble.classList.remove('pop','idle'); void bubble.offsetWidth; bubble.classList.add('pop');
   clearTimeout(bubbleTimer); if(cur&&cur.toast) bubbleTimer=setTimeout(()=>bubble.classList.add('idle'),5200); }
+
+/* « Copier » sous la bulle : pour une blague, qu'elle puisse la coller où elle veut. Le bouton s'en va à la phrase suivante. */
+let copyText='';
+function offerCopy(t){ copyText=t; copyBtn.textContent=T().copy; copyBtn.hidden=false; }
+copyBtn.onclick=()=>(navigator.clipboard?navigator.clipboard.writeText(copyText):Promise.reject())
+  .catch(()=>{ const a=document.createElement('textarea'); a.value=copyText; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); })   // vieux navigateurs
+  .then(()=>{ copyBtn.textContent=T().copied; blip(9); });
 
 /* petites choses qui s'envolent */
 function spawn(icon,x,y,label,size){ const p=document.createElement('div'); p.className='p';

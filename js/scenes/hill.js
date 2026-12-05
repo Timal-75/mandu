@@ -80,12 +80,13 @@ SCENES.hill=(()=>{
   const rim=()=>{ if(S.sound){ const t=audio().currentTime; tone(52,t,.1,.14,'sine'); tone(47,t+.13,.12,.14,'sine'); tone(93,t+.3,.35,.03,'square'); } };
   /* l'ordre : les jeux de mots coréens (AJAE, avec leur explication) sont répartis entre les blagues de sa langue. Renvoie [la blague, son numéro au carnet]. */
   const joke=i=>{ const L=JOKES[S.lang], A=AJAE.length, a=k=>Math.floor(k*A/(L.length+A)); return a(i+1)>a(i)?[AJAE[a(i)],L.length+a(i)]:[L[i-a(i)],i-a(i)]; };
+  const flat=m=>typeof m==='string'?m:m[0]+' ('+m[1][S.lang]+')';   // une blague coréenne se copie avec son explication
   const len=m=>typeof m==='string'?m.length:m[0].length+m[1][S.lang].length;
   /* fais-moi rire. De temps en temps, à la place d'une blague, Mandu sort un sticker de fou (FOU), tant qu'il en reste à découvrir. */
   function lol(){ const k=FOU.findIndex((f,n)=>!S.seen['k'+n]); S.lols=(S.lols|0)+1;
     if(k>=0&&S.lols%4===2){ save(); mood(); react('hop joy',700); say(T().fouTease); return later(1500,()=>{ seen('k'+k); rim(); hearts(3); showFou(k); }); }
     const i=(S.joke|0)%(JOKES[S.lang].length+AJAE.length), [j,id]=joke(i); S.joke=i+1; save(); seen('j'+id); mood(); react('hop',560); say(j[0]);
-    later(1700+len(j[0])*30,()=>{ say(j[1]); rim(); react(id?'dance joy wide':'fall joy wide',id?2000:1500); burst('star',6,petXY()); hearts(2); }); }   // la première se joue : il tombe pour de vrai
+    later(1700+len(j[0])*30,()=>{ say(j[1]); offerCopy(flat(j[0])+'\n'+flat(j[1])); rim(); react(id?'dance joy wide':'fall joy wide',id?2000:1500); burst('star',6,petXY()); hearts(2); }); }   // la première se joue : il tombe pour de vrai
 
   /* ----- chanson : Mandu en chante trois, et il a une liste à faire écouter ----- */
   const askSong=()=>{ const u=T(); openSheet(`<h2>${u.sing}</h2>`+u.tunes.map((w,i)=>`<button type="button" data-tune="${i}">${w}</button>`).join('')
@@ -113,7 +114,7 @@ SCENES.hill=(()=>{
     sendBear(NEWS.diary(t),T().diarySent).then(ok=>{ if(ok){ p.s=1; save(); } }); }   // « envoyé » ne s'affiche que si c'est vraiment parti
   function delPage(b){ if(!b.dataset.sure){ b.dataset.sure=1; b.textContent=T().diarySure; return; } S.diary.splice(+b.dataset.ddel,1); save(); showDiary(); }   // deux appuis pour supprimer
   /* prévenir l'ours : notification envoyée par ntfy.sh */
-  const askPing=()=>{ const u=T(); openSheet(`<h2>${u.ask}</h2>`+u.why.map((w,i)=>`<button type="button" data-why="${i}">${w}</button>`).join('')
+  const askPing=()=>{ const u=T(); openSheet(`<h2>${u.ask}</h2><button type="button" class="more" data-why="6">${SAVE_ME}</button>`+u.why.map((w,i)=>`<button type="button" data-why="${i}">${w}</button>`).join('')
     +(OWN_MESSAGE?`<div class="own"><textarea id="ownMsg" rows="2" maxlength="240" placeholder="${u.own}"></textarea><button type="button" class="btn" data-own>${u.send}</button></div>`:'')+`<button type="button" class="x" data-x>${u.x}</button>`); };
   /* i : numéro d'un message tout prêt. own : le message qu'elle a écrit elle-même, envoyé mot pour mot. */
   async function ping(i,own){ const u=T(), low=(own||'').toLowerCase(), r=own&&(REPLIES.find(r=>r.k&&r.k.some(k=>low.includes(k)))||REPLIES[REPLIES.length-1]);
@@ -122,7 +123,7 @@ SCENES.hill=(()=>{
     const message=own?`Elle t’écrit : « ${own} »`:PING_TEXT[i], priority=(own?r.urgent:i===3||i===4)?5:4;
     try{ if(RELAY&&own) say(u.sending);   // avec le relais, un message libre revient avec la réponse de Mandu
       const reply=await tellBear(message,priority,own);
-      lastPing=Date.now(); say(reply||(own?r[S.lang]:u.sent)); burst('heart',5,petXY()); chord(); flash($('#boat'),'hey',1600); }
+      lastPing=Date.now(); say(reply||(own?r[S.lang]:i===6?u.saved:u.sent)); burst('heart',5,petXY()); chord(); flash($('#boat'),'hey',1600); }
     catch(e){ say(u.fail); } }
 
   /* toucher le ciel : une étoile filante et un rêve */

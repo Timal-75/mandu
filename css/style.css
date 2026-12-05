@@ -416,3 +416,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .shelf.stk{grid-template-columns:repeat(4,1fr)}
 .shelf.stk svg{height:4.4rem}
 #sheet .shelf.stk button{padding:0;background:none;border:0;box-shadow:none}
+/* ----- « Copier la blague », sous la bulle ----- */
+#copyBtn{display:block;margin:.45rem auto 0;padding:.2rem .85rem;background:var(--sun);border:2.5px solid var(--ink);border-radius:99px;box-shadow:0 2px 0 var(--ink);font-weight:600;font-size:.9rem;pointer-events:auto}
+#copyBtn[hidden]{display:none}
+#copyBtn:active{transform:translateY(2px);box-shadow:none}
