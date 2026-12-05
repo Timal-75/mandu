@@ -67,7 +67,7 @@ ART.boat=()=>`<g class="boatIn" stroke="${INK}" stroke-width="2" stroke-linejoin
   </g>`;
 
 /* ----- moto sportive vue de côté, 300 x 190, roues posées à y=174 -----
-   o : body (carénage), fork (fourche), rim (jantes), text (inscription), swing (bras oscillant visible), wing (ailettes) */
+   o : body (carénage), fork (fourche), rim (jantes), text (inscription), swing (bras oscillant visible), wing (ailettes), flat (sans ombre au sol) */
 const wheel=(cx,rim,disc)=>`
   <circle cx="${cx}" cy="138" r="34.5" fill="#2E2E38"/>
   <circle cx="${cx}" cy="138" r="24" fill="#55596A" stroke-width="2"/>
@@ -76,7 +76,7 @@ const wheel=(cx,rim,disc)=>`
   <circle cx="${cx}" cy="138" r="24" fill="none" stroke="${rim}" stroke-width="4"/><circle cx="${cx}" cy="138" r="26" fill="none" stroke-width="1.500"/>
   <circle cx="${cx}" cy="138" r="6.500" fill="${rim}" stroke-width="2"/>`;
 ART.bike=o=>`<g stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-  <ellipse cx="150" cy="176" rx="128" ry="7" fill="rgba(59,42,32,.16)" stroke="none"/>
+  ${o.flat?'':`<ellipse cx="150" cy="176" rx="128" ry="7" fill="rgba(59,42,32,.16)" stroke="none"/>`}
   <path d="M148 158L138 174" fill="none" stroke-width="4"/>
   ${wheel(66,o.rim,false)}${wheel(234,o.rim,true)}
   ${o.swing?`<path d="M130 120l4 18-64 9-8-15z" fill="#8E96A8"/><circle cx="66" cy="138" r="5" fill="#D5DAE3" stroke-width="2"/>`:''}
@@ -204,3 +204,91 @@ ART.watch=i=>{const w=WATCH_LOOK[i%6];return `<g stroke="${INK}" stroke-width="2
   <path d="M20 30v-5.500M20 30l4 2.500" fill="none" stroke="${w.h}" stroke-width="1.800"/></g>`};
 const CAN_LOOK=['#3D5A80','#E5484D','#FFD166','#B79CED','#7BB661','#FF9EB5'];
 ART.can=i=>`<g stroke="${INK}" stroke-width="2" stroke-linejoin="round"><rect x="6" y="1" width="8" height="4" rx="1" fill="#9AA3B5"/><rect x="2" y="4" width="16" height="28" rx="3" fill="#C9D3E0"/><path d="M2 13h16v10H2z" fill="${CAN_LOOK[i%6]}"/></g>`;
+
+/* ----- stickers de fou furieux (240 x 240) : Mandu en sort un quand elle demande à rire, et elle peut l'envoyer à l'ours.
+   Couleurs en dur et aucun texte : chacun s'exporte tel quel en image (stickers/<id>.png) pour le téléphone de l'ours. ----- */
+const FUR='#B07A4B', DOUGH='#FFFAF0', SKIN='#F2C9A5';
+const FOU_CUT=`<filter id="fouCut" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="5" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="w"/><feMerge><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;   // le bord blanc du sticker
+document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${FOU_CUT}</defs></svg>`);
+const tubeInk=(d,w)=>`<path d="${d}" fill="none" stroke-width="${w+8}"/>`, tubeFill=(d,w,c)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/>`, tube=(d,w,c)=>tubeInk(d,w)+tubeFill(d,w,c);   // un membre : un trait épais, cerné
+const heart=(x,y,s)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 9s-9-5.5-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.5-9 12-9 12z" fill="#E5484D" stroke-width="${(3/s).toFixed(1)}"/>`;
+const drop=(x,y)=>`<path d="M${x} ${y}q-7 11 0 15 7-4 0-15z" fill="#7CC6FE" stroke-width="3"/>`;
+const spark=(x,y,s)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-12l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#FFD166" stroke-width="${(2.5/s).toFixed(1)}"/>`;
+const shoe=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-8-9h15v10h-15z" fill="#fff" stroke-width="3"/><path d="M-9 0h15l8 7q13 1 13 8v2h-36z" fill="#E5484D"/><path d="M-9 17h36v6h-36z" fill="#fff" stroke-width="3"/></g>`;
+/* la tête de l'ours, rayon 50, centre en x,y ; face : ce qu'on pose dessus (repère de la tête) */
+const bhead=(x,y,face,r=0,s=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})" stroke-width="${(4/s).toFixed(1)}">
+  <circle cx="-38" cy="-40" r="16" fill="${FUR}"/><circle cx="38" cy="-40" r="16" fill="${FUR}"/><circle cx="-38" cy="-39" r="7.5" fill="#E2B98F" stroke="none"/><circle cx="38" cy="-39" r="7.5" fill="#E2B98F" stroke="none"/>
+  <circle r="50" fill="${FUR}"/><ellipse cx="-35" cy="15" rx="10" ry="6" fill="#FF9EB5" stroke="none" opacity=".85"/><ellipse cx="35" cy="15" rx="10" ry="6" fill="#FF9EB5" stroke="none" opacity=".85"/>
+  <ellipse cx="0" cy="18" rx="23" ry="17.5" fill="#F1D3B0"/><ellipse cx="0" cy="10" rx="8.5" ry="5.8" fill="${INK}" stroke="none"/>${face}</g>`;
+const manduBody=`<path d="M72 92C70 64 86 56 93 76 95 52 111 48 115 72c4-22 20-20 22 2 6-16 22-10 20 8 10-8 20 4 13 16z" fill="${DOUGH}"/><path d="M40 168C36 112 76 82 120 82s84 30 80 86c-2 28-36 36-80 36s-78-8-80-36z" fill="${DOUGH}"/><path d="M62 124c8-18 24-28 40-30" fill="none" stroke="#fff" stroke-width="7"/>`;
+const FOU_ART={
+  /* Mandu a des jambes, et il court */
+  legs:()=>`<path d="M12 84h30M6 108h26M16 132h24" fill="none" stroke-width="5"/>${drop(50,40)}${drop(30,58)}
+    ${tubeInk('M104 140L72 174L38 160',20)}${tubeInk('M138 140L178 164L170 200',20)}
+    <ellipse cx="58" cy="178" rx="16" ry="9" transform="rotate(22 58 178)" fill="${SKIN}"/><ellipse cx="163" cy="182" rx="9" ry="16" transform="rotate(8 163 182)" fill="${SKIN}"/>
+    ${tubeFill('M104 140L72 174L38 160',20,SKIN)}${tubeFill('M138 140L178 164L170 200',20,SKIN)}
+    <path d="M185 172l7-3M184 182l7-3M182 192l7-3M152 150l5-6M162 156l5-6M56 156l-3-7M66 160l-3-7M86 152l-6-5M94 144l-6-5" fill="none" stroke-width="2.5"/>
+    ${shoe(170,202,0)}${shoe(37,160,118)}
+    <g transform="translate(42 4) scale(.66)" stroke-width="6"><ellipse cx="42" cy="150" rx="11" ry="16" transform="rotate(-38 42 150)" fill="${DOUGH}"/>${manduBody}<ellipse cx="200" cy="142" rx="11" ry="16" transform="rotate(-38 200 142)" fill="${DOUGH}"/>
+      <ellipse cx="86" cy="160" rx="13" ry="7.5" fill="#FF9EB5" stroke="none" opacity=".75"/><ellipse cx="172" cy="160" rx="13" ry="7.5" fill="#FF9EB5" stroke="none" opacity=".75"/>
+      <circle cx="106" cy="142" r="8" fill="${INK}" stroke="none"/><circle cx="154" cy="142" r="8" fill="${INK}" stroke="none"/><path d="M92 122l24 8M168 122l-24 8M118 164h24" fill="none"/></g>`,
+  /* l'ours-pigeon */
+  pigeon:()=>`<path d="M64 146L16 130l8 20-12 10 50 16z" fill="#7A8392"/>
+    ${tube('M100 186v28l-13 8M100 214l3 12M100 214l13 6M136 188v26l-13 8M136 214l3 12M136 214l13 6',4,'#F08FA0')}
+    <ellipse cx="116" cy="150" rx="64" ry="44" transform="rotate(-8 116 150)" fill="#AEB6C2"/>
+    <path d="M132 124c2-22 10-38 22-46l36 30c-8 10-12 24-10 40z" fill="#AEB6C2"/>
+    <path d="M140 104c3-10 8-19 14-26l36 30c-5 6-8 13-9 20z" fill="#7FC8A9" stroke-width="3"/><path d="M134 124c1-7 3-14 6-20l41 24c-1 6-2 12-1 18z" fill="#B79CED" stroke-width="3"/>
+    <path d="M64 142q38-30 86-2-14 44-62 38-24-8-24-36z" fill="#8E97A6"/><path d="M84 166q34 6 58-18M78 152q32 2 54-14" fill="none" stroke="#4A5160" stroke-width="6"/>
+    ${bhead(172,66,`<circle cx="-21" cy="-8" r="12" fill="#fff"/><circle cx="21" cy="-8" r="12" fill="#fff"/><circle cx="-26" cy="-12" r="4.5" fill="${INK}" stroke="none"/><circle cx="25" cy="-2" r="4.5" fill="${INK}" stroke="none"/><path d="M-6 27h12" fill="none"/>`,8,.62)}
+    <path d="M196 224q0-13 14-13t14 13z" fill="#E9C98F"/><path d="M204 217l2 2M214 216l2 2" fill="none" stroke-width="2"/>`,
+  /* l'ours embrasse son biceps */
+  biceps:()=>`<path d="M60 230q-2-48 18-64h72q20 16 18 64z" fill="${FUR}"/><path d="M84 166q30 16 60 0l8 6q8 28 6 58h-90q-2-30 8-58z" fill="#fff"/>
+    ${tube('M70 184q-24 18-4 34',22,FUR)}
+    ${bhead(128,102,`<path d="M-29-8q8 8 16 0M13-8q8 8 16 0" fill="none"/>`,12)}
+    <path d="M146 121q9-2 10 3-1 3-4 3 4 1 3 5-2 4-10 2z" fill="#E5484D" stroke-width="2.5"/>
+    ${tubeInk('M160 184L212 180L200 120',26)}<circle cx="182" cy="152" r="26" fill="${FUR}"/>${tubeFill('M160 184L212 180L200 120',26,FUR)}
+    <path d="M166 146q8-16 26-12" fill="none" stroke="#D9A679" stroke-width="4"/>
+    <circle cx="200" cy="112" r="17" fill="${FUR}"/><path d="M190 108q10-7 20 0M193 116q7-4 14 0" fill="none" stroke-width="3"/>
+    ${heart(224,72,1.1)}${heart(202,44,.8)}${spark(226,150,.9)}`,
+  /* l'ours au spa */
+  spa:()=>`<path d="M44 230q-2-50 26-74h100q28 24 26 74z" fill="#FF9EB5"/><path d="M96 158l24 36 24-36z" fill="${FUR}"/><path d="M82 154l38 56 38-56 16 4-48 72h-12l-48-72z" fill="#fff"/>
+    ${bhead(120,106,`<circle cx="-21" cy="-6" r="13" fill="#9CCB6B"/><circle cx="21" cy="-6" r="13" fill="#9CCB6B"/><circle cx="-21" cy="-6" r="8" fill="#D9EEB8" stroke="none"/><circle cx="21" cy="-6" r="8" fill="#D9EEB8" stroke="none"/><path d="M-24-9l2 2M-18-4l2 2M18-9l2 2M24-4l2 2" fill="none" stroke="#9CCB6B" stroke-width="2.5"/><path d="M-8 23q8 7 16 0" fill="none" stroke-width="3"/>`)}
+    <path d="M66 82q-10-56 54-58t56 56q-54-24-110 2z" fill="#fff"/><path d="M108 30q2-22 24-18 14 8 0 22z" fill="#fff"/><path d="M84 50q32-14 68 0M76 66q42-16 90-2" fill="none" stroke="#C9D3E0" stroke-width="3"/>
+    ${tube('M178 200q32-6 30-42',22,'#FF9EB5')}
+    <path d="M216 104l10-30" fill="none" stroke-width="7"/><path d="M216 104l10-30" fill="none" stroke="#E5484D" stroke-width="3"/>
+    <path d="M192 104h36l-7 48h-22z" fill="#FFB347"/><path d="M194 116h32" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/><path d="M190 104h40" fill="none" stroke-width="5"/>
+    <circle cx="208" cy="160" r="14" fill="${FUR}"/>${spark(38,60,.9)}${spark(206,44,.7)}`,
+  /* l'ours en trottinette rose, casque intégral */
+  scoot:()=>`<path d="M8 130h30M4 156h24M12 182h26" fill="none" stroke-width="5"/>
+    <circle cx="84" cy="34" r="13" fill="${FUR}"/><circle cx="140" cy="34" r="13" fill="${FUR}"/>
+    ${tube('M184 208L170 114',7,'#FF7EB0')}${tube('M60 204H150q16 0 22-16',7,'#FF7EB0')}
+    <circle cx="62" cy="214" r="13" fill="#2E2E38"/><circle cx="62" cy="214" r="4.5" fill="#C9CED8" stroke-width="2"/><circle cx="186" cy="214" r="13" fill="#2E2E38"/><circle cx="186" cy="214" r="4.5" fill="#C9CED8" stroke-width="2"/>
+    ${tube('M100 170L96 192',20,FUR)}${tube('M124 170L130 192',20,FUR)}<ellipse cx="96" cy="196" rx="15" ry="7.5" fill="${FUR}"/><ellipse cx="133" cy="196" rx="15" ry="7.5" fill="${FUR}"/>
+    <ellipse cx="112" cy="142" rx="36" ry="40" fill="#2E2E38"/><path d="M112 112v66" fill="none" stroke="#9AA3B5" stroke-width="3" stroke-dasharray="1 6"/>
+    ${tube('M130 130L160 114',16,'#2E2E38')}${tube('M152 112h30',8,'#2E2E38')}<circle cx="162" cy="113" r="10" fill="${FUR}"/>
+    <path d="M184 114q-2 14 8 24" fill="none" stroke="#FFD166" stroke-width="4"/><path d="M185 113q8 8 20 10" fill="none" stroke="#7CC6FE" stroke-width="4"/><path d="M184 113q4 12 16 20" fill="none" stroke="#FF7EB0" stroke-width="4"/>
+    <circle cx="112" cy="70" r="44" fill="#D7262E"/><path d="M92 54q30-10 62 2l2 24q-34 10-64-2z" fill="#1F2A44"/><path d="M102 62q14-4 30-3" fill="none" stroke="#fff" stroke-width="4" opacity=".7"/>
+    <path d="M78 44q30-22 68 0" fill="none" stroke="#fff" stroke-width="5"/><path d="M134 98h14M136 105h10" fill="none" stroke-width="3"/>`,
+  /* Mandu hurle */
+  scream:()=>`<path d="M30 62L12 48M22 104H4M210 62l18-14M218 104h18M56 34l-8-20M184 34l8-20" fill="none" stroke-width="5"/>
+    <ellipse cx="34" cy="130" rx="11" ry="17" transform="rotate(-32 34 130)" fill="${DOUGH}"/><ellipse cx="206" cy="130" rx="11" ry="17" transform="rotate(32 206 130)" fill="${DOUGH}"/>${manduBody}
+    <circle cx="88" cy="118" r="19" fill="#fff"/><circle cx="152" cy="118" r="19" fill="#fff"/><circle cx="88" cy="118" r="5" fill="${INK}" stroke="none"/><circle cx="152" cy="118" r="5" fill="${INK}" stroke="none"/>
+    <path d="M70 94l14 6M170 94l-14 6" fill="none"/>
+    <path d="M98 152q22-13 44 0 6 44-22 44t-22-44z" fill="#8C1D2C"/><path d="M102 151q18-9 36 0l-1 8q-17-5-34 0z" fill="#fff" stroke-width="2.5"/>
+    <path d="M106 184q14-12 28 0-4 10-14 10t-14-10z" fill="#FF7E8E" stroke-width="2.5"/><ellipse cx="120" cy="166" rx="3.5" ry="5.5" fill="#FF7E8E" stroke="none"/>
+    ${drop(196,150)}${drop(44,160)}`,
+  /* l'ours-moto : mi-ours, mi-moto */
+  moto:()=>`<path d="M84 176q-4-48 10-66h42q14 18 10 66z" fill="#2E2E38"/>
+    <g transform="translate(14 96) scale(.71)">${ART.bike({body:'#D7262E',fork:'#8E96A8',rim:'#2E2E38',text:'',swing:true,flat:true})}</g>
+    ${tube('M92 134h46',14,'#2E2E38')}<circle cx="90" cy="132" r="10" fill="${FUR}"/><circle cx="140" cy="136" r="10" fill="${FUR}"/>
+    ${bhead(114,74,`<circle cx="-21" cy="-4" r="5.5" fill="${INK}" stroke="none"/><circle cx="21" cy="-4" r="5.5" fill="${INK}" stroke="none"/><path d="M-32-20l20 7M32-20l-20 7M-7 27h14" fill="none"/>`,0,.62)}`,
+  /* l'ours en perruque blonde, photo de profil */
+  wig:()=>`<path d="M50 118c-8-72 28-104 70-104s78 32 70 104c-2 36 10 64 16 92q-28 12-46-4l-6-56h-68l-6 56q-18 16-46 4c6-28 18-56 16-92z" fill="#F6D365"/>
+    <path d="M62 142q-4 30 2 58M178 142q4 30-2 58" fill="none" stroke="#D9A93C" stroke-width="3"/>
+    <path d="M64 230q-2-52 20-74h72q22 22 20 74z" fill="#E5484D"/>
+    ${bhead(120,112,`<path d="M-32-4a11 11 0 0 1 22 0z" fill="#B79CED"/><path d="M10-4a11 11 0 0 1 22 0z" fill="#B79CED"/><path d="M-33-6l-6-4M-28-13l-4-6M-20-15v-7M32-6l6-4M28-13l4-6M20-15v-7" fill="none" stroke-width="3"/>
+      <path d="M-12 22q6-7 12-1 6-6 12 1-12 13-24 0z" fill="#E5484D" stroke-width="2.5"/><circle cx="20" cy="30" r="2.2" fill="${INK}" stroke="none"/>`)}
+    <path d="M90 94q4-36 30-38t30 38q-12-14-26-16-6 12-18 12-8 0-16 4z" fill="#F6D365"/>
+    ${tube('M172 200L212 136',22,FUR)}<rect x="197" y="78" width="30" height="50" rx="6" transform="rotate(14 212 103)" fill="#2E2E38"/><circle cx="212" cy="92" r="4.5" fill="#9AA3B5" stroke-width="2"/>
+    <circle cx="210" cy="132" r="14" fill="${FUR}"/>${spark(184,62,.9)}${spark(232,60,.6)}`};
+ART.fou=id=>`<g filter="url(#fouCut)" stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${FOU_ART[id]()}</g>`;

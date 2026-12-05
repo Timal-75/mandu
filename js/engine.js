@@ -77,24 +77,24 @@ function collect(id,at,line){ if(S.got[id]) return false; S.got[id]=1; save(); c
   say(all?T()[w?'allw':'allc']:line||(w?T().found:pick(CAN[S.lang]))); hearts(all?10:3); return true; }
 let boatTaps=0; const bearGift=at=>!S.got.w6&&++boatTaps>=3&&collect('w6',at,WATCH_GIFT[S.lang]);   // la sixième montre : il faut insister auprès de l'ours, sur sa barque
 /* le carnet : tout ce qu'elle a déjà découvert. S.seen garde un identifiant par découverte, la première lettre dit la famille :
-   j blague, g secret du décor, s forme de fumée, f prise à la pêche, t mélodie, b journée nulle, d vœu, p lieu, x exploit. */
-const TALLY=[['joke','j',()=>JOKES.fr.length+AJAE.length],['gag','g',()=>Object.keys(GAGS).length],['shape','s',()=>CHICHA.shape.length],['fish','f',()=>CATCH.length],['tune','t',()=>TUNES.length],['bad','b',()=>BAD_TEXT.length],
+   j blague, g secret du décor, s forme de fumée, f prise à la pêche, k sticker de fou, t mélodie, b journée nulle, d vœu, p lieu, x exploit. */
+const TALLY=[['joke','j',()=>JOKES.fr.length+AJAE.length],['gag','g',()=>Object.keys(GAGS).length],['shape','s',()=>CHICHA.shape.length],['fish','f',()=>CATCH.length],['fou','k',()=>FOU.length],['tune','t',()=>TUNES.length],['bad','b',()=>BAD_TEXT.length],
   ['wish','d',()=>DREAMS.fr.length],['place','p',()=>Object.keys(SCENES).length],['extra','x',()=>6]];
 const tally=()=>{ const n=k=>Object.keys(S.seen).filter(id=>id[0]===k).length; return [...TALLY.map(([c,k,max])=>[c,Math.min(n(k),max()),max()]),['look',unlocked(),UNLOCK.length],['ride',(S.pani?1:0)+(S.lambo?1:0),2]]; };
 const total=()=>{ const t=tally(); return [t.reduce((a,c)=>a+c[1],0)+count('w')+count('c'),t.reduce((a,c)=>a+c[2],0)+WATCHES+CANS]; };
 function seen(id){ if(S.seen[id]) return false; S.seen[id]=1; save(); const [a,b]=total(); if(a%10===0) news(NEWS.tally(a,b)); return true; }   // toutes les dix découvertes, l'ours a des nouvelles (si elle l'a voulu)
 function showBag(){ const u=T(), [a,b]=total(), row=(k,n,draw,vb)=>`<div class="shelf">${Array.from({length:n},(_,i)=>{ const id=k+(i+1), art=`<svg viewBox="${vb}">${draw(i)}</svg>`; return S.got[id]?art:`<button type="button" class="ghost" data-hint="${id}">${art}</button>`; }).join('')}</div>`;
   openSheet(`<h2>${u.tally} · ${a}/${b}</h2><div class="bar"><i style="width:${a/b*100}%"></i></div><p class="tally">${tally().map(([c,x,y])=>`<span${x>=y?' class="full"':''}>${u.cat[c]} <b>${x}/${y}</b></span>`).join('')}</p>`
-    +`<h2>${u.watches} · ${count('w')}/${WATCHES}</h2>${row('w',WATCHES,ART.watch,'0 0 40 60')}<h2>${u.cans} · ${count('c')}/${CANS}</h2>${row('c',CANS,ART.can,'-4 -1 28 36')}<p class="note">${u.missing}</p>`
+    +`<h2>${u.watches} · ${count('w')}/${WATCHES}</h2>${row('w',WATCHES,ART.watch,'0 0 40 60')}<h2>${u.cans} · ${count('c')}/${CANS}</h2>${row('c',CANS,ART.can,'-4 -1 28 36')}<p class="note">${u.missing}</p><h2>${u.cat.fou} · ${FOU.filter((f,i)=>S.seen['k'+i]).length}/${FOU.length}</h2><div class="shelf stk">${FOU.map((f,i)=>{ const art=`<svg viewBox="0 0 240 240">${ART.fou(f.id)}</svg>`; return S.seen['k'+i]?`<button type="button" data-fou="${i}" aria-label="${f[S.lang]}">${art}</button>`:`<span class="ghost">${art}</span>`; }).join('')}</div><p class="note">${u.fouNote}</p>`
     +`<label class="tick"><input type="checkbox" id="followTick"${S.follow?' checked':''}><span>${u.followTick}</span></label><button type="button" class="x" data-x>${u.ok}</button>`); }
 
 /* ----- prévenir l'ours : par le relais s'il existe (RELAY), sinon ntfy.sh en direct. Renvoie la réponse de Mandu quand le relais en donne une. ----- */
-async function tellBear(message,priority,own){ let res;
-  if(RELAY){ res=await fetch(RELAY,{method:'POST',body:JSON.stringify({message,priority,own:own||'',lang:S.lang,nick:pick(NICKS)}),signal:AbortSignal.timeout?AbortSignal.timeout(20000):undefined}); if(!res.ok) throw 0; return (await res.json()).reply||''; }   // sans en-tête : pas d'aller-retour de contrôle en plus
-  res=await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:TOPIC,title:'Mandu',message,tags:['bear'],priority})}); if(!res.ok) throw 0; return ''; }
+async function tellBear(message,priority,own,img){ let res;
+  if(RELAY){ res=await fetch(RELAY,{method:'POST',body:JSON.stringify({message,priority,own:own||'',img:img||'',lang:S.lang,nick:pick(NICKS)}),signal:AbortSignal.timeout?AbortSignal.timeout(20000):undefined}); if(!res.ok) throw 0; return (await res.json()).reply||''; }   // sans en-tête : pas d'aller-retour de contrôle en plus
+  res=await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:TOPIC,title:'Mandu',message,tags:['bear'],priority,...(img?{attach:img,click:img}:{})})}); if(!res.ok) throw 0; return ''; }
 function plane(x,y){ const pl=document.createElement('div'); pl.className='plane'; pl.style.cssText=`left:${x}px;top:${y}px`; pl.innerHTML='<svg width="52" height="52"><use href="#i-plane"/></svg>'; fx.append(pl); setTimeout(()=>pl.remove(),1700); }
 /* un envoi qu'elle demande (une chanson, une commande) : l'avion part, Mandu confirme */
-async function sendBear(message,ok){ plane(innerWidth/2,innerHeight*.62); try{ await tellBear(message,4); say(ok); chord(); burst('heart',5); return true; }catch(e){ say(T().fail); return false; } }
+async function sendBear(message,ok,img){ plane(innerWidth/2,innerHeight*.62); try{ await tellBear(message,4,'',img); say(ok); chord(); burst('heart',5); return true; }catch(e){ say(T().fail); return false; } }
 /* une étape du jeu : l'ours ne la reçoit que si elle l'a voulu (S.follow). Tant qu'elle n'a rien dit, Mandu pose la question, une fois par visite,
    après la première étape ; la case reste dans la collection. always : ce qui part de l'écran principal (journée nulle, câlin record), sans question.
    Chaque envoi s'affiche à l'écran : rien ne part en cachette. */
@@ -108,12 +108,18 @@ function news(message,priority,always){
 function showSongs(){ const u=T(); blip(7);
   openSheet(`<h2>${u.listen}</h2><div class="songs">${SONGS.map(s=>`<a class="song" href="${s.u}" target="_blank" rel="noopener noreferrer"><svg><use href="#i-note"/></svg><span><b>${s.t}</b><small>${s.a}</small></span></a>`).join('')}</div><p class="note">${u.tube}</p><div class="own col"><textarea id="songMsg" rows="1" maxlength="200" placeholder="${u.songOwn}"></textarea><button type="button" class="btn" data-song>${u.share}</button></div><button type="button" class="x" data-x>${u.ok}</button>`); }
 
+/* un sticker de fou, en grand, avec de quoi l'envoyer à l'ours : son image part avec le message (stickers/<id>.png) */
+function showFou(i){ const f=FOU[i], u=T(); blip(9);
+  openSheet(`<svg class="fou" viewBox="0 0 240 240" role="img" aria-label="${f[S.lang]}">${ART.fou(f.id)}</svg><h2>${f[S.lang]}</h2><button type="button" class="more" data-fsend="${i}">${u.share}</button><button type="button" class="x" data-x>${u.fouKeep}</button>`); }
+
 /* feuille du bas : choix, mot du jour, collection, journal */
 const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');   // un texte qu'elle a écrit : affiché tel quel, jamais interprété
 function openSheet(html){ sheet.innerHTML=html; sheet.hidden=false; }
 sheet.addEventListener('change',e=>{ if(e.target.id==='followTick'){ S.follow=e.target.checked; save(); } });
 sheet.addEventListener('click',e=>{ if(e.target.closest('[data-x]')) sheet.hidden=true;
   const fo=e.target.dataset.follow; if(fo!==undefined){ S.follow=fo==='1'; save(); sheet.hidden=true; say(T()[S.follow?'followOk':'followKo']); if(S.follow&&pending) news(pending); pending=null; return; }
+  const fou=e.target.closest('[data-fou]'); if(fou) return showFou(+fou.dataset.fou);
+  const fs=e.target.closest('[data-fsend]'); if(fs){ const f=FOU[+fs.dataset.fsend]; sheet.hidden=true; return sendBear(NEWS.fou(f.t,f.fr),T().fouSent,new URL('stickers/'+f.id+'.png',location.href).href); }
   if(e.target.closest('[data-song]')){ const f=$('#songMsg'), t=f.value.trim(); if(!t) return f.focus(); sheet.hidden=true; return sendBear(NEWS.song(t),T().songSent); }
   const h=e.target.closest('[data-hint]'); if(h){ $$('.sel',sheet).forEach(b=>b.classList.remove('sel')); h.classList.add('sel'); $('.note',sheet).textContent=HINTS[h.dataset.hint][S.lang]; blip(); } });   // case vide de la collection : Mandu dit où chercher
 if(window.visualViewport) visualViewport.addEventListener('resize',()=>{ sheet.style.bottom=Math.max(0,innerHeight-visualViewport.height-visualViewport.offsetTop)+'px'; });   // le clavier du téléphone ne cache pas la feuille

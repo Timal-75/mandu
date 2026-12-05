@@ -409,3 +409,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .catch figure{margin:0;display:grid;justify-items:center;gap:.1rem}
 .catch figcaption{font-size:.8rem;font-weight:600;line-height:1.1;text-align:center}
 @media (prefers-reduced-motion:reduce){#fFloat,.cta.hot{animation:none}}
+/* ----- stickers de fou ----- */
+#sheet .fou{display:block;width:min(100%,15rem,36vh);margin:0 auto;background:#D6ECFA;border-radius:26px;animation:slap .45s cubic-bezier(.3,1.4,.5,1)}   /* le fond bleu fait ressortir le bord blanc du sticker */
+#sheet .fou+h2{text-wrap:balance}
+@keyframes slap{from{transform:scale(.2) rotate(-24deg);opacity:0}}
+.shelf.stk{grid-template-columns:repeat(4,1fr)}
+.shelf.stk svg{height:4.4rem}
+#sheet .shelf.stk button{padding:0;background:none;border:0;box-shadow:none}
