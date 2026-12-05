@@ -391,3 +391,21 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mpick{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem}
 .mpick button{display:grid;gap:.1rem;padding:.35rem .2rem .3rem;background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:0 3px 0 var(--ink);font-weight:600;font-size:.8rem}
 .mpick button:active{transform:translateY(3px);box-shadow:none}
+/* ----- l'île de l'ours : la pêche. data-st sur la scène : idle, wait, bite, show ----- */
+#s-island{background:linear-gradient(var(--sky1),var(--sky2) 58%)}
+.spot{cursor:pointer}
+#fFloat,#fBang{transform-box:fill-box;transform-origin:center}
+#fFloat{animation:bob 2.4s ease-in-out infinite}
+#fBang,#fLine2,[data-st=idle] #fFloatG,[data-st=idle] #fLine,[data-st=show] #fFloatG,[data-st=show] #fLine,[data-st=wait] #fLine0,[data-st=bite] #fLine0,[data-st=show] #fLine0{display:none}
+[data-st=show] #fLine2{display:block}
+[data-st=bite] #fBang{display:block;animation:pop .3s cubic-bezier(.3,1.6,.5,1)}
+[data-st=bite] #fFloat{animation:dip .28s ease-in-out infinite alternate}
+@keyframes dip{from{transform:translateY(4px)}to{transform:translateY(10px)}}
+#fCatch>g{animation:haul .55s cubic-bezier(.3,1.5,.5,1)}
+@keyframes haul{from{transform:translateY(80px);opacity:0}}
+.cta.hot{background:#E5484D;color:#fff;animation:hot .5s ease-in-out infinite alternate}
+@keyframes hot{to{box-shadow:0 5px 0 var(--ink),0 0 0 8px rgba(229,72,77,.3)}}
+.shelf.catch{grid-template-columns:repeat(3,1fr);gap:.5rem .3rem}
+.catch figure{margin:0;display:grid;justify-items:center;gap:.1rem}
+.catch figcaption{font-size:.8rem;font-weight:600;line-height:1.1;text-align:center}
+@media (prefers-reduced-motion:reduce){#fFloat,.cta.hot{animation:none}}

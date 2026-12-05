@@ -77,9 +77,9 @@ function collect(id,at,line){ if(S.got[id]) return false; S.got[id]=1; save(); c
   say(all?T()[w?'allw':'allc']:line||(w?T().found:pick(CAN[S.lang]))); hearts(all?10:3); return true; }
 let boatTaps=0; const bearGift=at=>!S.got.w6&&++boatTaps>=3&&collect('w6',at,WATCH_GIFT[S.lang]);   // la sixième montre : il faut insister auprès de l'ours, sur sa barque
 /* le carnet : tout ce qu'elle a déjà découvert. S.seen garde un identifiant par découverte, la première lettre dit la famille :
-   j blague, g secret du décor, s forme de fumée, t mélodie, b journée nulle, d vœu, p lieu, x exploit. */
-const TALLY=[['joke','j',()=>JOKES.fr.length+AJAE.length],['gag','g',()=>Object.keys(GAGS).length],['shape','s',()=>CHICHA.shape.length],['tune','t',()=>TUNES.length],['bad','b',()=>BAD_TEXT.length],
-  ['wish','d',()=>DREAMS.fr.length],['place','p',()=>Object.keys(SCENES).length],['extra','x',()=>5]];
+   j blague, g secret du décor, s forme de fumée, f prise à la pêche, t mélodie, b journée nulle, d vœu, p lieu, x exploit. */
+const TALLY=[['joke','j',()=>JOKES.fr.length+AJAE.length],['gag','g',()=>Object.keys(GAGS).length],['shape','s',()=>CHICHA.shape.length],['fish','f',()=>CATCH.length],['tune','t',()=>TUNES.length],['bad','b',()=>BAD_TEXT.length],
+  ['wish','d',()=>DREAMS.fr.length],['place','p',()=>Object.keys(SCENES).length],['extra','x',()=>6]];
 const tally=()=>{ const n=k=>Object.keys(S.seen).filter(id=>id[0]===k).length; return [...TALLY.map(([c,k,max])=>[c,Math.min(n(k),max()),max()]),['look',unlocked(),UNLOCK.length],['ride',(S.pani?1:0)+(S.lambo?1:0),2]]; };
 const total=()=>{ const t=tally(); return [t.reduce((a,c)=>a+c[1],0)+count('w')+count('c'),t.reduce((a,c)=>a+c[2],0)+WATCHES+CANS]; };
 function seen(id){ if(S.seen[id]) return false; S.seen[id]=1; save(); const [a,b]=total(); if(a%10===0) news(NEWS.tally(a,b)); return true; }   // toutes les dix découvertes, l'ours a des nouvelles (si elle l'a voulu)

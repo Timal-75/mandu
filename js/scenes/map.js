@@ -2,7 +2,7 @@
 SCENES.map=(()=>{
   /* x,y : là où Mandu se pose. open : le lieu existe déjà. dream : numéro de la phrase de DREAMS dite devant un lieu pas encore ouvert. */
   const P={hill:{x:112,y:368,open:1},garage:{x:274,y:452,open:1},gym:{x:152,y:542,open:1},
-    island:{x:150,y:304},light:{x:316,y:304},school:{x:300,y:602,dream:3},chicha:{x:84,y:602,open:1},airport:{x:250,y:766,dream:4},korea:{x:104,y:740,dream:4},paris:{x:318,y:704,open:1}};
+    island:{x:150,y:304,open:1},light:{x:316,y:304},school:{x:300,y:602,dream:3},chicha:{x:84,y:602,open:1},airport:{x:250,y:766,dream:4},korea:{x:104,y:740,dream:4},paris:{x:318,y:704,open:1}};
   let root, tok, at='hill', moving=false;
 
   const tree=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s||1})"><rect x="-2" y="0" width="4" height="7" fill="#8D5A3B" stroke="${INK}" stroke-width="1.5"/><circle cy="-6" r="10" fill="var(--tree)" stroke="${INK}" stroke-width="2.5"/><path d="M-5-9q3-4 7-3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".45"/></g>`;
@@ -38,7 +38,7 @@ SCENES.map=(()=>{
     <path d="M113 140q2-2 4-1M161 140q2-2 4-1" fill="none" stroke="#fff" stroke-width="1.500" stroke-linecap="round" opacity=".7"/>
     ${tree(110,122,.8)}${tree(140,114,.9)}${tree(170,122,.8)}${pine(92,170,.6)}${pine(190,172,.6)}
     <circle cx="140" cy="160" r="78" fill="transparent"/>
-    ${label('island',140,246)}${lock(160,202)}
+    ${label('island',140,246)}
   </g>
 
   <!-- le phare -->
