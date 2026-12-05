@@ -92,6 +92,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 #sheet .song:active{transform:translateY(3px);box-shadow:none}
 .songs{display:grid;gap:.55rem;max-height:36vh;overflow:auto;padding:0 .2rem 4px 0;overscroll-behavior:contain}
 .own.col{grid-template-columns:1fr}
+.own.tri{grid-template-columns:1fr auto auto}
+/* message vocal : le bouton micro, rouge pendant l'enregistrement, puis l'écoute et l'envoi */
+.voice{display:grid;gap:.5rem}
+#sheet .mic{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%}
+#sheet .mic.sq{width:auto;padding:.55rem .7rem}
+.mic svg{width:1.4rem;height:1.4rem;flex:none}
+#sheet .mic.on{background:var(--red);color:#fff;animation:recp 1.2s ease-in-out infinite}
+@keyframes recp{50%{opacity:.75}}
+.voice audio{width:100%;height:2.6rem}
+.duo{display:grid;grid-template-columns:auto 1fr;gap:.5rem}
+@media (prefers-reduced-motion:reduce){#sheet .mic.on{animation:none}}
 /* journal : la liste des pages, une page ouverte */
 .pages{max-height:26vh}
 #diaryMsg{min-height:5.5rem}
@@ -240,16 +251,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* boutons du bas */
 #dock{width:100%;display:flex;justify-content:space-between;gap:.3rem;margin-top:.7rem;z-index:3;flex:none}
-.act{flex:1;display:flex;flex-direction:column;align-items:center;gap:.3rem;padding:0;background:none;border:0;font-weight:600;font-size:.74rem;line-height:1.05;text-align:center}
-.act i{display:grid;place-items:center;width:3.6rem;height:3.6rem;background:var(--paper);border:3px solid var(--ink);border-radius:50%;box-shadow:0 4px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.act{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:.3rem;padding:0;background:none;border:0;font-weight:600;font-size:.74rem;line-height:1.05;text-align:center}
+.act i{display:grid;place-items:center;width:min(3.6rem,13.4vw);height:min(3.6rem,13.4vw);background:var(--paper);border:3px solid var(--ink);border-radius:50%;box-shadow:0 4px 0 var(--ink);transition:transform .08s,box-shadow .08s}
 .act:active i{transform:translateY(4px);box-shadow:none}
 .act svg{width:1.9rem;height:1.9rem}
 .act span{background:var(--paper);padding:.1rem .45rem;border-radius:99px}
+@media (max-width:420px){.act{font-size:.68rem}.act span{padding:.1rem .28rem}}   /* six boutons sur un téléphone : étiquettes un peu plus serrées */
 #bPing i{background:var(--red)}
 #bHug{touch-action:none;-webkit-touch-callout:none}
 #bHug.on i{background:var(--blush);transform:translateY(4px);box-shadow:none}
 @media (max-height:700px){#cloud{width:150px;margin-left:-75px}#sheet{gap:.4rem;padding:.8rem}#sheet h2{font-size:1.3rem}.shelf svg{height:2.5rem}}
-@media (max-height:620px){#say{font-size:1.3rem}.act i{width:3.1rem;height:3.1rem}}
+@media (max-height:620px){#say{font-size:1.3rem}.act i{width:min(3.1rem,13.4vw);height:min(3.1rem,13.4vw)}}
 @media (prefers-reduced-motion:reduce){#boat,.boatIn,.cl,#beam,#owl,.wing,#m,#eyesOpen,#rain,#zzz,.wx,.snowfall,.twk,.nt,.wisp{animation:none}.p{animation-duration:.01s}}
 
 /* =====================================================================

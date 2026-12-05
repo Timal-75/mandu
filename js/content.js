@@ -362,7 +362,7 @@ const NEWS={bad:x=>`Journée nulle. ${x}.`,song:x=>`Elle te fait écouter : « $
  plateau:(n,m)=>`Plateau validé (${n}/${m})`,pani:'Elle a débloqué la Panigale',lambo:'Elle a débloqué la Lamborghini',gym:'Séance à la salle terminée. Puis McDo.',paris:'Elle a allumé tout Paris',fish:(x,n,m)=>`Sur ton île, elle a pêché : ${x} (${n}/${m})`,fishAll:'Elle a tout pêché sur ton île, même le poisson doré',fou:(t,c)=>`Elle t’envoie un sticker : ${t}. « ${c} »`,tally:(a,b)=>`Son carnet : ${a} découvertes sur ${b}`,diary:x=>`Une page de son journal, pour toi : « ${x} »`};
 /* sa phrase à elle, une blague entre eux : telle quelle, en tête de « Appeler mon ours » */
 const SAVE_ME='오빠아아 !!! Save me !!!! 곰 !!! 채리이!!!';
-const PING_TEXT=['Elle a besoin d’un câlin','Elle veut que tu l’appelles','Tu lui manques','Elle a besoin de toi maintenant','Elle a un problème','Elle a besoin d’une Red Bull',`Elle crie : « ${SAVE_ME} »`];
+const PING_TEXT=['Elle a besoin d’un câlin','Elle veut que tu l’appelles','Tu lui manques','Elle a besoin de toi maintenant','Elle a un problème','Elle a besoin d’une Red Bull',`Elle crie : « ${SAVE_ME} »`,'Elle pense trop, là. Elle voulait que tu le saches.'];   // 7 : le bouton « Je pense trop »
 
 /* ----- quand elle écrit son propre message à l'ours : Mandu cherche un mot connu et répond en conséquence.
    Ce n'est pas une IA, juste des mots-clés. Avec le relais (RELAY), c'est l'IA qui répond et ces phrases servent de secours.
@@ -391,9 +391,10 @@ const UI={
    hug:'Garde le doigt appuyé. Plus tu restes, plus le câlin dure.',
    bad:'Dis-moi ce qui ne va pas. Je m’occupe de toi, et ton ours est prévenu.',
    fun:['Rire et musique','Des blagues, des stickers de fou, des chansons.'],
-   ping:'Un mot, et ton ours reçoit une vraie notification sur son téléphone.',
+   ping:'Un mot ou un vocal, et ton ours reçoit une vraie notification sur son téléphone.',
+   think:'Quand ta tête tourne trop : dis-le à ton ours, parle-lui, ou écris-le dans ton journal.',
    top:['Tout en haut','Tes cœurs, vos jours ensemble, la langue et le son.'],
-   more:['Et le reste','La carte t’emmène ailleurs. Ton journal reste sur ton téléphone. Et chaque jour, un mot pour toi.']},tourAgain:'Revoir le tuto',photoNext:'La suivante',
+   more:['Et le reste','La carte t’emmène ailleurs. Ton journal reste sur ton téléphone. Et chaque jour, un mot pour toi.']},tourAgain:'Revoir le tuto',think:'Je pense trop',thinkT:'Ta tête tourne trop ?',thinkAsk:'On la vide un peu. Choisis comment.',thinkTell:'Le dire à mon ours',thinkTalk:'Lui en parler',thinkDiary:'L’écrire dans mon journal',thinkNote:'Les deux premiers préviennent ton ours. Ton journal reste sur ton téléphone.',thinkPh:'Écris ce qui tourne dans ta tête…',thinkSent:'C’est dit. Ton ours est là, {n}.',voice:'Message vocal',voiceStop:'Arrêter',voiceSend:'Envoyer le vocal',voiceRedo:'Refaire',voiceSent:'Ton vocal est parti. Ton ours est prévenu.',voiceNo:'Je n’ai pas accès au micro. Autorise-le, puis réessaie.',photoNext:'La suivante',
    hug:'Câlin',rain:'Journée nulle',lol:'Fais-moi rire',song:'Chanson',ping:'Appeler mon ours',ask:'Qu’est-ce que je dis à ton ours ?',
    why:['J’ai besoin d’un câlin','Appelle-moi','Tu me manques','Viens vite','J’ai un problème','J’ai besoin d’une Red Bull'],x:'Annuler',ok:'Fermer',sending:'J’envoie à ton ours…',sent:'C’est parti. Ton ours est prévenu.',fail:'Ça n’est pas parti. Réessaie dans un instant.',wait:'Ton ours vient d’être prévenu. Laisse-lui une minute.',look:'Mandu a un nouveau look !',hearts:'cœurs donnés à Mandu',days:'jours',
    d:[n=>`${n} jours ensemble.`,(n,d)=>`Nos ${n} jours, dans ${d} jours.`,d=>`L’anniversaire de ton ours, dans ${d} jours.`,d=>`Ton anniversaire, dans ${d} jours.`],
@@ -423,9 +424,10 @@ const UI={
    hug:'Houd je vinger erop. Hoe langer je blijft, hoe langer de knuffel.',
    bad:'Vertel me wat er mis is. Ik zorg voor je, en je beer krijgt een seintje.',
    fun:['Lachen en muziek','Grappen, gekke stickers en liedjes.'],
-   ping:'Eén woord, en je beer krijgt een echte melding op zijn telefoon.',
+   ping:'Eén woord of een spraakbericht, en je beer krijgt een echte melding op zijn telefoon.',
+   think:'Als je hoofd te veel maalt: zeg het tegen je beer, praat met hem, of schrijf het in je dagboek.',
    top:['Helemaal bovenaan','Je hartjes, jullie dagen samen, de taal en het geluid.'],
-   more:['En de rest','De kaart neemt je mee naar andere plekken. Je dagboek blijft op je telefoon. En elke dag een woord voor jou.']},tourAgain:'Uitleg opnieuw bekijken',photoNext:'Volgende',
+   more:['En de rest','De kaart neemt je mee naar andere plekken. Je dagboek blijft op je telefoon. En elke dag een woord voor jou.']},tourAgain:'Uitleg opnieuw bekijken',think:'Ik pieker',thinkT:'Maalt je hoofd te veel?',thinkAsk:'We maken het even leeg. Kies hoe.',thinkTell:'Zeg het tegen mijn beer',thinkTalk:'Er met hem over praten',thinkDiary:'In mijn dagboek schrijven',thinkNote:'Bij de eerste twee krijgt je beer een bericht. Je dagboek blijft op je telefoon.',thinkPh:'Schrijf wat er in je hoofd rondgaat…',thinkSent:'Gezegd. Je beer is er, {n}.',voice:'Spraakbericht',voiceStop:'Stop',voiceSend:'Stuur spraakbericht',voiceRedo:'Opnieuw',voiceSent:'Je spraakbericht is verstuurd. Je beer weet het.',voiceNo:'Ik mag de microfoon niet gebruiken. Sta het toe en probeer opnieuw.',photoNext:'Volgende',
    hug:'Knuffel',rain:'Rotdag',lol:'Laat me lachen',song:'Liedje',ping:'Roep mijn beer',ask:'Wat zeg ik tegen je beer?',
    why:['Ik wil een knuffel','Bel me','Ik mis je','Kom snel','Ik heb een probleem','Ik heb een Red Bull nodig'],x:'Annuleren',ok:'Sluiten',sending:'Ik stuur het naar je beer…',sent:'Verstuurd. Je beer weet het.',fail:'Niet gelukt. Probeer het zo nog eens.',wait:'Je beer weet het net. Geef hem een minuutje.',look:'Mandu heeft een nieuwe look!',hearts:'hartjes voor Mandu',days:'dagen',
    d:[n=>`${n} dagen samen.`,(n,d)=>`Onze ${n} dagen, over ${d} dagen.`,d=>`Je beer is jarig over ${d} dagen.`,d=>`Jij bent jarig over ${d} dagen.`],
@@ -455,9 +457,10 @@ const UI={
    hug:'Keep your finger down. The longer you stay, the longer the hug.',
    bad:'Tell me what’s wrong. I look after you, and your bear is told.',
    fun:['Laughs and music','Jokes, unhinged stickers, and songs.'],
-   ping:'One word, and your bear gets a real notification on his phone.',
+   ping:'One word or a voice message, and your bear gets a real notification on his phone.',
+   think:'When your head spins too much: tell your bear, talk to him, or write it in your diary.',
    top:['At the very top','Your hearts, your days together, the language and the sound.'],
-   more:['And the rest','The map takes you elsewhere. Your diary stays on your phone. And every day, a note for you.']},tourAgain:'Replay the tour',photoNext:'Next one',
+   more:['And the rest','The map takes you elsewhere. Your diary stays on your phone. And every day, a note for you.']},tourAgain:'Replay the tour',think:'Over­thinking',thinkT:'Head spinning too much?',thinkAsk:'Let’s empty it a little. Pick how.',thinkTell:'Tell my bear',thinkTalk:'Talk to him about it',thinkDiary:'Write it in my diary',thinkNote:'The first two let your bear know. Your diary stays on your phone.',thinkPh:'Write what’s going round in your head…',thinkSent:'Said. Your bear is here, {n}.',voice:'Voice message',voiceStop:'Stop',voiceSend:'Send voice message',voiceRedo:'Redo',voiceSent:'Your voice message is on its way. Your bear knows.',voiceNo:'I can’t use the microphone. Allow it, then try again.',photoNext:'Next one',
    hug:'Hug',rain:'Bad day',lol:'Make me laugh',song:'Song',ping:'Call my bear',ask:'What do I tell your bear?',
    why:['I need a hug','Call me','I miss you','Come quick','I have a problem','I need a Red Bull'],x:'Cancel',ok:'Close',sending:'Sending it to your bear…',sent:'Sent. Your bear knows.',fail:'It didn’t go through. Try again in a moment.',wait:'Your bear was just told. Give him a minute.',look:'Mandu has a new look!',hearts:'hearts given to Mandu',days:'days',
    d:[n=>`${n} days together.`,(n,d)=>`Our ${n} days, in ${d} days.`,d=>`Your bear’s birthday, in ${d} days.`,d=>`Your birthday, in ${d} days.`],
@@ -487,9 +490,10 @@ const UI={
    hug:'Parmağını basılı tut. Ne kadar kalırsan sarılma o kadar uzun sürer.',
    bad:'Neyin ters gittiğini söyle. Ben seninle ilgilenirim, ayıcığına da haber gider.',
    fun:['Kahkaha ve müzik','Şakalar, çılgın stickerlar ve şarkılar.'],
-   ping:'Tek bir söz, ayıcığının telefonuna gerçek bir bildirim gider.',
+   ping:'Tek bir söz ya da sesli mesaj, ayıcığının telefonuna gerçek bir bildirim gider.',
+   think:'Kafan çok dolduğunda: ayıcığına söyle, onunla konuş ya da günlüğüne yaz.',
    top:['En üstte','Kalplerin, birlikte geçen günleriniz, dil ve ses.'],
-   more:['Ve gerisi','Harita seni başka yerlere götürür. Günlüğün telefonunda kalır. Ve her gün sana bir not.']},tourAgain:'Turu tekrar izle',photoNext:'Sonraki',
+   more:['Ve gerisi','Harita seni başka yerlere götürür. Günlüğün telefonunda kalır. Ve her gün sana bir not.']},tourAgain:'Turu tekrar izle',think:'Kafam dolu',thinkT:'Kafan çok mu dolu?',thinkAsk:'Biraz boşaltalım. Nasıl istersen.',thinkTell:'Ayıcığıma söyle',thinkTalk:'Onunla konuş',thinkDiary:'Günlüğüme yaz',thinkNote:'İlk ikisi ayıcığına haber verir. Günlüğün telefonunda kalır.',thinkPh:'Kafanda dönenleri yaz…',thinkSent:'Söylendi. Ayıcığın burada, {n}.',voice:'Sesli mesaj',voiceStop:'Durdur',voiceSend:'Sesli mesajı gönder',voiceRedo:'Yeniden',voiceSent:'Sesli mesajın gitti. Ayıcığın haberdar.',voiceNo:'Mikrofona erişemiyorum. İzin ver, sonra tekrar dene.',photoNext:'Sonraki',
    hug:'Sarıl',rain:'Kötü gün',lol:'Güldür beni',song:'Şarkı',ping:'Ayıcığımı çağır',ask:'Ayıcığına ne diyeyim?',
    why:['Sarılmak istiyorum','Beni ara','Seni özledim','Çabuk gel','Bir sorunum var','Bir Red Bull lazım'],x:'Vazgeç',ok:'Kapat',sending:'Ayıcığına gönderiyorum…',sent:'Gönderildi. Ayıcığın haberdar.',fail:'Gönderilemedi. Biraz sonra tekrar dene.',wait:'Ayıcığına az önce haber verildi. Bir dakika bekle.',look:'Mandu’nun yeni bir görünüşü var!',hearts:'kalp Mandu’ya verildi',days:'gün',
    d:[n=>`${n} gündür birlikteyiz.`,(n,d)=>`${n}. günümüze ${d} gün kaldı.`,d=>`Ayıcığının doğum gününe ${d} gün kaldı.`,d=>`Doğum gününe ${d} gün kaldı.`],

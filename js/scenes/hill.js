@@ -1,10 +1,11 @@
 /* ===== la colline de Mandu : la maison. Câlin, journée nulle, fais-moi rire, chanson, appeler mon ours. ===== */
 SCENES.hill=(()=>{
-  let root, stage, pet, first=true, taps=0, lastPing=0, hugT=0, hugTick=0, bad=RAIN.fr, shooN=0, shooMax=3;
+  let root, stage, pet, first=true, taps=0, lastPing=0, hugT=0, hugTick=0, bad=RAIN.fr, shooN=0, shooMax=3, rec=null, clip=null, recT=0, recTick=0, voicePre='';
+  const recStop=()=>{ clearInterval(recTick); if(rec&&rec.state!=='inactive') rec.stop(); };
   const petXY=()=>{const r=pet.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height*.5]};
   const react=(cls,ms)=>flash(pet,cls,ms);
   /* une seule scène à la fois : tout ce qui était en cours s'arrête. Le nuage reprend sa taille, sauf quand il s'en va (clear). */
-  const mood=name=>{ sc++; stopSong(); hugOff(); pet.className=''; delete stage.dataset.kind; if(name!=='clear'){ $('#cloud').style.scale=''; $('#rain').style.opacity=''; }
+  const mood=name=>{ sc++; stopSong(); hugOff(); recStop(); pet.className=''; delete stage.dataset.kind; if(name!=='clear'){ $('#cloud').style.scale=''; $('#rain').style.opacity=''; }
     if(name)stage.dataset.mood=name; else delete stage.dataset.mood; };
 
   const PIC=typeof PHOTOS!=='undefined'&&PHOTOS[0];   // leur photo, posée contre le panier (rien si un ancien fichier reste en cache)
@@ -48,6 +49,7 @@ SCENES.hill=(()=>{
   <nav id="dock">
     <button class="act" id="bHug" type="button"><i><svg><use href="#i-heart"/></svg></i><span data-t="hug"></span></button>
     <button class="act" id="bRain" type="button"><i><svg><use href="#i-cloud"/></svg></i><span data-t="rain"></span></button>
+    <button class="act" id="bThink" type="button"><i><svg><use href="#i-think"/></svg></i><span data-t="think"></span></button>
     <button class="act" id="bLol" type="button"><i><svg><use href="#i-laugh"/></svg></i><span data-t="lol"></span></button>
     <button class="act" id="bSong" type="button"><i><svg><use href="#i-note"/></svg></i><span data-t="song"></span></button>
     <button class="act" id="bPing" type="button"><i><svg><use href="#i-plane"/></svg></i><span data-t="ping"></span></button>
@@ -117,15 +119,40 @@ SCENES.hill=(()=>{
   function delPage(b){ if(!b.dataset.sure){ b.dataset.sure=1; b.textContent=T().diarySure; return; } S.diary.splice(+b.dataset.ddel,1); save(); showDiary(); }   // deux appuis pour supprimer
   /* prévenir l'ours : notification envoyée par ntfy.sh */
   const askPing=()=>{ const u=T(); openSheet(`<h2>${u.ask}</h2><button type="button" class="more" data-why="6">${SAVE_ME}</button>`+u.why.map((w,i)=>`<button type="button" data-why="${i}">${w}</button>`).join('')
-    +(OWN_MESSAGE?`<div class="own"><textarea id="ownMsg" rows="2" maxlength="240" placeholder="${u.own}"></textarea><button type="button" class="btn" data-own>${u.send}</button></div>`:'')+`<button type="button" class="x" data-x>${u.x}</button>`); };
-  /* i : numéro d'un message tout prêt. own : le message qu'elle a écrit elle-même, envoyé mot pour mot. */
-  async function ping(i,own){ const u=T(), low=(own||'').toLowerCase(), r=own&&(REPLIES.find(r=>r.k&&r.k.some(k=>low.includes(k)))||REPLIES[REPLIES.length-1]);
-    sheet.hidden=true; if(Date.now()-lastPing<45000){ say(u.wait); return; }
+    +(OWN_MESSAGE?`<div class="own tri"><textarea id="ownMsg" rows="2" maxlength="240" placeholder="${u.own}"></textarea>${voiceBox('Elle t’a laissé un vocal',1)}<button type="button" class="btn" data-own>${u.send}</button></div>`:'')+`<button type="button" class="x" data-x>${u.x}</button>`); };
+  /* i : numéro d'un message tout prêt. own : le message qu'elle a écrit elle-même, envoyé mot pour mot. pre : ce qui l'annonce à l'ours. */
+  async function ping(i,own,pre){ const u=T(), low=(own||'').toLowerCase(), r=own&&(REPLIES.find(r=>r.k&&r.k.some(k=>low.includes(k)))||REPLIES[REPLIES.length-1]);
+    sheet.hidden=true; if(!own&&Date.now()-lastPing<45000){ say(u.wait); return; }   // la minute d'attente vaut pour les boutons tout prêts ; ce qu'elle a écrit part toujours, sinon son texte serait perdu
     react('throw joy',1200); const [x,y]=petXY(); plane(x+40,y-60);
-    const message=own?`Elle t’écrit : « ${own} »`:PING_TEXT[i], priority=(own?r.urgent:i===3||i===4)?5:4;
+    const message=own?`${pre||'Elle t’écrit'} : « ${own} »`:PING_TEXT[i], priority=(own?r.urgent:i===3||i===4)?5:4;
     try{ if(RELAY&&own) say(u.sending);   // avec le relais, un message libre revient avec la réponse de Mandu
       const reply=await tellBear(message,priority,own);
-      lastPing=Date.now(); say(reply||(own?r[S.lang]:i===6?u.saved:u.sent)); burst('heart',5,petXY()); chord(); flash($('#boat'),'hey',1600); }
+      lastPing=Date.now(); say(reply||(own?r[S.lang]:i===6?u.saved:i===7?u.thinkSent:u.sent)); burst('heart',5,petXY()); chord(); flash($('#boat'),'hey',1600); }
+    catch(e){ say(u.fail); } }
+
+  /* ----- je pense trop : trois façons de sortir ça de sa tête. Le dire (un appui) et en parler (un mot ou un vocal) préviennent l'ours ; le journal reste à elle. ----- */
+  const askThink=()=>{ const u=T(); openSheet(`<h2>${u.thinkT}</h2><p class="ask">${u.thinkAsk}</p><button type="button" class="more" data-why="7">${u.thinkTell}</button><button type="button" data-think="talk">${u.thinkTalk}</button><button type="button" data-think="diary">${u.thinkDiary}</button><p class="note">${u.thinkNote}</p><button type="button" class="x" data-x>${u.x}</button>`); };
+  const talkThink=()=>{ const u=T(); openSheet(`<h2>${u.thinkTalk}</h2><div class="own col"><textarea id="thinkMsg" rows="4" maxlength="600" placeholder="${u.thinkPh}"></textarea><button type="button" class="btn" data-tsend>${u.send}</button></div>`+voiceBox('Elle pense trop et t’a laissé un vocal')+`<button type="button" class="x" data-think="back">${u.back}</button>`); };
+
+  /* ----- message vocal : le bouton ouvre une feuille à part. Elle enregistre (une minute au plus), elle réécoute, et rien ne part avant « Envoyer ».
+     Sans relais, le fichier passe par ntfy.sh, qui le garde 3 heures : il est déposé sur un canal à part (TOPIC-v), puis l'ours reçoit sa notification, dont le lien ouvre le vocal. ----- */
+  const MIC=!RELAY&&navigator.mediaDevices&&window.MediaRecorder;   // ponytail: pas de vocal par le relais tant qu'il ne sait pas garder un fichier (à écrire avec lui)
+  const voiceBox=(pre,small)=>MIC?`<button type="button" class="mic${small?' sq':''}" data-voice="${pre}"${small?` aria-label="${T().voice}"`:''}><svg><use href="#i-mic"/></svg>${small?'':`<span>${T().voice}</span>`}</button>`:'';   // pre : ce qui annonce le vocal à l'ours. small : le micro seul, à côté du champ
+  function voiceSheet(pre){ voicePre=pre; clip=null; openSheet(`<h2>${T().voice}</h2><div class="voice"></div><button type="button" class="x" data-x>${T().x}</button>`); record($('.voice',sheet)); }
+  async function record(box){ const u=T(); if(rec&&rec.state==='recording') return recStop();
+    let stream; try{ stream=await navigator.mediaDevices.getUserMedia({audio:true}); }catch(e){ sheet.hidden=true; return say(u.voiceNo); }
+    if(sheet.hidden||!box.isConnected) return stream.getTracks().forEach(k=>k.stop());   // elle a fermé pendant la demande d'accès au micro
+    const type=['audio/mp4;codecs=mp4a.40.2','audio/mp4','audio/webm'].find(m=>MediaRecorder.isTypeSupported(m)), parts=[], r=rec=new MediaRecorder(stream,type?{mimeType:type}:{}); recT=Date.now();
+    r.ondataavailable=e=>parts.push(e.data);
+    r.onstop=()=>{ stream.getTracks().forEach(k=>k.stop()); clearInterval(recTick); if(sheet.hidden||!box.isConnected) return;   // feuille fermée : l'enregistrement est jeté
+      clip={blob:new Blob(parts,{type:r.mimeType||type||'audio/mp4'}),secs:Math.max(1,Math.round((Date.now()-recT)/1000))};
+      box.innerHTML=`<audio controls src="${URL.createObjectURL(clip.blob)}"></audio><div class="duo"><button type="button" data-rec>${u.voiceRedo}</button><button type="button" class="more" data-vsend>${u.voiceSend}</button></div>`; };
+    box.innerHTML=`<button type="button" class="mic on" data-rec><svg><use href="#i-mic"/></svg><span></span></button>`; r.start();
+    const tick=()=>{ const n=Math.round((Date.now()-recT)/1000), b=$('span',box); if(b) b.textContent=`${u.voiceStop} · 0:${String(n).padStart(2,'0')}`; if(n>=60) recStop(); }; tick(); recTick=setInterval(tick,500); }
+  async function sendVoice(){ const u=T(), v=clip; if(!v) return; sheet.hidden=true; react('throw joy',1200); const [x,y]=petXY(); plane(x+40,y-60); say(u.sending);
+    try{ const up=await fetch('https://ntfy.sh/'+TOPIC+'-v?filename=vocal.'+(/webm/.test(v.blob.type)?'webm':'m4a'),{method:'PUT',body:v.blob}); if(!up.ok) throw 0;
+      await tellBear(`${voicePre} (${v.secs} s). Touche pour l’écouter. Il s’efface dans 3 heures.`,4,'',(await up.json()).attachment.url);
+      lastPing=Date.now(); clip=null; say(u.voiceSent); burst('heart',5,petXY()); chord(); flash($('#boat'),'hey',1600); }
     catch(e){ say(u.fail); } }
 
   /* leurs photos, en grand. Elles restent dans l'appli : rien n'est envoyé. */
@@ -158,7 +185,7 @@ SCENES.hill=(()=>{
   return {id:'hill',html,
     init(r){ root=r; stage=$('#stage',r); pet=$('#pet',r);
       r.addEventListener('pointerdown',tap);
-      $('#bRain').onclick=askBad; $('#bLol').onclick=lol; $('#bSong').onclick=askSong; $('#bPing').onclick=askPing; $('#wordBtn').onclick=showWord; $('#diaryBtn').onclick=showDiary;
+      $('#bRain').onclick=askBad; $('#bThink').onclick=askThink; $('#bLol').onclick=lol; $('#bSong').onclick=askSong; $('#bPing').onclick=askPing; $('#wordBtn').onclick=showWord; $('#diaryBtn').onclick=showDiary;
       const h=$('#bHug');   // le câlin se tient : appui, puis relâché
       h.addEventListener('pointerdown',e=>{ try{ h.setPointerCapture(e.pointerId); }catch(err){} hugStart(); });
       ['pointerup','pointercancel','lostpointercapture'].forEach(n=>h.addEventListener(n,hugEnd));
@@ -166,8 +193,12 @@ SCENES.hill=(()=>{
       h.addEventListener('keydown',e=>{ if((e.key===' '||e.key==='Enter')&&!e.repeat){ e.preventDefault(); hugStart(); } });
       h.addEventListener('keyup',e=>{ if(e.key===' '||e.key==='Enter') hugEnd(); });
       sheet.addEventListener('input',e=>{ if(e.target.id==='diaryMsg'){ S.draft=e.target.value; save(); } });   // ce qu'elle écrit n'est pas perdu si la feuille se ferme
-      sheet.addEventListener('click',e=>{ const d=e.target.dataset; if(d.why!==undefined) return ping(+d.why); if(d.bad!==undefined) return rain(+d.bad); if(d.tune!==undefined) return song(+d.tune);
+      sheet.addEventListener('click',e=>{ if(rec&&rec.state==='recording'&&!e.target.closest('[data-rec]')) recStop();   // elle touche autre chose pendant qu'elle enregistre : on arrête
+        const d=e.target.dataset; if(d.why!==undefined) return ping(+d.why); if(d.bad!==undefined) return rain(+d.bad); if(d.tune!==undefined) return song(+d.tune);
         const q=a=>e.target.closest('[data-'+a+']'); let b;
+        if(b=q('voice')) return voiceSheet(b.dataset.voice); if(b=q('rec')) return record(b.closest('.voice')); if(q('vsend')) return sendVoice();
+        if(b=q('think')) return b.dataset.think==='talk'?talkThink():b.dataset.think==='diary'?showDiary():askThink();
+        if(q('tsend')){ const f=$('#thinkMsg'), m=f.value.trim(); return m?ping(0,m,'Elle pense trop et t’écrit'):f.focus(); }
         if(q('dkeep')) return keepPage(); if(b=q('dpage')) return showPage(+b.dataset.dpage); if(q('dback')) return showDiary();
         if(b=q('dshare')) return sharePage(+b.dataset.dshare); if(b=q('dsend')) return sendPage(+b.dataset.dsend); if(b=q('ddel')) return delPage(b);
         if(b=q('photo')) return showPhoto(+b.dataset.photo);

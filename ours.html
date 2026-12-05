@@ -43,6 +43,7 @@ h2::first-letter{text-transform:uppercase}
 .n time{margin-left:auto;font-size:.85rem;color:var(--soft);font-variant-numeric:tabular-nums}
 .n p{margin:.1rem 0 0;font-size:1.04rem;line-height:1.35;overflow-wrap:anywhere}
 .n .att{display:block;width:6.5rem;height:6.5rem;margin-top:.5rem;border-radius:16px;background:#D6ECFA}
+.n audio.att{width:100%;height:2.6rem;background:none;border-radius:99px}
 .tag{padding:.05rem .45rem;border-radius:99px;font-size:.72rem;font-weight:600;background:#EFE7DC}
 .p5{border-color:var(--red);box-shadow:0 3px 0 var(--red)}
 .p5 .tag{background:var(--red);color:#fff}
@@ -83,7 +84,8 @@ code{display:block;margin-top:.2rem;padding:.15rem .5rem;border-radius:8px;backg
   <div class="box">
     <div class="lock"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2.5h-15zM10 21h4"/></svg></i>
       <div><small><span>NTFY</span><span>maintenant</span></small><b>🐻 Mandu</b><span>Elle a besoin d’un câlin</span></div></div>
-    <p>Chaque message arrive comme ça, par l’app ntfy. Trois niveaux : urgent quand elle écrit « peur », « aide » ou « problème » ; normal pour ses boutons et ses envois ; discret pour les étapes du jeu. Le son de chaque niveau se règle dans l’app ntfy.</p>
+    <p>Tu reçois une notification comme celle-là quand elle fait la démarche : Appeler mon ours, Je pense trop, un vocal, Journée nulle, un sticker ou une chanson pour toi. Elle sonne plus fort quand elle écrit « peur », « aide » ou « problème ». Quand elle joue, rien ne sonne : au plus une ligne discrète (un câlin record, ou ses étapes si elle a choisi de te les raconter).</p>
+    <p>Un vocal : touche la notification pour l’écouter. ntfy le garde 3 heures.</p>
     <ol>
       <li><b>1</b><span>Installe l’app <strong>ntfy</strong> (App Store ou Google Play).</span></li>
       <li><b>2</b><span>Abonne-toi au canal <code id="topic"></code></span><button class="mini" id="copy" type="button">Copier</button></li>
@@ -106,11 +108,12 @@ const keep=()=>{ if(!DEMO) try{ localStorage.setItem(KEY,JSON.stringify(log.slic
 function add(m){ if(m.event!=='message'||log.some(x=>x.id===m.id)) return false;
   log.push({id:m.id,t:m.time,m:m.message||'',p:m.priority||3,img:m.attachment&&/^https:\/\//.test(m.attachment.url)?m.attachment.url:''}); log.sort((a,b)=>a.t-b.t); return true; }
 
+const AUDIO=/\.(m4a|mp4|webm|ogg|mp3|wav)$/i;   // un vocal : il s'écoute ici tant que ntfy le garde (3 heures)
 const DAY=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'}), HOUR=new Intl.DateTimeFormat('fr-FR',{hour:'2-digit',minute:'2-digit'});
 function render(fresh){ const el=$('#log'), today=new Date().toDateString(), yest=new Date(Date.now()-864e5).toDateString(); let day='', h=DEMO?'<p class="demo">Exemples. Rien n’est lu ni gardé ici.</p>':'';
   if(!log.length){ el.innerHTML='<p class="empty">Rien pour l’instant. Dès qu’elle t’envoie quelque chose depuis Mandu, ça s’affiche ici.</p>'; return; }
   [...log].reverse().forEach(x=>{ const d=new Date(x.t*1000), k=d.toDateString(); if(k!==day){ day=k; h+=`<h2>${k===today?'Aujourd’hui':k===yest?'Hier':DAY.format(d)}</h2>`; }
-    h+=`<article class="n${x.p>=5?' p5':''}${x.id===fresh?' new':''}"><img src="icon-192.png" alt=""><div><header><b>Mandu</b>${x.p>=5?'<span class="tag">Urgent</span>':x.p<=2?'<span class="tag">Jeu</span>':''}<time>${HOUR.format(d)}</time></header><p>${esc(x.m)}</p>${x.img?`<img class="att" src="${esc(x.img)}" alt="" loading="lazy">`:''}</div></article>`; });
+    h+=`<article class="n${x.p>=5?' p5':''}${x.id===fresh?' new':''}"><img src="icon-192.png" alt=""><div><header><b>Mandu</b>${x.p>=5?'<span class="tag">Urgent</span>':x.p<=2?'<span class="tag">Jeu</span>':''}<time>${HOUR.format(d)}</time></header><p>${esc(x.m)}</p>${!x.img?'':AUDIO.test(x.img)?`<audio class="att" controls preload="none" src="${esc(x.img)}"></audio>`:`<img class="att" src="${esc(x.img)}" alt="" loading="lazy">`}</div></article>`; });
   el.innerHTML=h; }
 const live=on=>{ $('#live').classList.toggle('on',on); $('#live span').textContent=on?'En direct':'Hors ligne'; };
 
@@ -120,7 +123,7 @@ function connect(){ const es=new EventSource('https://ntfy.sh/'+TOPIC+'/sse?sinc
   es.onmessage=e=>{ try{ const m=JSON.parse(e.data); if(add(m)){ keep(); render(caught?m.id:''); } }catch(err){} }; }
 
 if(DEMO){ const now=Date.now()/1000, f=FOU[1]; live(true);
-  [[now-90,`Elle crie : « ${SAVE_ME} »`,4],[now-3600,NEWS.fou(f.t,f.fr),4,new URL('stickers/'+f.id+'.png',location.href).href],[now-7200,'Elle t’écrit : « j’ai un problème avec mon vélo »',5],[now-90000,NEWS.bad(BAD_TEXT[0]),4],[now-93000,PING_TEXT[0],4],[now-95000,NEWS.hug(12),2]]
+  [[now-90,`Elle crie : « ${SAVE_ME} »`,4],[now-3600,NEWS.fou(f.t,f.fr),4,new URL('stickers/'+f.id+'.png',location.href).href],[now-7200,'Elle t’écrit : « j’ai un problème avec mon vélo »',5],[now-600,PING_TEXT[7],4],[now-90000,NEWS.bad(BAD_TEXT[0]),4],[now-93000,PING_TEXT[0],4],[now-95000,NEWS.hug(12),2]]
     .forEach(([t,m,p,img],i)=>log.push({id:'demo'+i,t,m,p,img:img||''})); log.sort((a,b)=>a.t-b.t); }
 else if(RELAY) $('#log').insertAdjacentHTML('beforebegin','<p class="demo">Le relais est branché : les messages passent par lui, et cette page ne peut plus les lire. L’historique est dans l’app ntfy.</p>');   // ponytail: avec le relais, l'historique doit venir du relais (à écrire quand il sera déployé)
 else connect();

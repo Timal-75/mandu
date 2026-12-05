@@ -26,6 +26,7 @@
     {at:['#pet'],title:t.pet[0],text:t.pet[1],tap:t.tap},
     {at:['#bHug'],title:u.hug,text:t.hug},
     {at:['#bRain'],title:u.rain,text:t.bad},
+    ...(t.think?[{at:['#bThink'],title:u.think,text:t.think}]:[]),
     {at:['#bLol','#bSong'],title:t.fun[0],text:t.fun[1]},
     {at:['#bPing'],title:u.ping,text:t.ping},
     ...(t.top?[{at:['#top>div'],title:t.top[0],text:t.top[1]}]:[]),
