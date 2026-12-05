@@ -68,7 +68,7 @@ function playSong(n){ const a=audio(), s=TUNES[n|0], B=s.beat; stopSong(); songO
 const unlocked=()=>UNLOCK.filter(n=>S.hearts>=n).length;
 function wear(){ $$('.acc').forEach(a=>a.classList.toggle('on',+a.dataset.a===S.acc)); }
 function hearts(n){ const before=unlocked(); S.hearts+=n; $('#count').textContent=S.hearts;
-  if(unlocked()>before){ S.acc=unlocked(); wear(); say(T().look); chord(); burst('star',8); } save(); }
+  if(unlocked()>before){ S.acc=unlocked(); wear(); later(4000,()=>{ say(T().look); chord(); burst('star',8); }); } save(); }   // il le dit un peu après : la phrase en cours (une chute de blague) a le temps d'être lue
 
 /* collection : montres de l'ours (w1…) et Red Bull (c1…) cachées dans le monde */
 const count=k=>Object.keys(S.got).filter(id=>id[0]===k).length;
@@ -96,7 +96,7 @@ function plane(x,y){ const pl=document.createElement('div'); pl.className='plane
 /* un envoi qu'elle demande (une chanson, une commande) : l'avion part, Mandu confirme */
 async function sendBear(message,ok){ plane(innerWidth/2,innerHeight*.62); try{ await tellBear(message,4); say(ok); chord(); burst('heart',5); return true; }catch(e){ say(T().fail); return false; } }
 /* une étape du jeu : l'ours ne la reçoit que si elle l'a voulu (S.follow). Tant qu'elle n'a rien dit, Mandu pose la question, une fois par visite,
-   après la première étape ; la case reste dans la collection. always : un envoi qu'elle vient de cocher elle-même (journée nulle).
+   après la première étape ; la case reste dans la collection. always : ce qui part de l'écran principal (journée nulle, câlin record), sans question.
    Chaque envoi s'affiche à l'écran : rien ne part en cachette. */
 let followAsked=false, pending=null;
 function news(message,priority,always){

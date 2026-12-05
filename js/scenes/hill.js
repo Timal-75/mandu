@@ -37,9 +37,9 @@ SCENES.hill=(()=>{
   <div id="sky"><div id="moon"></div><div id="daysun"></div><svg id="dipper" viewBox="0 0 200 100" aria-hidden="true"><path d="M10 40L50 30 85 38 120 50 128 82 175 84 182 48 120 50" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/><g fill="#FFF3C4"><circle cx="10" cy="40" r="3.5"/><circle cx="50" cy="30" r="3.5"/><circle cx="85" cy="38" r="3.5"/><circle cx="120" cy="50" r="4"/><circle cx="128" cy="82" r="3.5"/><circle cx="175" cy="84" r="3.5"/><circle cx="182" cy="48" r="4"/></g></svg><svg id="owl" viewBox="0 0 64 44" aria-hidden="true"><g stroke="${INK}" stroke-width="2" stroke-linejoin="round"><path class="wing wl" d="M24 22C12 10 4 12 2 20c8-2 14 2 20 8z" fill="#8D6E63"/><path class="wing wr" d="M40 22c12-12 20-10 22-2-8-2-14 2-20 8z" fill="#8D6E63"/><path d="M22 14l2-7 6 4h4l6-4 2 7c5 8 2 22-10 22s-15-14-10-22z" fill="#A1887F"/><circle cx="27" cy="19" r="5.5" fill="#fff"/><circle cx="37" cy="19" r="5.5" fill="#fff"/><path d="M32 22l-2.5 4h5z" fill="#FFB74D"/></g><circle cx="27.5" cy="19.5" r="2.2" fill="${INK}"/><circle cx="36.5" cy="19.5" r="2.2" fill="${INK}"/></svg><div class="wx"></div><div id="rainbow"></div><div id="sun"></div><div id="rain"></div>
     <svg id="cloud" viewBox="0 0 210 100"><path d="M40 86a30 30 0 0 1 4-60 44 44 0 0 1 84-4 34 34 0 0 1 48 30 20 20 0 0 1-6 34z" fill="#DCE8F2" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/></svg></div>
   <div id="bubbleWrap" class="slot"></div>
+  <svg id="moto" viewBox="0 0 300 190" aria-hidden="true">${ART.bike({body:'#D7262E',fork:'#8E96A8',rim:'#2E2E38',text:'',swing:true})}</svg>
   <div id="pet">
     <svg id="mandu" viewBox="0 0 240 250" aria-hidden="true">${ART.mandu()}</svg>
-    <svg id="moto" viewBox="0 0 300 190" aria-hidden="true">${ART.bike({body:'#D7262E',fork:'#8E96A8',rim:'#2E2E38',text:'',swing:true})}</svg>
     <svg id="can" viewBox="0 0 20 34" aria-hidden="true">${ART.can(0)}</svg>
     <div class="paw" id="pawL"></div><div class="paw" id="pawR"></div>
   </div>
@@ -61,15 +61,15 @@ SCENES.hill=(()=>{
   function hugEnd(){ if(!hugT) return; const ms=Date.now()-hugT, n=Math.round(ms/1000), u=T(), long=pet.classList.contains('held'); hugOff();
     if(!long) return later(Math.max(0,2400-ms),()=>{ pet.classList.remove('hug','joy','bearhug'); if(!S.hug) say(u.hugTip); });   // simple appui : le câlin d'avant, et l'astuce tant qu'elle n'a pas essayé
     pet.className=''; react('joy hop',900); burst('heart',Math.min(16,4+n),petXY()); chord(); hearts(Math.min(7,n>>1));
-    const best=n>(S.hug|0), first=!S.hug; if(n>=10) seen('xhug'); if(best){ S.hug=n; save(); if(n>=10) news(NEWS.hug(n)); }
+    const best=n>(S.hug|0), first=!S.hug; if(n>=10) seen('xhug'); if(best){ S.hug=n; save(); if(n>=10) news(NEWS.hug(n),2,true); }
     if(n>=3) say(best&&!first?u.hugBest(n):u.hugLong(n)); }
 
   /* ----- journée nulle : elle dit laquelle, Mandu répond en conséquence, et c'est elle qui chasse le nuage ----- */
   const KINDS=['tired','sad','angry','stress'];
   const askBad=()=>{ const u=T(); openSheet(`<h2>${u.bad}</h2>`+u.badWhy.map((w,i)=>`<button type="button" data-bad="${i}">${w}</button>`).join('')
-    +`<label class="tick"><input type="checkbox" id="badTell"${S.tell?' checked':''}><span>${u.tellBad}</span></label><button type="button" class="x" data-x>${u.x}</button>`); };
-  function rain(i){ bad=(BAD[KINDS[i]]||RAIN)[S.lang]; S.tell=$('#badTell').checked; save(); sheet.hidden=true;
-    mood('rain'); shooN=0; shooMax=i===2?6:3; if(KINDS[i]) stage.dataset.kind=KINDS[i]; say(bad[0]); seen('b'+i); if(S.tell) news(NEWS.bad(BAD_TEXT[i]),4,true);
+    +`<p class="note">${u.tellBad}</p><button type="button" class="x" data-x>${u.x}</button>`); };
+  function rain(i){ bad=(BAD[KINDS[i]]||RAIN)[S.lang]; sheet.hidden=true;
+    mood('rain'); shooN=0; shooMax=i===2?6:3; if(KINDS[i]) stage.dataset.kind=KINDS[i]; say(bad[0]); seen('b'+i); news(NEWS.bad(BAD_TEXT[i]),4,true);
     later(3800,()=>{ say(bad[1]); if(i===3) pet.classList.add('breath'); }); later(8200,()=>say(T().shoo)); later(26000,sunny); }   // si elle ne touche pas le nuage, le soleil finit par revenir tout seul
   function shoo(at){ const c=$('#cloud'), k=++shooN/shooMax; c.style.scale=1-k*.45; $('#rain').style.opacity=1-k; flash(c,'hit',300); spawn('star',...at);
     if(stage.dataset.kind==='angry'){ buzz(); react('hop',560); } else blip(shooN*2);   // énervée : elle se défoule sur le nuage, il en faut le double
@@ -78,10 +78,10 @@ SCENES.hill=(()=>{
 
   /* ----- fais-moi rire : la phrase, un silence, la chute. Dans l'ordre de la liste, jamais deux fois de suite la même. ----- */
   const rim=()=>{ if(S.sound){ const t=audio().currentTime; tone(52,t,.1,.14,'sine'); tone(47,t+.13,.12,.14,'sine'); tone(93,t+.3,.35,.03,'square'); } };
-  /* l'ordre : trois blagues de sa langue, puis un jeu de mots coréen (AJAE) et son explication, tant qu'il en reste. Renvoie [la blague, son numéro au carnet]. */
-  const joke=i=>{ const L=JOKES[S.lang], a=AJAE.length, k=i>>2; return i<4*a?(i%4===3?[AJAE[k],L.length+k]:[L[i-k],i-k]):[L[i-a],i-a]; };
+  /* l'ordre : les jeux de mots coréens (AJAE, avec leur explication) sont répartis entre les blagues de sa langue. Renvoie [la blague, son numéro au carnet]. */
+  const joke=i=>{ const L=JOKES[S.lang], A=AJAE.length, a=k=>Math.floor(k*A/(L.length+A)); return a(i+1)>a(i)?[AJAE[a(i)],L.length+a(i)]:[L[i-a(i)],i-a(i)]; };
   const len=m=>typeof m==='string'?m.length:m[0].length+m[1][S.lang].length;
-  function lol(){ const n=JOKES[S.lang].length+AJAE.length, i=(S.joke|0)%n, [j,id]=joke(i); S.joke=i+1; save(); seen('j'+id); mood(); react('hop',560); say(j[0]);
+  function lol(){ const i=(S.joke|0)%(JOKES[S.lang].length+AJAE.length), [j,id]=joke(i); S.joke=i+1; save(); seen('j'+id); mood(); react('hop',560); say(j[0]);
     later(1700+len(j[0])*30,()=>{ say(j[1]); rim(); react(id?'dance joy wide':'fall joy wide',id?2000:1500); burst('star',6,petXY()); hearts(2); }); }   // la première se joue : il tombe pour de vrai
 
   /* ----- chanson : Mandu en chante trois, et il a une liste à faire écouter ----- */

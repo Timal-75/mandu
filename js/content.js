@@ -118,7 +118,11 @@ const JOKES={fr:[['Je suis tombé pour toi.','Littéralement. Regarde.'],['On di
   ['Que dit un citron qui braque une banque ?','Plus un zeste !'],['Quel fruit les poissons détestent ?','La pêche.'],['Pourquoi les canards sont toujours à l’heure ?','Ils sont dans l’étang.'],
   ['Que dit une noisette qui tombe à l’eau ?','Je me noix !'],['Qu’est-ce qui est jaune et qui attend ?','Jonathan.'],['Que dit une tasse dans un ascenseur ?','Je veux mon thé.'],
   ['Quel est le comble pour un électricien ?','Ne pas être au courant.'],['Un chat tombe dans un pot de peinture, le jour de Noël.','Ça fait un chat-peint de Noël.'],
-  ['Comment une moto dit bonjour à une autre ?','Salut, mon pot.'],['Mandu a un secret pour rester calme.','Jamais sous pression. Toujours à la vapeur.']],
+  ['Comment une moto dit bonjour à une autre ?','Salut, mon pot.'],['Mandu a un secret pour rester calme.','Jamais sous pression. Toujours à la vapeur.'],
+  ['Que fait une vache quand elle ferme les yeux ?','Du lait concentré.'],['Pourquoi les poissons vivent dans l’eau salée ?','Parce que l’eau poivrée les fait éternuer.'],
+  ['Que dit un escargot sur le dos d’une tortue ?','Youhou, ça décoiffe !'],['Pourquoi les plongeurs plongent-ils en arrière ?','En avant, ils tombent dans le bateau.'],
+  ['Comment appelle-t-on un chien sans pattes ?','On ne l’appelle pas. On va le chercher.'],['Que se disent deux chats amoureux ?','On est félins pour l’autre.'],
+  ['Que dit un zéro à un huit ?','Sympa, ta ceinture.'],['C’est quoi, un canif ?','Un petit fien.']],
  nl:[['Ik ben voor je gevallen.','Letterlijk. Kijk maar.'],['Ze zeggen dat ik vol onzin zit.','Fout. Ik zit vol liefde. En een beetje ui.'],['Een beer en een dumpling lopen een café in.','De dumpling gaat naar huis in de zak van de beer.'],['Je beer ging naar de sportschool.','En daarna naar de McDonald’s. Balans.'],
   ['Je beer heeft zes horloges.','En toch is hij te laat.'],['Waarom haalt je beer zijn motorrijbewijs?','Omdat hij in een roeiboot niemand inhaalt.'],['Inspecteur Uil liet mij het examen doen.','Gezakt. Ik rol alleen in mijn mandje.'],
   ['Bekentenis: ik heb van je Red Bull geproefd.','Geen vleugels. Alleen wat meer stoom.'],['Je beer zegt dat hij het nooit koud heeft.','Hij zegt het klappertandend.'],['Ik heb een dutje gedaan in je rijstkoker.','Vijf sterren. Rond het middaguur wel wat warm.'],
@@ -126,7 +130,11 @@ const JOKES={fr:[['Je suis tombé pour toi.','Littéralement. Regarde.'],['On di
   ['Hoe noem je een beer op een brommer?','Een brombeer.'],['Wat is wit en ontploft?','Een boemkool.'],['Wat is groen en glijdt van de berg?','Een skiwi.'],
   ['Wat is geel en weegt niets?','Lichtgeel.'],['Wat is oranje en wandelt door het bos?','Een wandarijn.'],['Twee tomaten steken over. Eentje wordt geplet.','Zegt de ander: kom op, ketchup!'],
   ['Wat eet een spook het liefst?','Spookhetti.'],['Hoe laat is het als er een olifant op je hek zit?','Tijd voor een nieuw hek.'],
-  ['Wat zegt de ene muur tegen de andere?','Ik zie je op de hoek.'],['Waarom is Mandu nooit gestrest?','Hij blaast gewoon stoom af.']],
+  ['Wat zegt de ene muur tegen de andere?','Ik zie je op de hoek.'],['Waarom is Mandu nooit gestrest?','Hij blaast gewoon stoom af.'],
+  ['Waarom zwemmen vissen in zout water?','Van peper moeten ze niezen.'],['Wat is rood en gaat op en neer?','Een tomaat in de lift.'],
+  ['Hoe noem je een hond die kan goochelen?','Een labracadabrador.'],['Wat zegt een nul tegen een acht?','Mooie riem!'],
+  ['Hoe noem je een boemerang die niet terugkomt?','Een stok.'],['Het is zwart-wit en maakt veel lawaai.','Een zebra met een drumstel.'],
+  ['Wat zei de ene kaars tegen de andere?','Zullen we vanavond uitgaan?'],['Waarom heeft een giraf zo’n lange nek?','Omdat zijn hoofd zo ver van zijn lijf zit.']],
  en:[['I fell for you.','Literally. Look.'],['People say I’m full of nonsense.','Wrong. I’m stuffed with love. And a little garlic.'],['A bear and a dumpling walk into a bar.','The dumpling goes home in the bear’s pocket.'],['Your bear went to the gym.','Then to McDonald’s. Balance.'],
   ['Your bear owns six watches.','He is still late.'],['Why is your bear getting a bike licence?','Because in a rowing boat, he overtakes no one.'],['Inspector Owl made me take the test.','Failed. I only roll inside my basket.'],
   ['Confession: I tried your Red Bull.','No wings. Just a bit more steam.'],['Your bear says he never gets cold.','He says it with his teeth chattering.'],['I took a nap in your rice cooker.','Five stars. A bit warm around noon.'],
@@ -134,7 +142,11 @@ const JOKES={fr:[['Je suis tombé pour toi.','Littéralement. Regarde.'],['On di
   ['What do you call a bear with no teeth?','A gummy bear.'],['What do you call a fake noodle?','An impasta.'],['Why did the scarecrow win a prize?','He was outstanding in his field.'],
   ['What do you call cheese that isn’t yours?','Nacho cheese.'],['Why can’t a bike stand up on its own?','It’s two-tired.'],['What did the ocean say to the shore?','Nothing. It just waved.'],
   ['I’m reading a book about anti-gravity.','I can’t put it down.'],['Why don’t eggs tell jokes?','They’d crack each other up.'],
-  ['What’s a dumpling’s favourite music?','Wrap.'],['How do you organise a party in space?','You planet.']],
+  ['What’s a dumpling’s favourite music?','Wrap.'],['How do you organise a party in space?','You planet.'],
+  ['Why did the tomato turn red?','It saw the salad dressing.'],['Why don’t skeletons fight each other?','They don’t have the guts.'],
+  ['What’s orange and sounds like a parrot?','A carrot.'],['What do you call a fish in a bow tie?','Sofishticated.'],
+  ['Why are lift jokes so good?','They work on many levels.'],['How does a penguin build its house?','Igloos it together.'],
+  ['What do you call a pile of cats?','A meowntain.'],['I only know 25 letters of the alphabet.','I don’t know y.']],
  tr:[['Sana vuruldum.','Hem de yere serildim. Bak.'],['İçim saçmalık dolu diyorlar.','Yanlış. İçim sevgi dolu. Bir de biraz soğan.'],['Bir ayıcık ile bir mantı bir kafeye girer.','Mantı eve ayıcığın cebinde döner.'],['Ayıcığın spor salonuna gitti.','Sonra da McDonald’s’a. Denge.'],
   ['Ayıcığının altı saati var.','Yine de geç kalıyor.'],['Ayıcığın neden motosiklet ehliyeti alıyor?','Çünkü kayıkla kimseyi sollayamıyor.'],['Müfettiş Baykuş beni de sınava soktu.','Kaldım. Ben sadece sepetimde yuvarlanıyorum.'],
   ['İtiraf: Red Bull’undan bir yudum aldım.','Kanat çıkmadı. Sadece biraz daha buhar.'],['Ayıcığın hiç üşümediğini söylüyor.','Bunu dişleri takırdarken söylüyor.'],['Pilav makinende biraz kestirdim.','Beş yıldız. Öğlene doğru biraz sıcak.'],
@@ -142,23 +154,39 @@ const JOKES={fr:[['Je suis tombé pour toi.','Littéralement. Regarde.'],['On di
   ['Adamın biri gülmüş.','Bahçeye dikmişler.'],['Geçen gün taksi çevirdim.','Hâlâ dönüyor.'],['Röntgen filmi çektirdim.','Yarın vizyona giriyor.'],
   ['Karda yürüyen adama ne denir?','Karabasan.'],['Seven unutmaz.','Eight unutur.'],['Çiçeğin biri solmuş.','Öbürü de sağ.'],
   ['Türkiye’nin en yeni şehri hangisi?','Nevşehir.'],['Çok terlemişsin.','Dur, sana terlik getireyim.'],
-  ['Tebrikler, kazandınız!','Şimdi de tencere oldunuz.'],['Kalbinin sesini dinle.','Güzel şarkıysa bana da gönder.']]};
+  ['Tebrikler, kazandınız!','Şimdi de tencere oldunuz.'],['Kalbinin sesini dinle.','Güzel şarkıysa bana da gönder.'],
+  ['Yılanlardan korkma.','Yılmayanlardan kork.'],['Kaba kuvvet uygulama.','Kap kırılabilir.'],
+  ['Baraj dendi mi…','Akan sular durur.'],['Ayakkabıcı “sıkıyorsa almayın” dedi.','Ben de korktum, aldım.'],
+  ['Top ağlarda.','Ben ağlamaklı.'],['Elektrikler kesildi.','Yara bandı getirin.'],
+  ['Padişah tahta çıkınca ne yapmış?','Tahtayı yerine takmış.'],['Matematik kitabı neden üzgün?','Çünkü çok problemi var.']]};
 
 /* 아재개그 : les jeux de mots coréens, les mêmes dans toutes les langues. La phrase, puis la chute avec son explication.
-   Mandu en glisse une toutes les trois blagues. Six pour l'instant ; en ajouter ici suffit (le carnet compte tout seul). */
+   Mandu en glisse une toutes les trois blagues. Douze pour l'instant ; en ajouter ici suffit (le carnet compte tout seul). */
 const AJAE=[
- [K('곰은 사과를 어떻게 먹을까?','Comment un ours mange-t-il une pomme ?','Hoe eet een beer een appel?','How does a bear eat an apple?','Bir ayıcık elmayı nasıl yer?'),
-  K('베어 먹지!','« Be-eo meokji » : en croquant dedans. Et « be-eo » se dit comme bear.','“Be-eo meokji”: met een flinke hap. En “be-eo” klinkt als bear.','“Be-eo meokji”: by biting into it. And “be-eo” sounds like bear.','“Be-eo meokji”: ısırarak. “Be-eo” da bear gibi okunur.')],
- [K('물고기의 반대말은?','Le contraire de « mulgogi », le poisson ?','Het tegenovergestelde van “mulgogi”, vis?','The opposite of “mulgogi”, fish?','“Mulgogi”nin, yani balığın tersi ne?'),
-  K('불고기!','Bulgogi ! « Mul », c’est l’eau. « Bul », c’est le feu.','Bulgogi! “Mul” is water. “Bul” is vuur.','Bulgogi! “Mul” is water. “Bul” is fire.','Bulgogi! “Mul” su demek, “bul” ateş.')],
- [K('소금의 유통기한은?','La date limite du sel ?','De houdbaarheidsdatum van zout?','The use-by date of salt?','Tuzun son kullanma tarihi ne?'),
-  K('천일염!','« Cheonil-yeom », le sel de mer. À l’oreille : le sel de mille jours.','“Cheonil-yeom”, zeezout. Het klinkt als: zout van duizend dagen.','“Cheonil-yeom”, sea salt. It sounds like: thousand-day salt.','“Cheonil-yeom”, deniz tuzu. Kulağa “bin günlük tuz” gibi gelir.')],
- [K('오리가 얼면?','Un canard qui gèle, ça donne quoi ?','Wat krijg je als een eend bevriest?','What do you get when a duck freezes?','Bir ördek donarsa ne olur?'),
+ [K('곰은 사과를 어떻게 먹을까?','Comment un ours mange-t-il une pomme ?','Hoe eet een beer een appel?','How does a bear eat an apple?','Bir ayıcık elmayı nasıl yer?'),
+  K('베어 먹지!','« Be-eo meokji » : en croquant dedans. Et « be-eo » se dit comme bear.','“Be-eo meokji”: met een flinke hap. En “be-eo” klinkt als bear.','“Be-eo meokji”: by biting into it. And “be-eo” sounds like bear.','“Be-eo meokji”: ısırarak. “Be-eo” da bear gibi okunur.')],
+ [K('물고기의 반대말은?','Le contraire de « mulgogi », le poisson ?','Het tegenovergestelde van “mulgogi”, vis?','The opposite of “mulgogi”, fish?','“Mulgogi”nin, yani balığın tersi ne?'),
+  K('불고기!','Bulgogi ! « Mul », c’est l’eau. « Bul », c’est le feu.','Bulgogi! “Mul” is water. “Bul” is vuur.','Bulgogi! “Mul” is water. “Bul” is fire.','Bulgogi! “Mul” su demek, “bul” ateş.')],
+ [K('소금의 유통기한은?','La date limite du sel ?','De houdbaarheidsdatum van zout?','The use-by date of salt?','Tuzun son kullanma tarihi ne?'),
+  K('천일염!','« Cheonil-yeom », le sel de mer. À l’oreille : le sel de mille jours.','“Cheonil-yeom”, zeezout. Het klinkt als: zout van duizend dagen.','“Cheonil-yeom”, sea salt. It sounds like: thousand-day salt.','“Cheonil-yeom”, deniz tuzu. Kulağa “bin günlük tuz” gibi gelir.')],
+ [K('오리가 얼면?','Un canard qui gèle, ça donne quoi ?','Wat krijg je als een eend bevriest?','What do you get when a duck freezes?','Bir ördek donarsa ne olur?'),
   K('언덕!','« Eon », gelé. « Deok », duck. Et « eondeok », c’est une colline. Comme la mienne.','“Eon” is bevroren, “deok” is duck. En “eondeok” is een heuvel. Zoals de mijne.','“Eon” means frozen, “deok” is duck. And “eondeok” is a hill. Like mine.','“Eon” donmuş, “deok” duck. “Eondeok” ise tepe demek. Benimki gibi.')],
- [K('세상에서 제일 뜨거운 과일은?','Le fruit le plus chaud du monde ?','Het heetste fruit ter wereld?','The hottest fruit in the world?','Dünyanın en sıcak meyvesi ne?'),
-  K('천도복숭아!','« Cheondo-boksunga », la nectarine. À l’oreille : la pêche à mille degrés.','“Cheondo-boksunga”, de nectarine. Het klinkt als: perzik van duizend graden.','“Cheondo-boksunga”, the nectarine. It sounds like: thousand-degree peach.','“Cheondo-boksunga”, nektarin. Kulağa “bin derecelik şeftali” gibi gelir.')],
- [K('우유가 넘어지면?','Du lait qui tombe, ça dit quoi ?','Wat zegt melk als het omvalt?','What does milk say when it falls over?','Süt düşünce ne der?'),
-  K('아야!','Couche 우유 sur le côté : ça donne 아야. Et « aya », c’est « aïe ».','Leg 우유 op zijn kant en je krijgt 아야. En “aya” betekent “au”.','Tip 우유 on its side and you get 아야. And “aya” means “ouch”.','우유’yu yan yatır: 아야 olur. “Aya” da “ay!” demek.')]];
+ [K('세상에서 제일 뜨거운 과일은?','Le fruit le plus chaud du monde ?','Het heetste fruit ter wereld?','The hottest fruit in the world?','Dünyanın en sıcak meyvesi ne?'),
+  K('천도복숭아!','« Cheondo-boksunga », la nectarine. À l’oreille : la pêche à mille degrés.','“Cheondo-boksunga”, de nectarine. Het klinkt als: perzik van duizend graden.','“Cheondo-boksunga”, the nectarine. It sounds like: thousand-degree peach.','“Cheondo-boksunga”, nektarin. Kulağa “bin derecelik şeftali” gibi gelir.')],
+ [K('우유가 넘어지면?','Du lait qui tombe, ça dit quoi ?','Wat zegt melk als het omvalt?','What does milk say when it falls over?','Süt düşünce ne der?'),
+  K('아야!','Couche 우유 sur le côté : ça donne 아야. Et « aya », c’est « aïe ».','Leg 우유 op zijn kant en je krijgt 아야. En “aya” betekent “au”.','Tip 우유 on its side and you get 아야. And “aya” means “ouch”.','우유’yu yan yatır: 아야 olur. “Aya” da “ay!” demek.')],
+ [K('차가 놀라면?','Une voiture qui sursaute, ça donne quoi ?','Wat krijg je als een auto schrikt?','What do you get when a car gets startled?','Bir araba irkilirse ne olur?'),
+  K('카놀라유!','« Ka-nolla-yu », l’huile de colza. À l’oreille : « car » + « nolla », surpris.','“Ka-nolla-yu”, koolzaadolie. Het klinkt als: car + “nolla”, geschrokken.','“Ka-nolla-yu”, canola oil. It sounds like: car + “nolla”, startled.','“Ka-nolla-yu”, kanola yağı. Kulağa “car” + “nolla” (irkilmiş) gibi gelir.')],
+ [K('소는 어떻게 웃을까?','Comment rit une vache ?','Hoe lacht een koe?','How does a cow laugh?','Bir inek nasıl güler?'),
+  K('우하하!','« U-haha ! » Le « u » de « uyu », le lait, veut dire vache.','“U-haha!” De “u” van “uyu”, melk, betekent koe.','“U-haha!” The “u” in “uyu”, milk, means cow.','“U-haha!” “Uyu”daki, yani sütteki “u” inek demek.')],
+ [K('오리를 생으로 먹으면?','Un canard mangé cru, ça donne quoi ?','Wat krijg je als je eend rauw eet?','What do you get if you eat duck raw?','Ördeği çiğ yersen ne olur?'),
+  K('회오리!','« Hoe-ori », une tornade. « Hoe », c’est le poisson cru. « Ori », le canard.','“Hoe-ori”, een wervelwind. “Hoe” is rauwe vis, “ori” is eend.','“Hoe-ori”, a whirlwind. “Hoe” is raw fish, “ori” is duck.','“Hoe-ori”, hortum. “Hoe” çiğ balık, “ori” ördek.')],
+ [K('고기 먹을 때마다 따라오는 개는?','Quel chien te suit chaque fois que tu manges de la viande ?','Welke hond komt mee telkens als je vlees eet?','Which dog follows you every time you eat meat?','Her et yediğinde peşinden gelen köpek hangisi?'),
+  K('이쑤시개!','« I-ssusi-gae », le cure-dent. « Gae » veut dire chien.','“I-ssusi-gae”, de tandenstoker. “Gae” betekent hond.','“I-ssusi-gae”, the toothpick. “Gae” means dog.','“I-ssusi-gae”, kürdan. “Gae” köpek demek.')],
+ [K('세상에서 가장 쉬운 숫자는?','Le nombre le plus facile du monde ?','Het makkelijkste getal ter wereld?','The easiest number in the world?','Dünyanın en kolay sayısı ne?'),
+  K('십구만!','« Sip-gu-man », 190 000. À l’oreille : « swipguman », trop facile.','“Sip-gu-man”, 190.000. Het klinkt als “swipguman”: makkie.','“Sip-gu-man”, 190,000. It sounds like “swipguman”: easy.','“Sip-gu-man”, 190.000. Kulağa “swipguman” gibi gelir: çok kolay.')],
+ [K('사과가 웃으면?','Une pomme qui rit, ça donne quoi ?','Wat krijg je als een appel lacht?','What do you get when an apple laughs?','Bir elma gülerse ne olur?'),
+  K('풋사과!','« Put-sagwa », la pomme verte. « Put ! », c’est un petit rire étouffé.','“Put-sagwa”, een groene appel. “Put!” is een ingehouden lachje.','“Put-sagwa”, a green apple. “Put!” is a little snort of laughter.','“Put-sagwa”, yeşil elma. “Put!” bıyık altından gülme sesi.')]];
 
 /* ----- rêves et projets : étoile filante sur la colline, et lieux pas encore ouverts sur la carte -----
    ordre : 0 Panigale, 1 permis et R7, 2 Lamborghini, 3 son école, 4 la Corée, 5 Paris à Noël, 6 les macarons en Maybach */
@@ -299,8 +327,9 @@ const LYRICS=[{...LYRIC,ko:LYRIC_KO},
  {fr:'Tu vas tout déchirer, {n}.',nl:'Je gaat knallen, {n}.',en:'You will smash it, {n}.',tr:'Harika olacaksın, {n}.',ko:K('화이팅!','courage, tu vas y arriver !','zet ’m op!','you’ve got this!','başaracaksın!')}];
 
 /* ----- ce que reçoit le téléphone de l'ours (même ordre que « why » plus bas) ----- */
-/* Ce que l'ours reçoit d'autre, toujours en français. Rien ne part sans elle : elle appuie sur « Envoyer à mon ours »,
-   ou bien c'est une étape du jeu, et elle ne part que si elle a dit oui à Mandu (« followAsk », case dans la collection).
+/* Ce que l'ours reçoit d'autre, toujours en français. Rien ne part en cachette : chaque envoi s'affiche à l'écran (« told »).
+   Écran principal (journée nulle, câlin record) : l'envoi part sans question, c'est voulu par l'ours ; la feuille le dit avant (« tellBad »).
+   Ailleurs : elle appuie sur « Envoyer à mon ours », ou c'est une étape du jeu, qui ne part que si elle a dit oui à Mandu (« followAsk », case dans la collection).
    Chaque envoi s'affiche à l'écran (« told »). Ne jamais en faire un suivi caché.
    BAD_TEXT : le genre de journée nulle, même ordre que « badWhy ». CH_FR : les goûts de chicha, même ordre que « flav ». */
 const BAD_TEXT=['Elle est fatiguée','Elle est triste','Elle est énervée','Elle est stressée','Sans raison précise'];
@@ -346,7 +375,7 @@ const UI={
    sing:'Qu’est-ce que je te chante ?',tunes:['Je pense à toi','La berceuse de l’ours','Courage, 화이팅 !'],
    open2:'La Lamborghini est débloquée !',blow:'Souffler',flav:['Menthe','Pomme','Pastèque','Red Bull'],listen:'Tiens, écoute ça',tube:'Chaque morceau s’ouvre dans YouTube.',
    lights:'Lumières',left:n=>`Encore ${n} à allumer.`,boxBtn:'Composer ma boîte',boxHow:'Choisis six macarons.',mac:['framboise','pistache','citron','chocolat','violette','caramel'],
-   many:x=>`Beaucoup de ${x}. Tu sais ce que tu veux.`,share:'Envoyer à mon ours',told:'Ton ours est au courant.',tellBad:'Le dire à mon ours',songOwn:'Une chanson pour ton ours : titre ou lien…',songSent:'Envoyé. Ton ours va l’écouter en pensant à toi.',mixFor:'Ta chicha, pour ton ours',
+   many:x=>`Beaucoup de ${x}. Tu sais ce que tu veux.`,share:'Envoyer à mon ours',told:'Ton ours est au courant.',tellBad:'Ton ours sera prévenu, pour prendre soin de toi.',songOwn:'Une chanson pour ton ours : titre ou lien…',songSent:'Envoyé. Ton ours va l’écouter en pensant à toi.',mixFor:'Ta chicha, pour ton ours',
    tally:'Découvertes',cat:{joke:'Blagues',gag:'Secrets du décor',shape:'Formes de fumée',fish:'Pêche',tune:'Mélodies',bad:'Jours de pluie',wish:'Vœux',place:'Lieux',extra:'Exploits',look:'Looks de Mandu',ride:'Garage'},
    followT:'Une petite question',followAsk:'Ton ours aimerait suivre tes aventures ici : tes trouvailles, tes étapes. C’est toi qui décides.',followYes:'Oui, raconte-lui',followNo:'Non, ça reste entre nous',
    followNote:'Tu peux changer d’avis dans la collection.',followTick:'Raconter mes aventures à mon ours',followOk:'D’accord. Il saura, et il sera fier.',followKo:'D’accord. Ça reste entre toi et Mandu.',fishCast:'Lancer la ligne',fishWait:'Attends…',fishPull:'Tire !',fishT:'Ta pêche',fishNote:'Les ombres : ce qu’il reste à sortir de l’eau.',
@@ -368,7 +397,7 @@ const UI={
    sing:'Wat zal ik voor je zingen?',tunes:['Ik denk aan jou','Het slaapliedje van de beer','Zet ’m op, 화이팅!'],
    open2:'De Lamborghini is vrijgespeeld!',blow:'Blazen',flav:['Munt','Appel','Meloen','Red Bull'],listen:'Hé, luister eens',tube:'Elk nummer opent in YouTube.',
    lights:'Lichtjes',left:n=>`Nog ${n} te gaan.`,boxBtn:'Mijn doosje vullen',boxHow:'Kies zes macarons.',mac:['framboos','pistache','citroen','chocolade','viooltje','karamel'],
-   many:x=>`Veel ${x}. Jij weet wat je wilt.`,share:'Stuur naar mijn beer',told:'Je beer weet het.',tellBad:'Zeg het tegen mijn beer',songOwn:'Een liedje voor je beer: titel of link…',songSent:'Verstuurd. Je beer gaat luisteren en aan je denken.',mixFor:'Jouw shisha, voor je beer',
+   many:x=>`Veel ${x}. Jij weet wat je wilt.`,share:'Stuur naar mijn beer',told:'Je beer weet het.',tellBad:'Je beer krijgt een seintje, zodat hij voor je kan zorgen.',songOwn:'Een liedje voor je beer: titel of link…',songSent:'Verstuurd. Je beer gaat luisteren en aan je denken.',mixFor:'Jouw shisha, voor je beer',
    tally:'Ontdekt',cat:{joke:'Grappen',gag:'Geheimen in het decor',shape:'Rookfiguren',fish:'Vangst',tune:'Melodieën',bad:'Regendagen',wish:'Wensen',place:'Plekken',extra:'Stunts',look:'Looks van Mandu',ride:'Garage'},
    followT:'Een vraagje',followAsk:'Je beer zou je avonturen hier graag volgen: wat je vindt, wat je haalt. Jij beslist.',followYes:'Ja, vertel het hem',followNo:'Nee, dit blijft tussen ons',
    followNote:'Je kunt dit altijd aanpassen in de verzameling.',followTick:'Mijn avonturen aan mijn beer vertellen',followOk:'Oké. Hij hoort het, en hij zal trots zijn.',followKo:'Oké. Dit blijft tussen jou en Mandu.',fishCast:'Hengel uitgooien',fishWait:'Wachten…',fishPull:'Trekken!',fishT:'Jouw vangst',fishNote:'De schaduwen: wat er nog in het water zit.',
@@ -390,7 +419,7 @@ const UI={
    sing:'What shall I sing you?',tunes:['I think of you','The bear’s lullaby','You’ve got this, 화이팅!'],
    open2:'The Lamborghini is unlocked!',blow:'Blow',flav:['Mint','Apple','Melon','Red Bull'],listen:'Here, listen to this',tube:'Each track opens in YouTube.',
    lights:'Lights',left:n=>`${n} more to light.`,boxBtn:'Fill my box',boxHow:'Pick six macarons.',mac:['raspberry','pistachio','lemon','chocolate','violet','caramel'],
-   many:x=>`A lot of ${x}. You know what you want.`,share:'Send to my bear',told:'Your bear knows.',tellBad:'Tell my bear',songOwn:'A song for your bear: title or link…',songSent:'Sent. Your bear will listen and think of you.',mixFor:'Your shisha, for your bear',
+   many:x=>`A lot of ${x}. You know what you want.`,share:'Send to my bear',told:'Your bear knows.',tellBad:'Your bear will be told, so he can look after you.',songOwn:'A song for your bear: title or link…',songSent:'Sent. Your bear will listen and think of you.',mixFor:'Your shisha, for your bear',
    tally:'Discoveries',cat:{joke:'Jokes',gag:'Hidden details',shape:'Smoke shapes',fish:'Catch',tune:'Melodies',bad:'Rainy days',wish:'Wishes',place:'Places',extra:'Feats',look:'Mandu’s looks',ride:'Garage'},
    followT:'A quick question',followAsk:'Your bear would love to follow your adventures here: what you find, what you unlock. You decide.',followYes:'Yes, tell him',followNo:'No, this stays between us',
    followNote:'You can change your mind in the collection.',followTick:'Tell my bear about my adventures',followOk:'Okay. He’ll know, and he’ll be proud.',followKo:'Okay. It stays between you and Mandu.',fishCast:'Cast the line',fishWait:'Wait…',fishPull:'Pull!',fishT:'Your catch',fishNote:'The shadows: what’s still in the water.',
@@ -412,7 +441,7 @@ const UI={
    sing:'Sana ne söyleyeyim?',tunes:['Aklımdasın','Ayıcığın ninnisi','Başaracaksın, 화이팅!'],
    open2:'Lamborghini açıldı!',blow:'Üfle',flav:['Nane','Elma','Karpuz','Red Bull'],listen:'Al, şunu dinle',tube:'Her şarkı YouTube’da açılır.',
    lights:'Işıklar',left:n=>`${n} tane kaldı.`,boxBtn:'Kutumu doldur',boxHow:'Altı makaron seç.',mac:['ahududu','fıstık','limon','çikolata','menekşe','karamel'],
-   many:x=>`Bol bol ${x}. Ne istediğini biliyorsun.`,share:'Ayıcığıma gönder',told:'Ayıcığının haberi var.',tellBad:'Ayıcığıma söyle',songOwn:'Ayıcığın için bir şarkı: adı ya da linki…',songSent:'Gönderildi. Ayıcığın seni düşünerek dinleyecek.',mixFor:'Senin nargilen, ayıcığın için',
+   many:x=>`Bol bol ${x}. Ne istediğini biliyorsun.`,share:'Ayıcığıma gönder',told:'Ayıcığının haberi var.',tellBad:'Ayıcığına haber gidecek, seninle ilgilenebilsin diye.',songOwn:'Ayıcığın için bir şarkı: adı ya da linki…',songSent:'Gönderildi. Ayıcığın seni düşünerek dinleyecek.',mixFor:'Senin nargilen, ayıcığın için',
    tally:'Keşifler',cat:{joke:'Şakalar',gag:'Gizli ayrıntılar',shape:'Duman şekilleri',fish:'Oltaya gelenler',tune:'Melodiler',bad:'Yağmurlu günler',wish:'Dilekler',place:'Yerler',extra:'Başarılar',look:'Mandu’nun görünüşleri',ride:'Garaj'},
    followT:'Küçük bir soru',followAsk:'Ayıcığın buradaki maceralarını takip etmek isterdi: bulduklarını, açtıklarını. Karar senin.',followYes:'Evet, anlat ona',followNo:'Hayır, aramızda kalsın',
    followNote:'Fikrini koleksiyondan değiştirebilirsin.',followTick:'Maceralarımı ayıcığıma anlat',followOk:'Tamam. Haberi olacak, gurur da duyacak.',followKo:'Tamam. Bu seninle Mandu arasında kalıyor.',fishCast:'Oltayı at',fishWait:'Bekle…',fishPull:'Çek!',fishT:'Tuttukların',fishNote:'Gölgeler: hâlâ suda olanlar.',
