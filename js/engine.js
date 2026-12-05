@@ -28,9 +28,10 @@ function say(m){ if(typeof m==='string')m=[m]; const g=m[1]; copyBtn.hidden=true
   clearTimeout(bubbleTimer); if(cur&&cur.toast) bubbleTimer=setTimeout(()=>bubble.classList.add('idle'),5200); }
 
 /* « Copier » sous la bulle : pour une blague, qu'elle puisse la coller où elle veut. Le bouton s'en va à la phrase suivante. */
-let copyText='';
-function offerCopy(t){ copyText=t; copyBtn.textContent=T().copy; copyBtn.hidden=false; }
-copyBtn.onclick=()=>(navigator.clipboard?navigator.clipboard.writeText(copyText):Promise.reject())
+let copyText='', offerDo=null;
+function offerCopy(t){ copyText=t; offerDo=null; copyBtn.textContent=T().copy; copyBtn.hidden=false; }
+function offer(label,fn){ offerDo=fn; copyBtn.textContent=label; copyBtn.hidden=false; }   // le même bouton sous la bulle, pour autre chose que copier
+copyBtn.onclick=()=>offerDo?offerDo():(navigator.clipboard?navigator.clipboard.writeText(copyText):Promise.reject())
   .catch(()=>{ const a=document.createElement('textarea'); a.value=copyText; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); })   // vieux navigateurs
   .then(()=>{ copyBtn.textContent=T().copied; blip(9); });
 

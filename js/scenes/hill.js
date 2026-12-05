@@ -104,19 +104,25 @@ SCENES.hill=(()=>{
   /* ----- son journal : il reste sur son appareil (S.diary, la plus récente en premier). Rien ne part tout seul et l'ours n'est pas prévenu qu'elle écrit.
      Pour partager : elle ouvre une page, garde ce qu'elle veut dans une copie, et envoie. Sa page, elle, ne change pas. ----- */
   const day=(d,full)=>new Date(d).toLocaleString(S.lang,{weekday:full?'long':undefined,day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+  const dname=p=>p.w&&T().dreamT?`${T().dreamT} · ${new Date(p.d).toLocaleDateString(S.lang,{day:'numeric',month:'long'})}`:day(p.d);   // une page de rêve porte son nom
   function showDiary(){ const u=T(); blip(5);
     openSheet(`<h2>${u.diaryT}</h2><div class="own col"><textarea id="diaryMsg" rows="4" maxlength="2000" placeholder="${u.diaryPh}">${esc(S.draft||'')}</textarea><button type="button" class="btn" data-dkeep>${u.diaryKeep}</button></div>`
-      +(S.diary.length?`<div class="songs pages">${S.diary.map((p,i)=>`<button type="button" class="page" data-dpage="${i}"><b>${day(p.d)}${p.s?`<i>${u.diaryMark}</i>`:''}</b><span>${esc(p.t.slice(0,90))}</span></button>`).join('')}</div>`:'')
+      +(S.diary.length?`<div class="songs pages">${S.diary.map((p,i)=>`<button type="button" class="page" data-dpage="${i}"><b>${dname(p)}${p.s?`<i>${u.diaryMark}</i>`:''}</b><span>${esc(p.t.slice(0,90))}</span></button>`).join('')}</div>`:'')
       +`<p class="note">${u.diaryNote}</p><button type="button" class="x" data-x>${u.ok}</button>`); }
   function keepPage(){ const f=$('#diaryMsg'), t=f.value.trim(); if(!t) return f.focus(); S.diary.unshift({d:Date.now(),t}); S.draft=''; save(); seen('xdiary');
     sheet.hidden=true; mood(); react('hop joy',700); say(T().diaryKept); chord(); }
   function showPage(i){ const u=T(), p=S.diary[i]; if(!p) return showDiary();
-    openSheet(`<h2>${day(p.d,1)}</h2><p class="read">${esc(p.t)}</p><button type="button" class="more" data-dshare="${i}">${u.share}</button><button type="button" data-ddel="${i}">${u.diaryDel}</button><button type="button" class="x" data-dback>${u.back}</button>`); }
+    openSheet(`<h2>${p.w?dname(p):day(p.d,1)}</h2><p class="read">${esc(p.t)}</p><button type="button" class="more" data-dshare="${i}">${u.share}</button><button type="button" data-ddel="${i}">${u.diaryDel}</button><button type="button" class="x" data-dback>${u.back}</button>`); }
   function sharePage(i){ const u=T(), p=S.diary[i];
     openSheet(`<h2>${u.share}</h2><p class="note">${u.diaryPart}</p><div class="own col"><textarea id="diaryCut" rows="5" maxlength="600">${esc(p.t.slice(0,600))}</textarea><button type="button" class="btn" data-dsend="${i}">${u.send}</button></div><button type="button" class="x" data-dpage="${i}">${u.back}</button>`); }
   function sendPage(i){ const f=$('#diaryCut'), t=f.value.trim(), p=S.diary[i]; if(!t) return f.focus(); sheet.hidden=true; mood();
-    sendBear(NEWS.diary(t),T().diarySent).then(ok=>{ if(ok){ p.s=1; save(); } }); }   // « envoyé » ne s'affiche que si c'est vraiment parti
+    sendBear((p.w&&NEWS.dream||NEWS.diary)(t),T().diarySent).then(ok=>{ if(ok){ p.s=1; save(); } }); }   // « envoyé » ne s'affiche que si c'est vraiment parti
   function delPage(b){ if(!b.dataset.sure){ b.dataset.sure=1; b.textContent=T().diarySure; return; } S.diary.splice(+b.dataset.ddel,1); save(); showDiary(); }   // deux appuis pour supprimer
+  /* son rêve à elle : une page de son journal, marquée (w). Comme le reste du journal, elle reste sur son appareil et ne part que si elle l'envoie. */
+  function askDream(){ const u=T(); blip(5);
+    openSheet(`<h2>${u.dreamT}</h2><div class="own col"><textarea id="dreamMsg" rows="4" maxlength="2000" placeholder="${u.dreamPh}">${esc(S.wdraft||'')}</textarea><button type="button" class="btn" data-wkeep>${u.diaryKeep}</button></div><p class="note">${u.diaryNote}</p><button type="button" class="x" data-x>${u.x}</button>`); }
+  function keepDream(){ const f=$('#dreamMsg'), t=f.value.trim(); if(!t) return f.focus(); S.diary.unshift({d:Date.now(),t,w:1}); S.wdraft=''; save(); seen('xdiary');
+    sheet.hidden=true; mood(); react('hop joy',700); say(T().dreamKept); chord(); burst('star',6,petXY()); }
   /* prévenir l'ours : notification envoyée par ntfy.sh */
   const askPing=()=>{ const u=T(); openSheet(`<h2>${u.ask}</h2><button type="button" class="more" data-why="6">${SAVE_ME}</button>`+u.why.map((w,i)=>`<button type="button" data-why="${i}">${w}</button>`).join('')
     +(OWN_MESSAGE?`<div class="own tri"><textarea id="ownMsg" rows="2" maxlength="240" placeholder="${u.own}"></textarea>${voiceBox('Elle t’a laissé un vocal',1)}<button type="button" class="btn" data-own>${u.send}</button></div>`:'')+`<button type="button" class="x" data-x>${u.x}</button>`); };
@@ -159,8 +165,8 @@ SCENES.hill=(()=>{
   function showPhoto(i){ const p=PHOTOS[i], n=PHOTOS.length; blip(9);
     openSheet(`<img class="photo" src="${p.src}" alt="">`+(p[S.lang]?`<h2>${p[S.lang]}</h2>`:'')+(n>1?`<button type="button" class="more" data-photo="${(i+1)%n}">${T().photoNext}</button>`:'')+`<button type="button" class="x" data-x>${T().ok}</button>`); }
 
-  /* toucher le ciel : une étoile filante et un rêve */
-  function wish(x,y){ const st=document.createElement('div'); st.className='shoot'; st.style.cssText=`left:${x}px;top:${y}px`; fx.append(st); setTimeout(()=>st.remove(),1000); const k=Math.random()*DREAMS[S.lang].length|0; seen('d'+k); say(DREAMS[S.lang][k]); chord(); hearts(1); }
+  /* toucher le ciel : une étoile filante et un rêve, puis « Et ton rêve à toi ? » sous la bulle, sans insister : le bouton part à la phrase suivante */
+  function wish(x,y){ const st=document.createElement('div'); st.className='shoot'; st.style.cssText=`left:${x}px;top:${y}px`; fx.append(st); setTimeout(()=>st.remove(),1000); const k=Math.random()*DREAMS[S.lang].length|0; seen('d'+k); say(DREAMS[S.lang][k]); if(T().dreamAsk&&typeof offer==='function') offer(T().dreamAsk,askDream); chord(); hearts(1); }
 
   /* toucher n'importe où */
   function tap(e){
@@ -192,14 +198,14 @@ SCENES.hill=(()=>{
       h.addEventListener('contextmenu',e=>e.preventDefault());
       h.addEventListener('keydown',e=>{ if((e.key===' '||e.key==='Enter')&&!e.repeat){ e.preventDefault(); hugStart(); } });
       h.addEventListener('keyup',e=>{ if(e.key===' '||e.key==='Enter') hugEnd(); });
-      sheet.addEventListener('input',e=>{ if(e.target.id==='diaryMsg'){ S.draft=e.target.value; save(); } });   // ce qu'elle écrit n'est pas perdu si la feuille se ferme
+      sheet.addEventListener('input',e=>{ if(e.target.id==='diaryMsg'){ S.draft=e.target.value; save(); } if(e.target.id==='dreamMsg'){ S.wdraft=e.target.value; save(); } });   // ce qu'elle écrit n'est pas perdu si la feuille se ferme
       sheet.addEventListener('click',e=>{ if(rec&&rec.state==='recording'&&!e.target.closest('[data-rec]')) recStop();   // elle touche autre chose pendant qu'elle enregistre : on arrête
         const d=e.target.dataset; if(d.why!==undefined) return ping(+d.why); if(d.bad!==undefined) return rain(+d.bad); if(d.tune!==undefined) return song(+d.tune);
         const q=a=>e.target.closest('[data-'+a+']'); let b;
         if(b=q('voice')) return voiceSheet(b.dataset.voice); if(b=q('rec')) return record(b.closest('.voice')); if(q('vsend')) return sendVoice();
         if(b=q('think')) return b.dataset.think==='talk'?talkThink():b.dataset.think==='diary'?showDiary():askThink();
         if(q('tsend')){ const f=$('#thinkMsg'), m=f.value.trim(); return m?ping(0,m,'Elle pense trop et t’écrit'):f.focus(); }
-        if(q('dkeep')) return keepPage(); if(b=q('dpage')) return showPage(+b.dataset.dpage); if(q('dback')) return showDiary();
+        if(q('wkeep')) return keepDream(); if(q('dkeep')) return keepPage(); if(b=q('dpage')) return showPage(+b.dataset.dpage); if(q('dback')) return showDiary();
         if(b=q('dshare')) return sharePage(+b.dataset.dshare); if(b=q('dsend')) return sendPage(+b.dataset.dsend); if(b=q('ddel')) return delPage(b);
         if(b=q('photo')) return showPhoto(+b.dataset.photo);
         if(e.target.closest('[data-songs]')) return showSongs();
