@@ -196,19 +196,23 @@ const AJAE=[
   K('풋사과!','« Put-sagwa », la pomme verte. « Put ! », c’est un petit rire étouffé.','“Put-sagwa”, een groene appel. “Put!” is een ingehouden lachje.','“Put-sagwa”, a green apple. “Put!” is a little snort of laughter.','“Put-sagwa”, yeşil elma. “Put!” bıyık altından gülme sesi.')]];
 
 /* ----- rêves et projets : étoile filante sur la colline, et lieux pas encore ouverts sur la carte -----
-   ordre : 0 Panigale, 1 permis et R7, 2 Lamborghini, 3 son école, 4 la Corée, 5 Paris à Noël, 6 les macarons en Maybach */
+   ordre : 0 Panigale, 1 permis et R7, 2 Lamborghini, 3 son école, 4 la Corée, 5 Paris à Noël, 6 les macarons en Maybach, 7 son vrai rêve, dit par lui le 2026-12-05 (toujours ajouter à la fin : le garage et la carte comptent sur les numéros) */
 const DREAMS={fr:[['Vœu n° 1 : une Panigale V4S rouge. Toi devant, ton ours derrière. Ou l’inverse.'],['Ton ours passe son permis moto. D’abord une R7. Son rêve : rouler à deux.'],
-  ['Ton ours rêve d’une Lamborghini. Moi je rêve d’y monter dans ta poche.'],['Ton école, {n}. Si tu veux y retourner, ton ours fera tout pour t’aider. Promis. 화이팅 !'],
-  ['La Corée, l’an prochain. Il te garde une place, et tu as tout le temps d’y réfléchir.'],['Paris à Noël, les lumières, et des macarons à goûter un par un.'],['Vœu de ton ours : des macarons Ladurée, à l’arrière d’une Maybach.']],
+  ['Ton ours rêve de plusieurs Lamborghini. Moi je rêve d’y monter dans ta poche.'],['Ton école, {n}. Si tu veux y retourner, ton ours fera tout pour t’aider. Promis. 화이팅 !'],
+  ['La Corée, l’an prochain. Il te garde une place, et tu as tout le temps d’y réfléchir.'],['Paris à Noël, les lumières, et des macarons à goûter un par un.'],['Vœu de ton ours : des macarons Ladurée, à l’arrière d’une Maybach.'],
+  ['Le rêve de ton ours : plusieurs Lamborghini, une belle maison, plein de montres, sa famille qui va bien. Et surtout, vivre tout ça avec toi.']],
  nl:[['Wens 1: een rode Panigale V4S. Jij voorop, je beer achterop. Of andersom.'],['Je beer haalt zijn motorrijbewijs. Eerst een R7. Zijn droom: samen rijden.'],
-  ['Je beer droomt van een Lamborghini. Ik droom ervan mee te rijden in jouw zak.'],['Jouw school, {n}. Als je terug wilt, doet je beer er alles aan om je te helpen. Beloofd. 화이팅!'],
-  ['Korea, volgend jaar. Hij houdt een plekje voor je vrij, en je hebt alle tijd om erover na te denken.'],['Parijs met kerst, de lichtjes, en macarons om één voor één te proeven.'],['Wens van je beer: macarons van Ladurée, achter in een Maybach.']],
+  ['Je beer droomt van meerdere Lamborghini’s. Ik droom ervan mee te rijden in jouw zak.'],['Jouw school, {n}. Als je terug wilt, doet je beer er alles aan om je te helpen. Beloofd. 화이팅!'],
+  ['Korea, volgend jaar. Hij houdt een plekje voor je vrij, en je hebt alle tijd om erover na te denken.'],['Parijs met kerst, de lichtjes, en macarons om één voor één te proeven.'],['Wens van je beer: macarons van Ladurée, achter in een Maybach.'],
+  ['De droom van je beer: meerdere Lamborghini’s, een mooi huis, veel horloges, een gezonde familie. En vooral: dit alles samen met jou.']],
  en:[['Wish no. 1: a red Panigale V4S. You in front, your bear behind. Or the other way round.'],['Your bear is getting his bike licence. First an R7. His dream: riding together.'],
-  ['Your bear dreams of a Lamborghini. I dream of riding along in your pocket.'],['Your school, {n}. If you want to go back, your bear will do everything to help you. Promise. 화이팅!'],
-  ['Korea, next year. He’s saving you a seat, and you have all the time you need to think about it.'],['Paris at Christmas, the lights, and macarons to taste one by one.'],['Your bear’s wish: Ladurée macarons, in the back of a Maybach.']],
+  ['Your bear dreams of several Lamborghinis. I dream of riding along in your pocket.'],['Your school, {n}. If you want to go back, your bear will do everything to help you. Promise. 화이팅!'],
+  ['Korea, next year. He’s saving you a seat, and you have all the time you need to think about it.'],['Paris at Christmas, the lights, and macarons to taste one by one.'],['Your bear’s wish: Ladurée macarons, in the back of a Maybach.'],
+  ['Your bear’s dream: several Lamborghinis, a beautiful house, lots of watches, his family doing well. And above all, living all of it with you.']],
  tr:[['Dilek 1: kırmızı bir Panigale V4S. Sen önde, ayıcığın arkada. Ya da tam tersi.'],['Ayıcığın motosiklet ehliyeti alıyor. Önce bir R7. Hayali: birlikte sürmek.'],
-  ['Ayıcığın bir Lamborghini hayal ediyor. Ben de senin cebinde gelmeyi.'],['Okulun, {n}. Dönmek istersen ayıcığın sana yardım etmek için her şeyi yapacak. Söz. 화이팅!'],
-  ['Seneye Kore. Sana bir yer ayırıyor, düşünmek için de bolca vaktin var.'],['Noel’de Paris, ışıklar ve tek tek tadılacak makaronlar.'],['Ayıcığının dileği: bir Maybach’ın arka koltuğunda Ladurée makaronları.']]};
+  ['Ayıcığın birkaç Lamborghini hayal ediyor. Ben de senin cebinde gelmeyi.'],['Okulun, {n}. Dönmek istersen ayıcığın sana yardım etmek için her şeyi yapacak. Söz. 화이팅!'],
+  ['Seneye Kore. Sana bir yer ayırıyor, düşünmek için de bolca vaktin var.'],['Noel’de Paris, ışıklar ve tek tek tadılacak makaronlar.'],['Ayıcığının dileği: bir Maybach’ın arka koltuğunda Ladurée makaronları.'],
+  ['Ayıcığının hayali: birkaç Lamborghini, güzel bir ev, bir sürü saat, ailesinin iyi olması. Ve en çok da bunların hepsini seninle yaşamak.']]};
 
 /* ----- lieux de la carte qui n'ont pas de rêve associé ----- */
 const TEASE={

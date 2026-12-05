@@ -45,6 +45,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #bubble.pop{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
 #say{margin:0;font:700 1.6rem/1.15 var(--hand);text-wrap:balance;word-break:keep-all}
+#bubble.long #say{font-size:1.2rem}   /* une longue phrase (le rêve de l'ours) : plus petite, pour ne pas passer sous les boutons du haut sur un petit écran */
 #gloss{display:block;margin-top:.15rem;font-size:.82rem;opacity:.65}
 #gloss:empty{display:none}
 /* hors de la colline, Mandu parle depuis un coin de l'écran : sa tête à gauche de la bulle */

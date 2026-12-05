@@ -23,7 +23,7 @@ const bubble=$('#bubble'), fx=$('#fx'), sheet=$('#sheet'), // le bouton est cré
 const speak=o=>pick(o.ko&&Math.random()<.2?o.ko:o[S.lang]);
 const nick=(t,i)=>{ const c=t.startsWith('{n}'); t=t.replace(/\{n\}/g,()=>i===undefined?pick(NICKS):NICKS[i%NICKS.length]); return c?t[0].toUpperCase()+t.slice(1):t; };   // glisse un petit nom
 let bubbleTimer;
-function say(m){ if(typeof m==='string')m=[m]; const g=m[1]; copyBtn.hidden=true; $('#say').textContent=nick(m[0]); $('#gloss').textContent=g?(g[S.lang]||g):'';
+function say(m){ if(typeof m==='string')m=[m]; const g=m[1]; copyBtn.hidden=true; $('#say').textContent=nick(m[0]); bubble.classList.toggle('long',$('#say').textContent.length>110); $('#gloss').textContent=g?(g[S.lang]||g):'';
   bubble.classList.remove('pop','idle'); void bubble.offsetWidth; bubble.classList.add('pop');
   clearTimeout(bubbleTimer); if(cur&&cur.toast) bubbleTimer=setTimeout(()=>bubble.classList.add('idle'),5200); }
 
