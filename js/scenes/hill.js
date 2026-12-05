@@ -7,6 +7,7 @@ SCENES.hill=(()=>{
   const mood=name=>{ sc++; stopSong(); hugOff(); pet.className=''; delete stage.dataset.kind; if(name!=='clear'){ $('#cloud').style.scale=''; $('#rain').style.opacity=''; }
     if(name)stage.dataset.mood=name; else delete stage.dataset.mood; };
 
+  const PIC=typeof PHOTOS!=='undefined'&&PHOTOS[0];   // leur photo, posée contre le panier (rien si un ancien fichier reste en cache)
   const html=()=>`
 <div id="wall"></div>
 <svg id="view" viewBox="0 0 260 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
@@ -41,7 +42,7 @@ SCENES.hill=(()=>{
   <div id="pet">
     <svg id="mandu" viewBox="0 0 240 250" aria-hidden="true">${ART.mandu()}</svg>
     <svg id="can" viewBox="0 0 20 34" aria-hidden="true">${ART.can(0)}</svg>
-    <svg id="snap" viewBox="0 0 240 240" aria-hidden="true">${FOU_ART.selfie?ART.fou('selfie'):''}</svg>
+    <svg id="snap" viewBox="0 0 240 240" aria-hidden="true">${PIC?`<g transform="rotate(-4 120 120)" stroke="${INK}" stroke-width="4" stroke-linejoin="round"><rect x="38" y="6" width="164" height="228" rx="9" fill="#fff"/><clipPath id="snapClip"><rect x="48" y="16" width="144" height="168" rx="4"/></clipPath><image href="${PIC.src}" x="48" y="16" width="144" height="168" preserveAspectRatio="xMidYMin slice" clip-path="url(#snapClip)"/><rect x="48" y="16" width="144" height="168" rx="4" fill="none" stroke-width="3"/>${heart(120,209,.85)}</g>`:''}</svg>
     <div class="paw" id="pawL"></div><div class="paw" id="pawR"></div>
   </div>
   <nav id="dock">
@@ -84,7 +85,7 @@ SCENES.hill=(()=>{
   const flat=m=>typeof m==='string'?m:m[0]+' ('+m[1][S.lang]+')';   // une blague coréenne se copie avec son explication
   const len=m=>typeof m==='string'?m.length:m[0].length+m[1][S.lang].length;
   /* fais-moi rire. De temps en temps, à la place d'une blague, Mandu sort un sticker de fou (FOU), tant qu'il en reste à découvrir. */
-  function lol(){ const k=FOU.findIndex((f,n)=>!f.spot&&!S.seen['k'+n]); S.lols=(S.lols|0)+1;
+  function lol(){ const k=FOU.findIndex((f,n)=>!S.seen['k'+n]); S.lols=(S.lols|0)+1;
     if(k>=0&&S.lols%4===2){ save(); mood(); react('hop joy',700); say(T().fouTease); return later(1500,()=>{ seen('k'+k); rim(); hearts(3); showFou(k); }); }
     const i=(S.joke|0)%(JOKES[S.lang].length+AJAE.length), [j,id]=joke(i); S.joke=i+1; save(); seen('j'+id); mood(); react('hop',560); say(j[0]);
     later(1700+len(j[0])*30,()=>{ say(j[1]); offerCopy(flat(j[0])+'\n'+flat(j[1])); rim(); react(id?'dance joy wide':'fall joy wide',id?2000:1500); burst('star',6,petXY()); hearts(2); }); }   // la première se joue : il tombe pour de vrai
@@ -127,6 +128,10 @@ SCENES.hill=(()=>{
       lastPing=Date.now(); say(reply||(own?r[S.lang]:i===6?u.saved:u.sent)); burst('heart',5,petXY()); chord(); flash($('#boat'),'hey',1600); }
     catch(e){ say(u.fail); } }
 
+  /* leurs photos, en grand. Elles restent dans l'appli : rien n'est envoyé. */
+  function showPhoto(i){ const p=PHOTOS[i], n=PHOTOS.length; blip(9);
+    openSheet(`<img class="photo" src="${p.src}" alt="">`+(p[S.lang]?`<h2>${p[S.lang]}</h2>`:'')+(n>1?`<button type="button" class="more" data-photo="${(i+1)%n}">${T().photoNext}</button>`:'')+`<button type="button" class="x" data-x>${T().ok}</button>`); }
+
   /* toucher le ciel : une étoile filante et un rêve */
   function wish(x,y){ const st=document.createElement('div'); st.className='shoot'; st.style.cssText=`left:${x}px;top:${y}px`; fx.append(st); setTimeout(()=>st.remove(),1000); const k=Math.random()*DREAMS[S.lang].length|0; seen('d'+k); say(DREAMS[S.lang][k]); chord(); hearts(1); }
 
@@ -141,8 +146,7 @@ SCENES.hill=(()=>{
     blip(); taps++;
     const under=document.elementsFromPoint(e.clientX,e.clientY), hit=id=>under.some(n=>n.closest&&n.closest(id));
     if(hit('#boat')){ flash($('#boat'),'hey',1500); if(bearGift([e.clientX,e.clientY])) return; spawn('heart',e.clientX,e.clientY); say(pick(BEAR[S.lang])); hearts(1); return; }
-    const k=FOU.findIndex(f=>f.spot);   // -1 si un ancien fichier reste en cache
-    if(k>=0&&hit('#snap')){ flash($('#snap'),'vroom',1500); if(seen('k'+k)) hearts(3); $('#snap').classList.remove('new'); return later(350,()=>showFou(k)); }   // leur photo, refaite par Mandu : elle s'ouvre en grand
+    if(PIC&&hit('#snap')){ flash($('#snap'),'vroom',1500); if(!S.photo){ S.photo=1; save(); hearts(3); } $('#snap').classList.remove('new'); return later(350,()=>showPhoto(0)); }   // leur photo : elle s'ouvre en grand
     if(hit('#moto')){ flash($('#moto'),'vroom',1500); say(pick(DREAMS[S.lang].slice(0,2))); hearts(1); return; }
     if(hit('#can')){ flash($('#can'),'vroom',1500); if(!collect('c1',[e.clientX,e.clientY])){ spawn('star',e.clientX,e.clientY); say(pick(CAN[S.lang])); hearts(1); } return; }
     if(e.clientY<innerHeight*.3){ wish(e.clientX,e.clientY); return; }
@@ -166,10 +170,11 @@ SCENES.hill=(()=>{
         const q=a=>e.target.closest('[data-'+a+']'); let b;
         if(q('dkeep')) return keepPage(); if(b=q('dpage')) return showPage(+b.dataset.dpage); if(q('dback')) return showDiary();
         if(b=q('dshare')) return sharePage(+b.dataset.dshare); if(b=q('dsend')) return sendPage(+b.dataset.dsend); if(b=q('ddel')) return delPage(b);
+        if(b=q('photo')) return showPhoto(+b.dataset.photo);
         if(e.target.closest('[data-songs]')) return showSongs();
         if(e.target.closest('[data-own]')){ const t=$('#ownMsg').value.trim(); if(t) ping(0,t); else $('#ownMsg').focus(); } }); },
     leave(){ mood(); },
-    enter(){ mood(); $('#snap').classList.toggle('new',!S.seen['k'+FOU.findIndex(f=>f.spot)]);
+    enter(){ mood(); $('#snap').classList.toggle('new',!S.photo);
       if(first&&TIME==='night'){ pet.classList.add('sleep'); say('z z z…'); }
       else { say(speak(first?GREET[TIME]:MESSAGES)); if(first) this.weather(); }
       first=false; },

@@ -1,6 +1,7 @@
 /* ===== le tuto d'arrivée : Mandu se présente, puis montre chaque bouton pendant que le reste devient flou =====
    Une seule fois (S.tour). À revoir depuis la collection (« Revoir le tuto »), ou avec ?tour dans l'adresse ;
    ?tour=ios force la carte « écran d'accueil », qui ne s'affiche sinon que sur iPhone, dans le navigateur.
+   Ses étapes suivent Safari sur iOS 26 (filmé par l'ours) : les trois traits, Partager, la flèche, Sur l'écran d'accueil, Ajouter.
    Les textes sont dans content.js (UI.<langue>.tour). Ce fichier se lance tout seul et rien d'autre n'en dépend. */
 (()=>{
   const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -8,8 +9,9 @@
   const NAMES={fr:'Français',nl:'Nederlands',en:'English',tr:'Türkçe'};
   const G='fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
   const GLYPH=[`<svg viewBox="0 0 24 24" ${G}><path d="M12 15V3.5M7.8 7.2 12 3l4.2 4.2M8 10.5H6.5a1.5 1.5 0 0 0-1.5 1.5v7a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5H16"/></svg>`,   // partager
+    `<svg viewBox="0 0 24 24" ${G}><circle cx="12" cy="12" r="9.5"/><path d="M7.5 10.5 12 15l4.5-4.5"/></svg>`,   // la flèche « voir plus »
     `<svg viewBox="0 0 24 24" ${G}><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M12 8v8M8 12h8"/></svg>`,''];   // sur l'écran d'accueil
-  const DOTS='<svg class="d3" viewBox="0 0 30 18" role="img" aria-label="•••"><rect x="1" y="1" width="28" height="16" rx="8" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="9" r="1.9"/><circle cx="15" cy="9" r="1.9"/><circle cx="21" cy="9" r="1.9"/></svg>';   // le bouton « ••• » de Safari
+  const LINES='<svg class="d3" viewBox="0 0 30 18" role="img" aria-label="≡"><rect x="1" y="1" width="28" height="16" rx="8" fill="#fff" stroke="currentColor" stroke-width="1.6"/><path d="M9 5.6h12M9 9h12M9 12.4h7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';   // le bouton aux trois traits, à gauche de l'adresse dans Safari
 
   const el=document.createElement('div'); el.id='tour'; el.hidden=true;
   el.innerHTML='<i class="tv"></i><i class="tv"></i><i class="tv"></i><i class="tv"></i><div class="hole none"></div><div class="tcard" role="dialog" aria-live="polite"></div>';
@@ -31,7 +33,7 @@
 
   function draw(){ const s=steps[n], t=T().tour;
     card.innerHTML=(s.icon?`<figure><img src="icon-192.png" alt="" width="64" height="64">${s.rows?'<figcaption>Mandu</figcaption>':''}</figure>`:'')+`<h2>${s.title}</h2>`+(s.text?`<p>${s.text}</p>`:'')
-      +(s.rows?`<ol>${s.rows.map((r,i)=>`<li><b>${i+1}</b><span>${r.replace('•••',DOTS)}</span>${GLYPH[i]}</li>`).join('')}</ol><p class="fine">${s.note}</p>`:'')
+      +(s.rows?`<ol>${s.rows.map((r,i)=>`<li><b>${i+1}</b><span>${r.replace('≡',LINES)}</span>${GLYPH[i]}</li>`).join('')}</ol><p class="fine">${s.note}</p>`:'')
       +(s.langs?`<div class="langs">${Object.keys(NAMES).map(l=>`<button type="button" data-lang="${l}" aria-pressed="${l===S.lang}">${NAMES[l]}</button>`).join('')}</div>`:'')
       +(s.tap?`<p class="hint">${s.tap}</p>`:'')
       +`<div class="foot">${n<steps.length-1?`<button type="button" class="skip" data-skip>${t.skip}</button>`:'<span></span>'}<span class="dots">${steps.map((_,i)=>`<i${i===n?' class="on"':''}></i>`).join('')}</span>${s.tap?'<span></span>':`<button type="button" class="btn" data-next>${s.btn||t.next}</button>`}</div>`;

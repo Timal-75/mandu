@@ -290,28 +290,5 @@ const FOU_ART={
       <path d="M-12 22q6-7 12-1 6-6 12 1-12 13-24 0z" fill="#E5484D" stroke-width="2.5"/><circle cx="20" cy="30" r="2.2" fill="${INK}" stroke="none"/>`)}
     <path d="M90 94q4-36 30-38t30 38q-12-14-26-16-6 12-18 12-8 0-16 4z" fill="#F6D365"/>
     ${tube('M172 200L212 136',22,FUR)}<rect x="197" y="78" width="30" height="50" rx="6" transform="rotate(14 212 103)" fill="#2E2E38"/><circle cx="212" cy="92" r="4.5" fill="#9AA3B5" stroke-width="2"/>
-    <circle cx="210" cy="132" r="14" fill="${FUR}"/>${spark(184,62,.9)}${spark(232,60,.6)}`,
-  /* Mandu refait leur photo : un selfie de nuit, l'ours derrière sous un lampadaire, Mandu devant en perruque brune qui fait la bouche en cœur.
-     Un clin d'œil dessiné à une photo qu'ils ont : la vraie ne va pas dans ce dépôt, il est public. */
-  selfie:()=>`<g transform="rotate(-4 120 120)"><rect x="22" y="12" width="196" height="216" rx="9" fill="#fff"/>
-    <clipPath id="selfieClip"><rect x="34" y="24" width="172" height="162" rx="4"/></clipPath>
-    <g clip-path="url(#selfieClip)"><rect x="30" y="20" width="180" height="170" fill="#161C40" stroke="none"/>
-      <circle cx="58" cy="44" r="2" fill="#fff" stroke="none"/><circle cx="84" cy="70" r="1.5" fill="#fff" stroke="none"/><circle cx="196" cy="110" r="1.8" fill="#fff" stroke="none"/><circle cx="48" cy="96" r="1.4" fill="#fff" stroke="none"/>
-      <circle cx="122" cy="44" r="58" fill="#FFF3C4" stroke="none" opacity=".16"/><circle cx="122" cy="44" r="38" fill="#FFF3C4" stroke="none" opacity=".3"/><circle cx="122" cy="44" r="21" fill="#FFFBEA" stroke="none"/>
-      <path d="M96 196q0-54 28-68h58q28 16 28 68z" fill="#1E1E24"/><path d="M146 138v16M160 138v16" fill="none" stroke="#fff" stroke-width="2.5"/>
-      ${bhead(152,86,`<path d="M-27-44q-3-15 10-12 3-10 15-5 8-8 16 2 13-2 11 15-25-9-52 0z" fill="#2B211C"/>
-        <rect x="-54" y="0" width="8" height="18" rx="4" fill="#fff" stroke-width="2.5"/><rect x="46" y="0" width="8" height="18" rx="4" fill="#fff" stroke-width="2.5"/>
-        <path d="M-32-22q9-5 18-1M14-23q9-4 18 1" fill="none" stroke-width="4.5"/><path d="M-31-9h20M11-9h20" fill="none" stroke-width="3.5"/><path d="M-27-9a6.5 6.5 0 0 0 13 0zM14-9a6.5 6.5 0 0 0 13 0z" fill="${INK}" stroke="none"/>
-        <path d="M-2 19q-7-3-12 3M2 19q7-3 12 3" fill="none" stroke="#2B211C" stroke-width="3"/><path d="M-6 24h12q-1 7-6 7t-6-7z" fill="#7A3B2E" stroke-width="2.2"/>`,-5,.9)}
-      <g transform="translate(14 38) rotate(-9 120 140) scale(.6)" stroke-width="6.4">
-        <path d="M120 60c-54 0-90 32-88 90 2 42-12 66-20 100h216c-8-34-22-58-20-100 2-58-34-90-88-90z" fill="#2B211C"/>
-        ${manduBody}
-        <path d="M42 136C36 94 72 70 120 70s84 24 78 66q-6-16-20-24 0 12-8 22-6-16-20-24-2 12-12 22-6-12-18-20-6 14-18 20-2-12-8-20-16 8-22 22-2-10-6-18-16 8-24 20z" fill="#2B211C"/>
-        <path d="M40 132q-14 44-6 118h22q-10-62 4-104zM200 132q14 44 6 118h-22q10-62-4-104z" fill="#2B211C"/>
-        <ellipse cx="84" cy="166" rx="13" ry="7.5" fill="#FF9EB5" stroke="none" opacity=".8"/><ellipse cx="172" cy="166" rx="13" ry="7.5" fill="#FF9EB5" stroke="none" opacity=".8"/>
-        <circle cx="104" cy="148" r="9.5" fill="${INK}" stroke="none"/><circle cx="152" cy="148" r="9.5" fill="${INK}" stroke="none"/><circle cx="101" cy="145" r="3.2" fill="#fff" stroke="none"/><circle cx="149" cy="145" r="3.2" fill="#fff" stroke="none"/>
-        <path d="M93 143l-7-4M96 138l-5-6M163 143l7-4M160 138l5-6" fill="none" stroke-width="3.2"/>
-        <path d="M118 168q5-6 10-1 5-5 10 1-3 10-10 10t-10-10z" fill="#E86A7A" stroke-width="3.2"/>
-        <path d="M94 190q26 14 54 2" fill="none" stroke="#D9B24C" stroke-width="3"/><circle cx="122" cy="200" r="4.5" fill="#D9B24C" stroke-width="2.5"/></g></g>
-    <rect x="34" y="24" width="172" height="162" rx="4" fill="none" stroke-width="3"/>${heart(120,206,.85)}</g>`};
+    <circle cx="210" cy="132" r="14" fill="${FUR}"/>${spark(184,62,.9)}${spark(232,60,.6)}`};
 ART.fou=id=>`<g filter="url(#fouCut)" stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${FOU_ART[id]()}</g>`;
